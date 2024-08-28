@@ -27,6 +27,7 @@ function App() {
         },
         { path: 'login', element: <Login /> },
         { path: 'register', element: <Register /> },
+<<<<<<< HEAD
         { path: '*', element: <ProductDetails /> },
         {
           path: 'product/:id',
@@ -44,7 +45,9 @@ function App() {
             </ProtectedRoute>
           ),
         },
+||||||| 41aa879
         { path: '*', element: <NotFound /> },
+=======
         { path: '*', element: <ProductDetails /> },
         {
           path: 'product/:id',
