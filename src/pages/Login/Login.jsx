@@ -2,7 +2,7 @@ import { useFormik } from 'formik';
 import axios from 'axios';
 import * as Yup from 'yup';
 import { useContext, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { authContext } from '../../context/Auth/Auth';
 import { Helmet } from 'react-helmet';
 
@@ -24,7 +24,6 @@ export default function Login() {
     axios
       .post('https://ecommerce.routemisr.com/api/v1/auth/signin', data)
       .then((data) => {
-        // ma77777@gmail.com
         setUserToken(data.data.token);
         localStorage.setItem('authToken', data.data.token);
         setErr(null);
@@ -95,7 +94,7 @@ export default function Login() {
             </span>
           )}
         </div>
-        <div className="relative z-0 w-full mb-5 group">
+        <div className="relative z-0 w-full group">
           <input
             type="password"
             name="password"
@@ -119,6 +118,13 @@ export default function Login() {
             </span>
           )}
         </div>
+        <Link
+          to="/forgotPassword"
+          className="text-green-800 text-sm underline block my-3"
+        >
+          Forgot password?
+        </Link>
+
         {isLoading ? (
           <button {...buttonProps} disabled>
             Loading...
