@@ -1,21 +1,11 @@
 import { useContext, useEffect, useState } from 'react';
-import axios from 'axios';
 import ProductItem from '../ProductItem/ProductItem';
-import { useQuery } from '@tanstack/react-query';
 import Spinner from '../Spinner/Spinner';
 import { wishlistContext } from '../../context/Wishlist/Wishlist';
+import { productsContext } from '../../context/Products/Products';
 
 export default function Products() {
-  // Queries
-  const { data } = useQuery({
-    queryKey: ['products'],
-    queryFn: getProducts,
-    select: (data) => data.data.data,
-  });
-
-  async function getProducts() {
-    return await axios.get('https://ecommerce.routemisr.com/api/v1/products');
-  }
+  const { data } = useContext(productsContext);
 
   const { getWishlist, addToWishlist, deleteWishlistItem } =
     useContext(wishlistContext);
@@ -35,8 +25,6 @@ export default function Products() {
     const wishlistItems = await getWishlist();
     const ids = wishlistItems.map((item) => item._id);
     setWishlistIds(ids);
-
-    await getProducts();
   }
 
   useEffect(() => {
