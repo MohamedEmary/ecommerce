@@ -42,8 +42,8 @@ export default function Checkout() {
 
   const validate = Yup.object({
     city: Yup.string()
-      .required('Name is required')
-      .min(3, 'Name must be at least 3 characters'),
+      .required('Address is required')
+      .min(3, 'Address must be at least 3 characters'),
 
     details: Yup.string(),
 
