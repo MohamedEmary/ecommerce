@@ -16,14 +16,14 @@ import { validateWithZod } from '@/utils/validateWithZod';
 
 const REGISTER_SCHEMA = z
   .object({
-    name: z.string().min(1, 'Name is required').min(3, 'Name must be at least 3 characters'),
+    name: z.string().trim().min(1, 'Name is required').min(3, 'Name must be at least 3 characters'),
     email: emailSchema,
     password: strongPasswordSchema,
     rePassword: z.string().min(1, 'Confirm password is required'),
     phone: z
       .string()
       .min(1, 'Phone number is required')
-      .regex(EGYPT_PHONE_REGEX, 'Phone number is not valid (123-456-7890)'),
+      .regex(EGYPT_PHONE_REGEX, 'Phone number is not valid (01012345678)'),
   })
   .refine((data) => data.password === data.rePassword, {
     message: 'Passwords do not match',
@@ -46,7 +46,11 @@ export default function Register() {
     setIsLoading(true);
     setErr(null);
     apiClient
-      .post<{ message?: string; token?: string }>('/auth/signup', data)
+      .post<{ message?: string; token?: string }>('/auth/signup', {
+        ...data,
+        name: data.name.trim(),
+        email: data.email.trim(),
+      })
       .then((res) => {
         setIsLoading(false);
         const token = res.data.token;
@@ -88,7 +92,7 @@ export default function Register() {
       }
     >
       {err && <FormAlert message={err} />}
-      <form method="post" className="space-y-4" onSubmit={formik.handleSubmit}>
+      <form method="post" noValidate className="space-y-4" onSubmit={formik.handleSubmit}>
         <FormField
           id="name"
           name="name"
@@ -136,7 +140,7 @@ export default function Register() {
           id="phone"
           name="phone"
           type="tel"
-          label="Phone number (123-456-7890)"
+          label="Phone number (01012345678)"
           autoComplete="tel"
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
@@ -144,7 +148,14 @@ export default function Register() {
           error={formik.touched.phone && formik.errors.phone}
         />
         <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
-          {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Register'}
+          {isLoading ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <span className="sr-only">Submitting...</span>
+            </>
+          ) : (
+            'Register'
+          )}
         </Button>
       </form>
     </AuthShell>

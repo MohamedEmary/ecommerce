@@ -10,10 +10,17 @@ import type { Product } from '@/types/models';
 interface ProductItemProps {
   product: Product;
   isWished: boolean;
+  headingAs?: 'h2' | 'h3';
   handleWishlist: (id: string) => void;
 }
 
-export default function ProductItem({ product, isWished, handleWishlist }: ProductItemProps) {
+export default function ProductItem({
+  product,
+  isWished,
+  headingAs = 'h2',
+  handleWishlist,
+}: ProductItemProps) {
+  const Heading = headingAs;
   const { addProduct } = useCart();
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const imageFailed = failedSrc === product.imageCover;
@@ -33,7 +40,7 @@ export default function ProductItem({ product, isWished, handleWishlist }: Produ
           type="button"
           aria-label={isWished ? 'Remove from wishlist' : 'Add to wishlist'}
           onClick={() => handleWishlist(product._id)}
-          className="absolute right-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card/95 text-foreground shadow-xs transition-colors hover:bg-card"
+          className="absolute right-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card/95 text-foreground shadow-xs transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Heart
             className={`h-4 w-4 ${isWished ? 'fill-primary text-primary' : 'text-foreground'}`}
@@ -64,9 +71,9 @@ export default function ProductItem({ product, isWished, handleWishlist }: Produ
         </p>
 
         <Link to={`/product/${product._id}`} className="mt-1 hover:underline">
-          <h3 className="truncate text-sm font-semibold text-foreground sm:text-[15px]">
+          <Heading className="truncate text-sm font-semibold text-foreground sm:text-[15px]">
             {product.title}
-          </h3>
+          </Heading>
         </Link>
 
         <div className="mt-1.5 flex items-center gap-1 text-xs font-medium text-rating tabular-nums">

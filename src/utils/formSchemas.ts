@@ -4,6 +4,7 @@ export const EGYPT_PHONE_REGEX = /^01[0125][0-9]{8}$/;
 
 export const emailSchema = z
   .string()
+  .trim()
   .min(1, 'Email is required')
   .pipe(z.email('Email is not valid'));
 

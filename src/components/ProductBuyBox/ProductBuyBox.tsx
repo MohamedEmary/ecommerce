@@ -80,7 +80,7 @@ export default function ProductBuyBox({
             type="button"
             aria-label="Decrease quantity"
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-            className="flex h-full w-10 items-center justify-center hover:bg-muted"
+            className="flex h-full w-10 items-center justify-center hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Minus className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -89,7 +89,7 @@ export default function ProductBuyBox({
             type="button"
             aria-label="Increase quantity"
             onClick={() => setQuantity((q) => q + 1)}
-            className="flex h-full w-10 items-center justify-center hover:bg-muted"
+            className="flex h-full w-10 items-center justify-center hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
           </button>

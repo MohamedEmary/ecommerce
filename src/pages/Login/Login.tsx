@@ -70,7 +70,7 @@ export default function Login() {
       }
     >
       {err && <FormAlert message={err} />}
-      <form method="post" className="space-y-4" onSubmit={formik.handleSubmit}>
+      <form method="post" noValidate className="space-y-4" onSubmit={formik.handleSubmit}>
         <FormField
           id="email"
           name="email"
@@ -102,7 +102,14 @@ export default function Login() {
 
         <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
           <Button type="submit" size="lg" disabled={isLoading}>
-            {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Login'}
+            {isLoading ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                <span className="sr-only">Submitting...</span>
+              </>
+            ) : (
+              'Login'
+            )}
           </Button>
           <Button
             type="button"
@@ -111,7 +118,14 @@ export default function Login() {
             disabled={isLoading}
             onClick={() => handleLogin(DEMO_CREDENTIALS)}
           >
-            {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Demo Login'}
+            {isLoading ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                <span className="sr-only">Submitting...</span>
+              </>
+            ) : (
+              'Demo Login'
+            )}
           </Button>
         </div>
       </form>

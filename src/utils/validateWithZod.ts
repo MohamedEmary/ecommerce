@@ -8,8 +8,8 @@ export function validateWithZod<T extends object>(schema: ZodType<T>) {
     }
     const errors: Record<string, string> = {};
     for (const issue of result.error.issues) {
-      const field = issue.path[0];
-      if (typeof field === 'string' && !(field in errors)) {
+      const field = issue.path.length > 0 ? String(issue.path[0]) : '_form';
+      if (!(field in errors)) {
         errors[field] = issue.message;
       }
     }

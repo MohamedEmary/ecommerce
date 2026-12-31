@@ -2,6 +2,17 @@ import { cn } from '@/lib/utils';
 
 export type SortOption = 'bestsellers' | 'price-asc' | 'price-desc' | 'rating';
 
+const SORT_OPTIONS: ReadonlySet<string> = new Set<SortOption>([
+  'bestsellers',
+  'price-asc',
+  'price-desc',
+  'rating',
+]);
+
+function isSortOption(value: string): value is SortOption {
+  return SORT_OPTIONS.has(value);
+}
+
 interface ProductFiltersProps {
   categories: string[];
   activeFilter: string;
@@ -31,7 +42,7 @@ export default function ProductFilters({
               onClick={() => onFilterChange(filter)}
               aria-pressed={isActive}
               className={cn(
-                'shrink-0 rounded-full border px-4 py-1.5 text-xs font-medium transition-colors sm:text-sm',
+                'shrink-0 rounded-full border px-4 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm',
                 isActive
                   ? 'border-foreground bg-foreground text-background'
                   : 'border-border bg-card text-foreground hover:bg-muted',
@@ -47,7 +58,12 @@ export default function ProductFilters({
         <span>Sort:</span>
         <select
           value={sortBy}
-          onChange={(event) => onSortChange(event.target.value as SortOption)}
+          onChange={(event) => {
+            const next = event.target.value;
+            if (isSortOption(next)) {
+              onSortChange(next);
+            }
+          }}
           className="h-9 rounded-md border border-border bg-card px-3 text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
         >
           <option value="bestsellers">Bestsellers</option>

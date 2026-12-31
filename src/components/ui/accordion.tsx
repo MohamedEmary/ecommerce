@@ -18,20 +18,22 @@ export function AccordionTrigger({
   ...props
 }: ComponentProps<typeof AccordionPrimitive.Trigger>) {
   return (
-    <AccordionPrimitive.Header className="flex">
-      <AccordionPrimitive.Trigger
-        className={cn(
-          'flex flex-1 items-center justify-between py-4 text-left text-sm font-semibold text-foreground transition-colors hover:text-primary [&[data-state=open]>svg]:rotate-180',
-          className,
-        )}
-        {...props}
-      >
-        {children}
-        <ChevronDown
-          className="h-4 w-4 shrink-0 text-secondary-foreground transition-transform duration-200"
-          aria-hidden="true"
-        />
-      </AccordionPrimitive.Trigger>
+    <AccordionPrimitive.Header asChild>
+      <h2 className="flex">
+        <AccordionPrimitive.Trigger
+          className={cn(
+            'flex flex-1 items-center justify-between py-4 text-left text-sm font-semibold text-foreground transition-colors hover:text-primary [&[data-state=open]>svg]:rotate-180',
+            className,
+          )}
+          {...props}
+        >
+          {children}
+          <ChevronDown
+            className="h-4 w-4 shrink-0 text-secondary-foreground transition-transform duration-200"
+            aria-hidden="true"
+          />
+        </AccordionPrimitive.Trigger>
+      </h2>
     </AccordionPrimitive.Header>
   );
 }

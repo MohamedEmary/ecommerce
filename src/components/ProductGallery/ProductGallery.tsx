@@ -60,7 +60,7 @@ export default function ProductGallery({ images, title, discountPercent }: Produ
               type="button"
               aria-label="Previous image"
               onClick={() => emblaApi?.scrollPrev()}
-              className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-xs hover:bg-card"
+              className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-xs hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -68,7 +68,7 @@ export default function ProductGallery({ images, title, discountPercent }: Produ
               type="button"
               aria-label="Next image"
               onClick={() => emblaApi?.scrollNext()}
-              className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-xs hover:bg-card"
+              className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-xs hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -87,7 +87,7 @@ export default function ProductGallery({ images, title, discountPercent }: Produ
                 aria-label={`View image ${index + 1}`}
                 aria-current={isActive ? 'true' : undefined}
                 onClick={() => scrollTo(index)}
-                className={`aspect-[3/4] overflow-hidden rounded-lg border bg-card transition-colors ${
+                className={`aspect-[3/4] overflow-hidden rounded-lg border bg-card transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   isActive ? 'border-2 border-primary' : 'border-border hover:border-foreground/40'
                 }`}
               >
