@@ -17,7 +17,6 @@ describe('ProductItem', () => {
     const user = userEvent.setup();
     const addProduct = vi.fn();
     const handleWishlist = vi.fn();
-    const renderStars = vi.fn(() => [<span key="1">*</span>]);
 
     renderWithProviders(
       <ProductItem
@@ -27,14 +26,12 @@ describe('ProductItem', () => {
       />,
       {
         cartValue: { addProduct },
-        productsValue: { renderStars },
       },
     );
 
     expect(screen.getByText('Wireless Mouse')).toBeInTheDocument();
     expect(screen.getByText('EGP 250')).toBeInTheDocument();
     expect(screen.getByText('4.3')).toBeInTheDocument();
-    expect(renderStars).toHaveBeenCalledWith(4);
 
     const buttons = screen.getAllByRole('button');
     expect(buttons[0].querySelector('i')).toHaveClass('far');
@@ -54,7 +51,6 @@ describe('ProductItem', () => {
       />,
       {
         cartValue: { addProduct: vi.fn() },
-        productsValue: { renderStars: () => [] },
       },
     );
 

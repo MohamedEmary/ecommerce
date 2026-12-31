@@ -1,97 +1,94 @@
-import { renderHook } from '@testing-library/react';
-import axios from 'axios';
-import { useContext, type PropsWithChildren } from 'react';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import type { PropsWithChildren } from 'react';
 import toast from 'react-hot-toast';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { authContext } from '../Auth/Auth';
-import WishlistContextProvider, { wishlistContext } from './Wishlist';
+import { apiClient } from '../../api/client';
+import { createTestQueryClient } from '../../test/testUtils';
+import { authContext } from '../Auth/authContext';
+import { useWishlist } from './wishlistContext';
+import WishlistProvider from './WishlistProvider';
 
-vi.mock('axios');
+vi.mock('../../api/client', () => ({
+  apiClient: {
+    get: vi.fn(),
+    post: vi.fn(),
+    delete: vi.fn(),
+  },
+}));
 vi.mock('react-hot-toast', () => {
   const toastMock = {
-    promise: vi.fn((promise) => promise),
+    promise: vi.fn((promise: Promise<unknown>) => promise),
   };
-  return {
-    default: toastMock,
-    toast: toastMock,
-  };
+  return { default: toastMock, toast: toastMock };
 });
 
-const mockedAxios = vi.mocked(axios, true);
+const mockedClient = vi.mocked(apiClient);
 
-function wrapper({ children }: PropsWithChildren) {
+function WishlistConsumer() {
+  const { wishlistIds, toggleWishlist } = useWishlist();
+  return (
+    <div>
+      <span data-testid="has-w1">{String(wishlistIds.has('w1'))}</span>
+      <span data-testid="has-w2">{String(wishlistIds.has('w2'))}</span>
+      <button onClick={() => void toggleWishlist('w1')}>Toggle w1</button>
+      <button onClick={() => void toggleWishlist('w2')}>Toggle w2</button>
+    </div>
+  );
+}
+
+function Wrapper({ children }: PropsWithChildren) {
   return (
     <authContext.Provider value={{ userToken: 'tok-w', setUserToken: vi.fn() }}>
-      <WishlistContextProvider>{children}</WishlistContextProvider>
+      <QueryClientProvider client={createTestQueryClient()}>
+        <WishlistProvider>{children}</WishlistProvider>
+      </QueryClientProvider>
     </authContext.Provider>
   );
 }
 
-describe('WishlistContextProvider', () => {
+describe('WishlistProvider', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it('adds item to wishlist and rethrows on failure', async () => {
-    mockedAxios
-      .mockResolvedValueOnce({ data: { status: 'success' } })
-      .mockRejectedValueOnce(new Error('add fail'));
-    const { result } = renderHook(() => useContext(wishlistContext), {
-      wrapper,
+  it('loads wishlist items and toggles add/remove', async () => {
+    const user = userEvent.setup();
+    mockedClient.get.mockResolvedValue({
+      data: {
+        data: [
+          {
+            _id: 'w1',
+            title: 'Bag',
+            price: 200,
+            ratingsAverage: 5,
+            imageCover: 'https://img/bag.png',
+          },
+        ],
+      },
     });
+    mockedClient.post.mockResolvedValue({ data: { status: 'success' } });
+    mockedClient.delete.mockResolvedValue({ data: { status: 'success' } });
 
-    const res = await result.current.addToWishlist('w1');
-    expect(res).toEqual({ status: 'success' });
-    expect(toast.promise).toHaveBeenCalled();
-    expect(mockedAxios).toHaveBeenCalledWith({
-      method: 'post',
-      url: 'https://ecommerce.routemisr.com/api/v1/wishlist',
-      headers: { token: 'tok-w' },
-      data: { productId: 'w1' },
-    });
-
-    await expect(result.current.addToWishlist('w1')).rejects.toThrow(
-      'add fail',
+    render(
+      <Wrapper>
+        <WishlistConsumer />
+      </Wrapper>,
     );
-  });
 
-  it('removes item from wishlist and rethrows on failure', async () => {
-    mockedAxios
-      .mockResolvedValueOnce({ data: { status: 'success' } })
-      .mockRejectedValueOnce(new Error('remove fail'));
-    const { result } = renderHook(() => useContext(wishlistContext), {
-      wrapper,
+    await waitFor(() => {
+      expect(screen.getByTestId('has-w1')).toHaveTextContent('true');
     });
+    expect(screen.getByTestId('has-w2')).toHaveTextContent('false');
 
-    const res = await result.current.deleteWishlistItem('w1');
-    expect(res).toEqual({ status: 'success' });
-    expect(mockedAxios).toHaveBeenCalledWith({
-      method: 'delete',
-      url: 'https://ecommerce.routemisr.com/api/v1/wishlist/w1',
-      headers: { token: 'tok-w' },
+    await user.click(screen.getByRole('button', { name: 'Toggle w1' }));
+    expect(mockedClient.delete).toHaveBeenCalledWith('/wishlist/w1');
+
+    await user.click(screen.getByRole('button', { name: 'Toggle w2' }));
+    expect(mockedClient.post).toHaveBeenCalledWith('/wishlist', {
+      productId: 'w2',
     });
-
-    await expect(result.current.deleteWishlistItem('w1')).rejects.toThrow(
-      'remove fail',
-    );
-  });
-
-  it('gets wishlist items and rethrows on failure', async () => {
-    mockedAxios
-      .mockResolvedValueOnce({ data: { data: [{ _id: 'w1' }] } })
-      .mockRejectedValueOnce(new Error('get fail'));
-    const { result } = renderHook(() => useContext(wishlistContext), {
-      wrapper,
-    });
-
-    const items = await result.current.getWishlist();
-    expect(items).toEqual([{ _id: 'w1' }]);
-    expect(mockedAxios).toHaveBeenCalledWith({
-      method: 'get',
-      url: 'https://ecommerce.routemisr.com/api/v1/wishlist',
-      headers: { token: 'tok-w' },
-    });
-
-    await expect(result.current.getWishlist()).rejects.toThrow('get fail');
+    expect(toast.promise).toHaveBeenCalledTimes(2);
   });
 });

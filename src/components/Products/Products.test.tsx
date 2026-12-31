@@ -1,39 +1,27 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { renderWithProviders } from '../../test/testUtils';
 import Products from './Products';
 
 describe('Products', () => {
-  it('shows spinner when products data is not loaded', async () => {
-    const getWishlist = vi.fn().mockResolvedValue([]);
-
+  it('shows spinner when products data is not loaded', () => {
     const { container } = renderWithProviders(<Products />, {
-      productsValue: { data: undefined, renderStars: () => [] },
+      productsValue: { data: undefined },
       cartValue: { addProduct: vi.fn() },
       wishlistValue: {
-        getWishlist,
-        addToWishlist: vi.fn(),
-        deleteWishlistItem: vi.fn(),
+        wishlistIds: new Set<string>(),
+        toggleWishlist: vi.fn(),
       },
     });
 
     expect(screen.getByText('Our Products')).toBeInTheDocument();
     expect(container.querySelector('span')).toBeInTheDocument();
-    await waitFor(() => {
-      expect(getWishlist).toHaveBeenCalled();
-    });
   });
 
-  it('renders products and toggles wishlist state', async () => {
+  it('renders products and calls toggleWishlist', async () => {
     const user = userEvent.setup();
-    const getWishlist = vi
-      .fn()
-      .mockResolvedValueOnce([{ _id: 'p1' }])
-      .mockResolvedValueOnce([])
-      .mockResolvedValueOnce([{ _id: 'p1' }]);
-    const addToWishlist = vi.fn().mockResolvedValue({});
-    const deleteWishlistItem = vi.fn().mockResolvedValue({});
+    const toggleWishlist = vi.fn().mockResolvedValue(undefined);
 
     renderWithProviders(<Products />, {
       productsValue: {
@@ -46,27 +34,18 @@ describe('Products', () => {
             imageCover: 'https://img/kb.png',
           },
         ],
-        renderStars: () => [],
       },
       cartValue: { addProduct: vi.fn() },
-      wishlistValue: { getWishlist, addToWishlist, deleteWishlistItem },
+      wishlistValue: {
+        wishlistIds: new Set(['p1']),
+        toggleWishlist,
+      },
     });
 
-    await waitFor(() => {
-      expect(screen.getAllByRole('button')[0].querySelector('i')).toHaveClass(
-        'fas',
-      );
-    });
-
+    expect(screen.getAllByRole('button')[0].querySelector('i')).toHaveClass(
+      'fas',
+    );
     await user.click(screen.getAllByRole('button')[0]);
-    expect(deleteWishlistItem).toHaveBeenCalledWith('p1');
-    await waitFor(() => {
-      expect(screen.getAllByRole('button')[0].querySelector('i')).toHaveClass(
-        'far',
-      );
-    });
-
-    await user.click(screen.getAllByRole('button')[0]);
-    expect(addToWishlist).toHaveBeenCalledWith('p1');
+    expect(toggleWishlist).toHaveBeenCalledWith('p1');
   });
 });

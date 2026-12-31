@@ -1,5 +1,6 @@
 import { useFormik } from 'formik';
-import axios, { AxiosError } from 'axios';
+import { AxiosError } from 'axios';
+import { apiClient } from '../../api/client';
 import * as Yup from 'yup';
 import { useState, type ButtonHTMLAttributes } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -22,11 +23,8 @@ export default function ForgotPassword() {
   function handleForgotPassword(data: { email: string }) {
     setIsLoading(true);
 
-    axios
-      .post<{ statusMsg: string }>(
-        'https://ecommerce.routemisr.com/api/v1/auth/forgotPasswords',
-        data,
-      )
+    apiClient
+      .post<{ statusMsg: string }>('/auth/forgotPasswords', data)
       .then((res) => {
         setErr(null);
         toast.success('An email has been sent to you!');
@@ -59,7 +57,7 @@ export default function ForgotPassword() {
   return (
     <>
       <Helmet>
-        <title>Fogot Password</title>
+        <title>Forgot Password</title>
       </Helmet>
 
       <form

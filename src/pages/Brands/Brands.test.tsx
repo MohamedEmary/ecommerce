@@ -1,11 +1,13 @@
 import { screen, waitFor } from '@testing-library/react';
-import axios from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { apiClient } from '../../api/client';
 import { renderWithProviders } from '../../test/testUtils';
 import Brands from './Brands';
 
-vi.mock('axios');
-const mockedAxios = vi.mocked(axios, true);
+vi.mock('../../api/client', () => ({
+  apiClient: { get: vi.fn() },
+}));
+const mockedClient = vi.mocked(apiClient);
 
 describe('Brands', () => {
   beforeEach(() => {
@@ -13,7 +15,7 @@ describe('Brands', () => {
   });
 
   it('shows spinner while brands load', () => {
-    mockedAxios.get.mockImplementation(() => new Promise(() => {}));
+    mockedClient.get.mockImplementation(() => new Promise(() => {}));
 
     const { container } = renderWithProviders(<Brands />);
     expect(screen.getByText('Our Brands')).toBeInTheDocument();
@@ -21,7 +23,7 @@ describe('Brands', () => {
   });
 
   it('renders brand images after loading', async () => {
-    mockedAxios.get.mockResolvedValue({
+    mockedClient.get.mockResolvedValue({
       data: {
         data: [
           { _id: 'b1', name: 'Nike', image: 'https://img/nike.png' },
@@ -38,6 +40,7 @@ describe('Brands', () => {
         'https://img/nike.png',
       );
     });
+    expect(mockedClient.get).toHaveBeenCalledTimes(1);
     expect(screen.getByAltText('Adidas')).toBeInTheDocument();
   });
 });
