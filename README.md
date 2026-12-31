@@ -17,7 +17,7 @@ Live demo: https://ecommerce-nine-ivory-88.vercel.app
 
 ## Tech stack
 
-- React 18 and Vite
+- React 18, TypeScript, and Vite
 - Tailwind CSS and Flowbite
 - React Router for client-side routing
 - TanStack Query for API caching
@@ -32,6 +32,7 @@ Live demo: https://ecommerce-nine-ivory-88.vercel.app
 - `src/components`: shared UI components (`Navbar`, `Footer`, `MainSlider`, `CategorySlider`, `Products`, `ProductItem`, `Spinner`, `RedirectIfAuthenticated`)
 - `src/context`: React context providers for `Auth`, `Cart`, `Products`, and `Wishlist`
 - `src/pages`: route views (`Home`, `Login`, `Register`, `ForgotPassword`, `VerifyCode`, `ResetPassword`, `ProductDetails`, `Cart`, `Checkout`, `Wishlist`, `Brands`, `Categories`, `Search`, `MainLayout`, `ProtectedRoute`, `NotFound`)
+- `src/types`: shared TypeScript interfaces for API models
 - `.github/workflows/ci.yml`: GitHub Actions workflow that checks formatting, linting, typechecking, tests, and the build
 
 ## Local development
@@ -54,7 +55,7 @@ Requires Node.js 26 and pnpm 12.
 | `pnpm lint`         | Run ESLint across the repository        |
 | `pnpm format`       | Format files with Prettier              |
 | `pnpm format:check` | Check formatting without changing files |
-| `pnpm typecheck`    | Run TypeScript checks on JS and JSX     |
+| `pnpm typecheck`    | Run TypeScript type checks              |
 | `pnpm test`         | Run Vitest tests                        |
 
 ## Video demo

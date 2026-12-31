@@ -1,5 +1,5 @@
 {
-  "usesTypeScript": false,
+  "usesTypeScript": true,
   "usesStyledComponents": false,
   "usesCssModule": true,
   "cssPreprocessor": "css",
@@ -7,7 +7,7 @@
   "component": {
     "default": {
       "customTemplates": {
-        "component": "template/TemplateName.jsx",
+        "component": "template/TemplateName.tsx",
         "style": "template/TemplateName.module.css"
       },
       "path": "src/components",
@@ -18,7 +18,7 @@
     },
     "page": {
       "customTemplates": {
-        "component": "template/TemplateName.jsx",
+        "component": "template/TemplateName.tsx",
         "style": "template/TemplateName.module.css"
       },
       "path": "src/pages",
