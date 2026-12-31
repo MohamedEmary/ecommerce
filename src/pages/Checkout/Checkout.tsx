@@ -3,7 +3,7 @@ import { useFormik } from 'formik';
 import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
-import * as Yup from 'yup';
+import { z } from 'zod';
 import { apiClient, getCheckoutReturnUrl } from '@/api/client';
 import FormAlert from '@/components/FormAlert/FormAlert';
 import FormField from '@/components/FormField/FormField';
@@ -11,7 +11,18 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { BRAND } from '@/config/brand';
 import type { ApiErrorBody } from '@/types/models';
+import { EGYPT_PHONE_REGEX } from '@/utils/formSchemas';
 import { getApiErrorMessage } from '@/utils/getApiErrorMessage';
+import { validateWithZod } from '@/utils/validateWithZod';
+
+const CHECKOUT_SCHEMA = z.object({
+  city: z.string().min(1, 'Address is required').min(3, 'Address must be at least 3 characters'),
+  details: z.string(),
+  phone: z
+    .string()
+    .min(1, 'Phone number is required')
+    .regex(EGYPT_PHONE_REGEX, 'Phone number is not valid (01234567891)'),
+});
 
 export default function Checkout() {
   const [isLoading, setIsLoading] = useState(false);
@@ -38,20 +49,10 @@ export default function Checkout() {
       });
   }
 
-  const validate = Yup.object({
-    city: Yup.string()
-      .required('Address is required')
-      .min(3, 'Address must be at least 3 characters'),
-    details: Yup.string(),
-    phone: Yup.string()
-      .required('Phone number is required')
-      .matches(/^01[0-2|5]{1}[0-9]{8}$/, 'Phone number is not valid (01234567891)'),
-  });
-
   const formik = useFormik({
     initialValues: { city: '', details: '', phone: '' },
     onSubmit: handleCheckout,
-    validationSchema: validate,
+    validate: validateWithZod(CHECKOUT_SCHEMA),
   });
 
   return (

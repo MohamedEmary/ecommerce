@@ -4,7 +4,7 @@ import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
-import * as Yup from 'yup';
+import { z } from 'zod';
 import { apiClient } from '@/api/client';
 import AuthShell from '@/components/AuthShell/AuthShell';
 import FormAlert from '@/components/FormAlert/FormAlert';
@@ -12,15 +12,13 @@ import FormField from '@/components/FormField/FormField';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/Auth/authContext';
 import type { ApiErrorBody } from '@/types/models';
+import { strongPasswordSchema } from '@/utils/formSchemas';
 import { getApiErrorMessage } from '@/utils/getApiErrorMessage';
+import { validateWithZod } from '@/utils/validateWithZod';
 
-const RESET_PASSWORD_SCHEMA = Yup.object({
-  newPassword: Yup.string()
-    .min(8, 'Password must be at least 8 characters long')
-    .matches(/[A-Za-z]/, 'Password must contain at least one letter')
-    .matches(/\d/, 'Password must contain at least one number')
-    .matches(/[!@#$%^&*(),.?":{}|<>+\-_]/, 'Password must contain at least one special character')
-    .required('Password is required'),
+const RESET_PASSWORD_SCHEMA = z.object({
+  email: z.string(),
+  newPassword: strongPasswordSchema,
 });
 
 export default function ResetPassword() {
@@ -58,7 +56,7 @@ export default function ResetPassword() {
       newPassword: '',
     },
     onSubmit: handleReset,
-    validationSchema: RESET_PASSWORD_SCHEMA,
+    validate: validateWithZod(RESET_PASSWORD_SCHEMA),
   });
 
   return (

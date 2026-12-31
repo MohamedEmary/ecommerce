@@ -4,7 +4,7 @@ import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { Link, useNavigate } from 'react-router-dom';
-import * as Yup from 'yup';
+import { z } from 'zod';
 import { apiClient } from '@/api/client';
 import AuthShell from '@/components/AuthShell/AuthShell';
 import FormAlert from '@/components/FormAlert/FormAlert';
@@ -12,24 +12,25 @@ import FormField from '@/components/FormField/FormField';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/Auth/authContext';
 import type { ApiErrorBody } from '@/types/models';
+import { EGYPT_PHONE_REGEX, emailSchema, strongPasswordSchema } from '@/utils/formSchemas';
 import { getApiErrorMessage } from '@/utils/getApiErrorMessage';
+import { validateWithZod } from '@/utils/validateWithZod';
 
-const REGISTER_SCHEMA = Yup.object({
-  name: Yup.string().required('Name is required').min(3, 'Name must be at least 3 characters'),
-  email: Yup.string().required('Email is required').email('Email is not valid'),
-  password: Yup.string()
-    .min(8, 'Password must be at least 8 characters long')
-    .matches(/[A-Za-z]/, 'Password must contain at least one letter')
-    .matches(/\d/, 'Password must contain at least one number')
-    .matches(/[!@#$%^&*(),.?":{}|<>+\-_]/, 'Password must contain at least one special character')
-    .required('Password is required'),
-  rePassword: Yup.string()
-    .required('Confirm password is required')
-    .oneOf([Yup.ref('password')], 'Passwords do not match'),
-  phone: Yup.string()
-    .required('Phone number is required')
-    .matches(/^01[0-2|5]{1}[0-9]{8}$/, 'Phone number is not valid (123-456-7890)'),
-});
+const REGISTER_SCHEMA = z
+  .object({
+    name: z.string().min(1, 'Name is required').min(3, 'Name must be at least 3 characters'),
+    email: emailSchema,
+    password: strongPasswordSchema,
+    rePassword: z.string().min(1, 'Confirm password is required'),
+    phone: z
+      .string()
+      .min(1, 'Phone number is required')
+      .regex(EGYPT_PHONE_REGEX, 'Phone number is not valid (123-456-7890)'),
+  })
+  .refine((data) => data.password === data.rePassword, {
+    message: 'Passwords do not match',
+    path: ['rePassword'],
+  });
 
 export default function Register() {
   const [err, setErr] = useState<string | null>(null);
@@ -68,7 +69,7 @@ export default function Register() {
   const formik = useFormik({
     initialValues: { name: '', email: '', password: '', rePassword: '', phone: '' },
     onSubmit: handleRegister,
-    validationSchema: REGISTER_SCHEMA,
+    validate: validateWithZod(REGISTER_SCHEMA),
   });
 
   return (

@@ -3,7 +3,7 @@ import { useFormik } from 'formik';
 import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import * as Yup from 'yup';
+import { z } from 'zod';
 import { apiClient } from '@/api/client';
 import AuthShell from '@/components/AuthShell/AuthShell';
 import FormAlert from '@/components/FormAlert/FormAlert';
@@ -11,11 +11,13 @@ import FormField from '@/components/FormField/FormField';
 import { Button } from '@/components/ui/button';
 import type { ApiErrorBody } from '@/types/models';
 import { getApiErrorMessage } from '@/utils/getApiErrorMessage';
+import { validateWithZod } from '@/utils/validateWithZod';
 
-const VERIFY_CODE_SCHEMA = Yup.object({
-  resetCode: Yup.string()
-    .required('Code is required')
-    .matches(/^[0-9]{6}$/, 'Code must be 6 digits'),
+const VERIFY_CODE_SCHEMA = z.object({
+  resetCode: z
+    .string()
+    .min(1, 'Code is required')
+    .regex(/^[0-9]{6}$/, 'Code must be 6 digits'),
 });
 
 export default function VerifyCode() {
@@ -45,7 +47,7 @@ export default function VerifyCode() {
   const formik = useFormik({
     initialValues: { resetCode: '' },
     onSubmit: handleResetCode,
-    validationSchema: VERIFY_CODE_SCHEMA,
+    validate: validateWithZod(VERIFY_CODE_SCHEMA),
   });
 
   return (
