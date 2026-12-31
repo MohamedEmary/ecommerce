@@ -2,7 +2,7 @@ import img1 from '../../assets/slider-image-1.jpeg';
 import img2 from '../../assets/slider-image-2.jpeg';
 import img3 from '../../assets/slider-image-3.jpeg';
 
-import Slider from 'react-slick';
+import Slider from '../Slider/Slider';
 
 export default function MainSlider() {
   const settings = {

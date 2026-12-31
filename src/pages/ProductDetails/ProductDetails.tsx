@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
-import Slider from 'react-slick';
+import Slider from '../../components/Slider/Slider';
 import { apiClient } from '../../api/client';
 import { useCart } from '../../context/Cart/cartContext';
 import { useWishlist } from '../../context/Wishlist/wishlistContext';
