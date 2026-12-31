@@ -7,6 +7,7 @@ import { apiClient } from '../../api/client';
 import FormAlert from '../../components/FormAlert/FormAlert';
 import { useAuth } from '../../context/Auth/authContext';
 import type { ApiErrorBody } from '../../types/models';
+import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 
 export default function Login() {
   const [err, setErr] = useState<string | null>(null);
@@ -38,7 +39,7 @@ export default function Login() {
       })
       .catch((error: AxiosError<ApiErrorBody>) => {
         setIsLoading(false);
-        setErr(error.response?.data?.message ?? null);
+        setErr(getApiErrorMessage(error));
       });
   }
 

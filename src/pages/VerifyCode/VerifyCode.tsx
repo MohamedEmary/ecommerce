@@ -6,6 +6,7 @@ import * as Yup from 'yup';
 import { useState, type ButtonHTMLAttributes } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { ApiErrorBody } from '../../types/models';
+import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 
 export default function VerifyCode() {
   const [err, setErr] = useState<string | null>(null);
@@ -33,7 +34,7 @@ export default function VerifyCode() {
       })
       .catch((error: AxiosError<ApiErrorBody>) => {
         setIsLoading(false);
-        setErr(error.response?.data?.message ?? null);
+        setErr(getApiErrorMessage(error));
       });
   }
 

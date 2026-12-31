@@ -41,6 +41,9 @@ export interface CartData {
 
 export interface ApiErrorBody {
   message?: string;
+  errors?: {
+    msg?: string;
+  };
 }
 
 export interface ApiDataResponse<T> {
