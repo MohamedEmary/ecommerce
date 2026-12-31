@@ -3,7 +3,7 @@ import { useFormik } from 'formik';
 import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import * as Yup from 'yup';
+import { z } from 'zod';
 import { apiClient } from '@/api/client';
 import AuthShell from '@/components/AuthShell/AuthShell';
 import FormAlert from '@/components/FormAlert/FormAlert';
@@ -11,13 +11,15 @@ import FormField from '@/components/FormField/FormField';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/Auth/authContext';
 import type { ApiErrorBody } from '@/types/models';
+import { emailSchema } from '@/utils/formSchemas';
 import { getApiErrorMessage } from '@/utils/getApiErrorMessage';
+import { validateWithZod } from '@/utils/validateWithZod';
 
 const DEMO_CREDENTIALS = { email: 'demo1@demo.com', password: '123456@demo' };
 
-const LOGIN_SCHEMA = Yup.object({
-  email: Yup.string().required('Email is required').email('Email is not valid'),
-  password: Yup.string().required('Password is required'),
+const LOGIN_SCHEMA = z.object({
+  email: emailSchema,
+  password: z.string().min(1, 'Password is required'),
 });
 
 export default function Login() {
@@ -49,7 +51,7 @@ export default function Login() {
   const formik = useFormik({
     initialValues: { email: '', password: '' },
     onSubmit: handleLogin,
-    validationSchema: LOGIN_SCHEMA,
+    validate: validateWithZod(LOGIN_SCHEMA),
   });
 
   return (

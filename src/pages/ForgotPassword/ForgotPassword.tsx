@@ -4,17 +4,19 @@ import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { Link, useNavigate } from 'react-router-dom';
-import * as Yup from 'yup';
+import { z } from 'zod';
 import { apiClient } from '@/api/client';
 import AuthShell from '@/components/AuthShell/AuthShell';
 import FormAlert from '@/components/FormAlert/FormAlert';
 import FormField from '@/components/FormField/FormField';
 import { Button } from '@/components/ui/button';
 import type { ApiErrorBody } from '@/types/models';
+import { emailSchema } from '@/utils/formSchemas';
 import { getApiErrorMessage } from '@/utils/getApiErrorMessage';
+import { validateWithZod } from '@/utils/validateWithZod';
 
-const FORGOT_PASSWORD_SCHEMA = Yup.object({
-  email: Yup.string().required('Email is required').email('Email is not valid'),
+const FORGOT_PASSWORD_SCHEMA = z.object({
+  email: emailSchema,
 });
 
 export default function ForgotPassword() {
@@ -46,7 +48,7 @@ export default function ForgotPassword() {
   const formik = useFormik({
     initialValues: { email: '' },
     onSubmit: handleForgotPassword,
-    validationSchema: FORGOT_PASSWORD_SCHEMA,
+    validate: validateWithZod(FORGOT_PASSWORD_SCHEMA),
   });
 
   return (
