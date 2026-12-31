@@ -1,11 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
 import { apiClient } from '@/api/client';
+import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { BRAND } from '@/config/brand';
 import type { ApiDataResponse, Category } from '@/types/models';
 
 export default function Categories() {
-  const { data } = useQuery({
+  const { data, isError, refetch } = useQuery({
     queryKey: ['categories'],
     queryFn: () =>
       apiClient
@@ -24,7 +25,14 @@ export default function Categories() {
           Our Categories
         </h1>
 
-        {data ? (
+        {isError ? (
+          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card py-16 text-center">
+            <p className="text-sm text-secondary-foreground">Could not load categories.</p>
+            <Button variant="outline" size="sm" onClick={() => void refetch()}>
+              Try Again
+            </Button>
+          </div>
+        ) : data ? (
           <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
             {data.map((category) => (
               <article

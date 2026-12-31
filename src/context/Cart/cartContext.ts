@@ -4,11 +4,13 @@ import type { CartData } from '../../types/models';
 export interface CartContextValue {
   cart: CartData | null;
   isLoading: boolean;
+  isError: boolean;
+  isMutating: boolean;
   itemCount: number;
   isDrawerOpen: boolean;
   openDrawer: () => void;
   closeDrawer: () => void;
-  addProduct: (id: string) => Promise<unknown>;
+  addProduct: (id: string, quantity?: number) => Promise<unknown>;
   deleteProduct: (id: string) => Promise<unknown>;
   updateProductQuantity: (id: string, quantity: number) => Promise<unknown>;
   emptyCart: () => Promise<unknown>;
@@ -20,6 +22,8 @@ const noop = () => {};
 export const cartContext = createContext<CartContextValue>({
   cart: null,
   isLoading: false,
+  isError: false,
+  isMutating: false,
   itemCount: 0,
   isDrawerOpen: false,
   openDrawer: noop,

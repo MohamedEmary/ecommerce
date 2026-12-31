@@ -92,6 +92,7 @@ describe('Login', () => {
   it('shows server error message on failed login', async () => {
     const user = userEvent.setup();
     mockedAxios.post.mockRejectedValueOnce({
+      isAxiosError: true,
       response: { data: { message: 'Incorrect email or password' } },
     });
 

@@ -14,7 +14,7 @@ import type { Product } from '@/types/models';
 interface ProductBuyBoxProps {
   product: Product;
   isWished: boolean;
-  onAddToCart: (id: string) => void;
+  onAddToCart: (id: string, quantity: number) => void;
   onToggleWishlist: (id: string) => void;
 }
 
@@ -31,9 +31,7 @@ export default function ProductBuyBox({
   const savings = product.price - displayPrice;
 
   function handleAdd() {
-    for (let i = 0; i < quantity; i += 1) {
-      onAddToCart(productId);
-    }
+    onAddToCart(productId, quantity);
   }
 
   return (
@@ -48,10 +46,10 @@ export default function ProductBuyBox({
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-rating tabular-nums">
           <Star className="h-4 w-4 fill-current" aria-hidden="true" />
           <span className="font-semibold">{product.ratingsAverage}</span>
-          {product.ratingsQuantity !== undefined && (
+          {typeof product.ratingsQuantity === 'number' && (
             <span className="text-secondary-foreground">({product.ratingsQuantity} reviews)</span>
           )}
-          {product.sold !== undefined && (
+          {typeof product.sold === 'number' && (
             <span className="text-muted-foreground">
               · {product.sold.toLocaleString('en-US')} sold
             </span>
@@ -115,7 +113,7 @@ export default function ProductBuyBox({
         </Button>
       </div>
 
-      <div className="divide-y divide-border rounded-xl border border-border bg-card px-4">
+      <div className="divide-y divide-border border-y border-border">
         <div className="flex items-start gap-3 py-3.5">
           <Truck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
           <div>

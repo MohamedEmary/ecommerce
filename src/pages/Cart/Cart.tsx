@@ -8,12 +8,17 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { BRAND, formatEgp } from '@/config/brand';
 import { useCart } from '@/context/Cart/cartContext';
 
-const FLAT_SHIPPING_FEE = 60;
-
 export default function Cart() {
-  const { cart: data, deleteProduct, updateProductQuantity } = useCart();
+  const {
+    cart: data,
+    isLoading,
+    isError,
+    isMutating,
+    deleteProduct,
+    updateProductQuantity,
+  } = useCart();
 
-  if (!data) {
+  if (isLoading) {
     return (
       <div className="container py-16">
         <Spinner />
@@ -21,9 +26,23 @@ export default function Cart() {
     );
   }
 
+  if (isError || !data) {
+    return (
+      <div className="container py-20 text-center">
+        <h1 className="font-display text-2xl font-bold text-foreground">Unable to load your bag</h1>
+        <p className="mt-2 text-sm text-secondary-foreground">
+          Check your connection and try refreshing the page.
+        </p>
+        <Button className="mt-6" asChild>
+          <Link to="/">Back to Home</Link>
+        </Button>
+      </div>
+    );
+  }
+
   const subtotal = data.totalCartPrice;
   const shipping =
-    subtotal >= BRAND.freeShippingThreshold || subtotal === 0 ? 0 : FLAT_SHIPPING_FEE;
+    subtotal >= BRAND.freeShippingThreshold || subtotal === 0 ? 0 : BRAND.flatShippingFee;
 
   return (
     <>
@@ -50,6 +69,7 @@ export default function Cart() {
                   <CartItemRow
                     key={item._id}
                     item={item}
+                    disabled={isMutating}
                     onUpdateQty={(id, qty) => void updateProductQuantity(id, qty)}
                     onRemove={(id) => void deleteProduct(id)}
                   />
@@ -77,7 +97,7 @@ export default function Cart() {
                       </span>
                     </div>
                     <div className="flex justify-between border-t border-border pt-3 text-base font-bold text-foreground">
-                      <span>Total Price</span>
+                      <span>Estimated Total</span>
                       <span>{formatEgp(subtotal + shipping)}</span>
                     </div>
                   </div>

@@ -1,4 +1,3 @@
-import { AxiosError } from 'axios';
 import { useFormik } from 'formik';
 import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
@@ -10,10 +9,21 @@ import FormField from '@/components/FormField/FormField';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { BRAND } from '@/config/brand';
-import type { ApiErrorBody } from '@/types/models';
 import { EGYPT_PHONE_REGEX } from '@/utils/formSchemas';
 import { getApiErrorMessage } from '@/utils/getApiErrorMessage';
 import { validateWithZod } from '@/utils/validateWithZod';
+
+function isSafeCheckoutUrl(raw: string): boolean {
+  try {
+    const parsed = new URL(raw);
+    return (
+      parsed.protocol === 'https:' &&
+      (parsed.hostname === 'checkout.stripe.com' || parsed.hostname.endsWith('.stripe.com'))
+    );
+  } catch {
+    return false;
+  }
+}
 
 const CHECKOUT_SCHEMA = z.object({
   city: z.string().min(1, 'Address is required').min(3, 'Address must be at least 3 characters'),
@@ -30,20 +40,31 @@ export default function Checkout() {
   const { id } = useParams();
 
   function handleCheckout(data: { city: string; details: string; phone: string }) {
+    if (!id) {
+      setErr('Missing cart ID. Please return to your bag.');
+      return;
+    }
     setIsLoading(true);
     setErr(null);
 
     void apiClient
-      .post<{ status: string; session: { url: string } }>(`/orders/checkout-session/${id}`, data, {
-        params: { url: getCheckoutReturnUrl() },
-      })
+      .post<{ status?: string; session?: { url?: string } }>(
+        `/orders/checkout-session/${id}`,
+        data,
+        {
+          params: { url: getCheckoutReturnUrl() },
+        },
+      )
       .then((response) => {
         setIsLoading(false);
-        if (response.data.status === 'success') {
-          window.location.href = response.data.session.url;
+        const sessionUrl = response.data.session?.url;
+        if (response.data.status === 'success' && sessionUrl && isSafeCheckoutUrl(sessionUrl)) {
+          window.location.href = sessionUrl;
+          return;
         }
+        setErr('Unable to start checkout session. Please try again.');
       })
-      .catch((error: AxiosError<ApiErrorBody>) => {
+      .catch((error: unknown) => {
         setIsLoading(false);
         setErr(getApiErrorMessage(error));
       });

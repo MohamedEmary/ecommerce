@@ -1,11 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
 import { apiClient } from '@/api/client';
+import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { BRAND } from '@/config/brand';
 import type { ApiDataResponse, Brand } from '@/types/models';
 
 export default function Brands() {
-  const { data } = useQuery({
+  const { data, isError, refetch } = useQuery({
     queryKey: ['brands'],
     queryFn: () =>
       apiClient.get<ApiDataResponse<Brand[]>>('/brands').then((response) => response.data.data),
@@ -22,7 +23,14 @@ export default function Brands() {
           Our Brands
         </h1>
 
-        {data ? (
+        {isError ? (
+          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card py-16 text-center">
+            <p className="text-sm text-secondary-foreground">Could not load brands.</p>
+            <Button variant="outline" size="sm" onClick={() => void refetch()}>
+              Try Again
+            </Button>
+          </div>
+        ) : data ? (
           <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
             {data.map((brand) => (
               <div

@@ -5,12 +5,19 @@ import type { CartProductItem } from '@/types/models';
 
 interface CartItemRowProps {
   item: CartProductItem;
+  disabled?: boolean;
   onUpdateQty: (productId: string, nextQty: number) => void;
   onRemove: (productId: string) => void;
   onNavigate?: () => void;
 }
 
-export default function CartItemRow({ item, onUpdateQty, onRemove, onNavigate }: CartItemRowProps) {
+export default function CartItemRow({
+  item,
+  disabled = false,
+  onUpdateQty,
+  onRemove,
+  onNavigate,
+}: CartItemRowProps) {
   const productId = item.product._id;
 
   return (
@@ -39,9 +46,10 @@ export default function CartItemRow({ item, onUpdateQty, onRemove, onNavigate }:
           </Link>
           <button
             type="button"
+            disabled={disabled}
             onClick={() => onRemove(productId)}
             aria-label={`Remove ${item.product.title}`}
-            className="shrink-0 rounded p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-destructive"
+            className="shrink-0 rounded p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
           >
             <Trash2 className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -51,9 +59,10 @@ export default function CartItemRow({ item, onUpdateQty, onRemove, onNavigate }:
           <div className="inline-flex items-center rounded-md border border-border bg-card">
             <button
               type="button"
+              disabled={disabled}
               aria-label={`Decrease quantity of ${item.product.title}`}
               onClick={() => onUpdateQty(productId, item.count - 1)}
-              className="flex h-8 w-8 items-center justify-center text-foreground transition-colors hover:bg-muted"
+              className="flex h-8 w-8 items-center justify-center text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
             >
               <Minus className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -62,9 +71,10 @@ export default function CartItemRow({ item, onUpdateQty, onRemove, onNavigate }:
             </span>
             <button
               type="button"
+              disabled={disabled}
               aria-label={`Increase quantity of ${item.product.title}`}
               onClick={() => onUpdateQty(productId, item.count + 1)}
-              className="flex h-8 w-8 items-center justify-center text-foreground transition-colors hover:bg-muted"
+              className="flex h-8 w-8 items-center justify-center text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             </button>

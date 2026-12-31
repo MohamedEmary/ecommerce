@@ -38,7 +38,7 @@ describe('Register', () => {
     expect(screen.getByText('Phone number is required')).toBeInTheDocument();
   });
 
-  it('registers account, stores token from response, and navigates to /login', async () => {
+  it('registers account, stores token from response, and navigates home', async () => {
     const user = userEvent.setup();
     const setUserToken = vi.fn();
     mockedAxios.post.mockResolvedValueOnce({
@@ -48,7 +48,7 @@ describe('Register', () => {
     renderWithProviders(
       <Routes>
         <Route path="/register" element={<Register />} />
-        <Route path="/login" element={<div>Login Page</div>} />
+        <Route path="/" element={<div>Home Page</div>} />
       </Routes>,
       {
         route: '/register',
@@ -64,7 +64,7 @@ describe('Register', () => {
     await user.click(screen.getByRole('button', { name: 'Register' }));
 
     await waitFor(() => {
-      expect(screen.getByText('Login Page')).toBeInTheDocument();
+      expect(screen.getByText('Home Page')).toBeInTheDocument();
     });
     expect(setUserToken).toHaveBeenCalledWith('signup-jwt');
     expect(localStorage.getItem('authToken')).toBe('signup-jwt');
@@ -74,6 +74,7 @@ describe('Register', () => {
   it('shows error banner and toast when registration fails', async () => {
     const user = userEvent.setup();
     mockedAxios.post.mockRejectedValueOnce({
+      isAxiosError: true,
       response: { data: { message: 'Account Already Exists' } },
     });
 

@@ -1,4 +1,3 @@
-import { AxiosError } from 'axios';
 import { useFormik } from 'formik';
 import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
@@ -10,7 +9,6 @@ import AuthShell from '@/components/AuthShell/AuthShell';
 import FormAlert from '@/components/FormAlert/FormAlert';
 import FormField from '@/components/FormField/FormField';
 import { Button } from '@/components/ui/button';
-import type { ApiErrorBody } from '@/types/models';
 import { emailSchema } from '@/utils/formSchemas';
 import { getApiErrorMessage } from '@/utils/getApiErrorMessage';
 import { validateWithZod } from '@/utils/validateWithZod';
@@ -29,17 +27,19 @@ export default function ForgotPassword() {
     setErr(null);
 
     apiClient
-      .post<{ statusMsg: string }>('/auth/forgotPasswords', data)
+      .post<{ statusMsg?: string }>('/auth/forgotPasswords', data)
       .then((res) => {
-        setErr(null);
-        toast.success('An email has been sent to you!');
         setIsLoading(false);
         if (res.data.statusMsg === 'success') {
+          setErr(null);
+          toast.success('An email has been sent to you!');
           localStorage.setItem('email', data.email);
           void navigate('verifyCode');
+          return;
         }
+        setErr('Unable to send reset code. Please try again.');
       })
-      .catch((error: AxiosError<ApiErrorBody>) => {
+      .catch((error: unknown) => {
         setIsLoading(false);
         setErr(getApiErrorMessage(error));
       });

@@ -38,8 +38,8 @@ describe('ProductBuyBox', () => {
 
     await user.click(screen.getByRole('button', { name: 'Increase quantity' }));
     await user.click(screen.getAllByRole('button', { name: 'Add to Cart' })[0]);
-    expect(onAddToCart).toHaveBeenCalledTimes(2);
-    expect(onAddToCart).toHaveBeenCalledWith('p-1');
+    expect(onAddToCart).toHaveBeenCalledTimes(1);
+    expect(onAddToCart).toHaveBeenCalledWith('p-1', 2);
 
     await user.click(screen.getByRole('button', { name: 'Add to wishlist' }));
     expect(onToggleWishlist).toHaveBeenCalledWith('p-1');

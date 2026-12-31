@@ -1,9 +1,11 @@
-import { Heart, LogOut, ShoppingBag } from 'lucide-react';
+import { useQueryClient } from '@tanstack/react-query';
+import { Heart, LogOut, ShoppingBag, User } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import BrandWordmark from '@/components/BrandWordmark/BrandWordmark';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/Auth/authContext';
 import { useCart } from '@/context/Cart/cartContext';
+import { useProducts } from '@/context/Products/productsContext';
 import { useWishlist } from '@/context/Wishlist/wishlistContext';
 import MobileNavSheet from './MobileNavSheet';
 import NavbarSearch from './NavbarSearch';
@@ -16,13 +18,19 @@ const AUTH_NAV_LINKS = [
 
 export default function Navbar() {
   const { userToken, setUserToken } = useAuth();
-  const { itemCount, openDrawer } = useCart();
+  const { itemCount, openDrawer, closeDrawer } = useCart();
   const { wishlistIds } = useWishlist();
+  const { setSearchRes } = useProducts();
+  const queryClient = useQueryClient();
   const location = useLocation();
 
   function logout() {
-    setUserToken(null);
     localStorage.removeItem('authToken');
+    setUserToken(null);
+    closeDrawer();
+    setSearchRes(null);
+    queryClient.removeQueries({ queryKey: ['cart'] });
+    queryClient.removeQueries({ queryKey: ['wishlist'] });
   }
 
   const navLinks = userToken
@@ -40,9 +48,9 @@ export default function Navbar() {
           <Link to="/" className="shrink-0">
             <BrandWordmark className="text-2xl lg:text-3xl" />
           </Link>
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
-            {userToken &&
-              AUTH_NAV_LINKS.map((item) => {
+          {userToken && (
+            <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
+              {AUTH_NAV_LINKS.map((item) => {
                 const isActive = location.pathname === item.to;
                 return (
                   <Link
@@ -57,7 +65,8 @@ export default function Navbar() {
                   </Link>
                 );
               })}
-          </nav>
+            </nav>
+          )}
         </div>
 
         {userToken && <NavbarSearch className="hidden max-w-md flex-1 lg:block" />}
@@ -78,10 +87,16 @@ export default function Navbar() {
               <Button
                 variant="outline"
                 size="sm"
-                className="hidden rounded-full sm:inline-flex"
+                className="hidden gap-2 rounded-full pl-1.5 sm:inline-flex"
                 asChild
               >
                 <Link to="/login" onClick={logout}>
+                  <span
+                    aria-hidden="true"
+                    className="flex h-6 w-6 items-center justify-center rounded-full bg-muted text-foreground"
+                  >
+                    <User className="h-3.5 w-3.5" />
+                  </span>
                   <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                   Logout
                 </Link>

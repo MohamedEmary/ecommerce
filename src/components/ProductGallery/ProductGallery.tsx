@@ -19,8 +19,10 @@ export default function ProductGallery({ images, title, discountPercent }: Produ
     }
     const onSelect = () => setSelectedIndex(emblaApi.selectedScrollSnap());
     emblaApi.on('select', onSelect);
+    emblaApi.on('reInit', onSelect);
     return () => {
       emblaApi.off('select', onSelect);
+      emblaApi.off('reInit', onSelect);
     };
   }, [emblaApi]);
 
@@ -40,7 +42,7 @@ export default function ProductGallery({ images, title, discountPercent }: Produ
         <div ref={emblaRef} className="overflow-hidden">
           <div className="flex">
             {images.map((src, index) => (
-              <div key={src} className="aspect-[3/4] min-w-0 flex-[0_0_100%] bg-card">
+              <div key={`${src}-${index}`} className="aspect-[3/4] min-w-0 flex-[0_0_100%] bg-card">
                 <img
                   src={src}
                   alt={`${title} ${index + 1}`}
@@ -80,7 +82,7 @@ export default function ProductGallery({ images, title, discountPercent }: Produ
             const isActive = index === selectedIndex;
             return (
               <button
-                key={src}
+                key={`${src}-${index}`}
                 type="button"
                 aria-label={`View image ${index + 1}`}
                 aria-current={isActive ? 'true' : undefined}

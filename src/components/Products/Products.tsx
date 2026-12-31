@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
 import ProductFilters, { type SortOption } from '@/components/ProductFilters/ProductFilters';
 import ProductItem from '@/components/ProductItem/ProductItem';
+import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { getDiscountPercent } from '@/config/brand';
 import { useProducts } from '@/context/Products/productsContext';
 import { useWishlist } from '@/context/Wishlist/wishlistContext';
 import type { Product } from '@/types/models';
@@ -57,7 +59,22 @@ export default function Products({
         onSortChange={setSortBy}
       />
 
-      {data ? (
+      {!data ? (
+        <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((idx) => (
+            <Skeleton key={idx} className="aspect-[3/4.6] rounded-xl" />
+          ))}
+        </div>
+      ) : visibleProducts.length === 0 ? (
+        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card py-16 text-center">
+          <p className="text-sm font-medium text-secondary-foreground">
+            No products match this filter right now.
+          </p>
+          <Button variant="outline" size="sm" onClick={() => setFilter('All')}>
+            Reset filters
+          </Button>
+        </div>
+      ) : (
         <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
           {visibleProducts.map((product) => (
             <ProductItem
@@ -66,12 +83,6 @@ export default function Products({
               isWished={wishlistIds.has(product._id)}
               handleWishlist={(id) => void toggleWishlist(id)}
             />
-          ))}
-        </div>
-      ) : (
-        <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
-          {[0, 1, 2, 3, 4, 5, 6, 7].map((idx) => (
-            <Skeleton key={idx} className="aspect-[3/4.6] rounded-xl" />
           ))}
         </div>
       )}
@@ -84,7 +95,7 @@ function matchesFilter(product: Product, filter: string): boolean {
     return true;
   }
   if (filter === 'On Sale') {
-    return product.priceAfterDiscount !== undefined && product.priceAfterDiscount < product.price;
+    return getDiscountPercent(product.price, product.priceAfterDiscount) !== null;
   }
   return product.category?.name === filter;
 }
