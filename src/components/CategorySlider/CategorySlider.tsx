@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import Slider from 'react-slick';
+import Slider from '../Slider/Slider';
 import { apiClient } from '../../api/client';
 import type { ApiDataResponse, Category } from '../../types/models';
 import Spinner from '../Spinner/Spinner';
