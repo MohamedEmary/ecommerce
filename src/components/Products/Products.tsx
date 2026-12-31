@@ -8,7 +8,7 @@ export default function Products() {
   const { wishlistIds, toggleWishlist } = useWishlist();
 
   return (
-    <div className="container flex flex-wrap items-center">
+    <div className="container flex flex-wrap items-stretch">
       <h3 className="text-3xl font-medium mb-5 w-full">Our Products</h3>
       {data ? (
         data.map((product) => (
