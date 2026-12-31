@@ -19,9 +19,6 @@ vi.mock('flowbite', () => ({
 vi.mock('react-slick', () => ({
   default: ({ children }: PropsWithChildren) => <div>{children}</div>,
 }));
-vi.mock('react-detect-offline', () => ({
-  Offline: ({ children }: PropsWithChildren) => <>{children}</>,
-}));
 
 const mockedClient = vi.mocked(apiClient);
 

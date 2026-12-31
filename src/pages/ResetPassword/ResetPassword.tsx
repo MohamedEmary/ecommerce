@@ -5,7 +5,6 @@ import { useState, type ButtonHTMLAttributes } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiClient } from '../../api/client';
 import { useAuth } from '../../context/Auth/authContext';
-import { Helmet } from 'react-helmet';
 import toast from 'react-hot-toast';
 import type { ApiErrorBody } from '../../types/models';
 
@@ -67,9 +66,7 @@ export default function ResetPassword() {
 
   return (
     <>
-      <Helmet>
-        <title>Reset Password</title>
-      </Helmet>
+      <title>Reset Password</title>
 
       <form
         method="post"
