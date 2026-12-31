@@ -12,25 +12,19 @@ export default function CartProvider({ children }: PropsWithChildren) {
 
   const { data: cart = null, isLoading } = useQuery({
     queryKey: ['cart', userToken],
-    queryFn: () =>
-      apiClient
-        .get<ApiDataResponse<CartData>>('/cart')
-        .then((r) => r.data.data),
+    queryFn: () => apiClient.get<ApiDataResponse<CartData>>('/cart').then((r) => r.data.data),
     enabled: Boolean(userToken),
   });
 
-  const invalidateCart = () =>
-    queryClient.invalidateQueries({ queryKey: ['cart'] });
+  const invalidateCart = () => queryClient.invalidateQueries({ queryKey: ['cart'] });
 
   const addMutation = useMutation({
-    mutationFn: (id: string) =>
-      apiClient.post('/cart', { productId: id }).then((r) => r.data),
+    mutationFn: (id: string) => apiClient.post('/cart', { productId: id }).then((r) => r.data),
     onSuccess: invalidateCart,
   });
 
   const deleteMutation = useMutation({
-    mutationFn: (id: string) =>
-      apiClient.delete(`/cart/${id}`).then((r) => r.data),
+    mutationFn: (id: string) => apiClient.delete(`/cart/${id}`).then((r) => r.data),
     onSuccess: invalidateCart,
   });
 
@@ -61,10 +55,7 @@ export default function CartProvider({ children }: PropsWithChildren) {
     });
   }
 
-  function updateProductQuantity(
-    id: string,
-    quantity: number,
-  ): Promise<unknown> {
+  function updateProductQuantity(id: string, quantity: number): Promise<unknown> {
     return toast.promise(updateMutation.mutateAsync({ id, quantity }), {
       loading: 'Updating product quantity...',
       success: 'Product quantity updated successfully!',

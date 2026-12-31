@@ -3,22 +3,10 @@ import { render, type RenderResult } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { vi } from 'vitest';
-import {
-  authContext,
-  type AuthContextValue,
-} from '../context/Auth/authContext';
-import {
-  cartContext,
-  type CartContextValue,
-} from '../context/Cart/cartContext';
-import {
-  productsContext,
-  type ProductsContextValue,
-} from '../context/Products/productsContext';
-import {
-  wishlistContext,
-  type WishlistContextValue,
-} from '../context/Wishlist/wishlistContext';
+import { authContext, type AuthContextValue } from '../context/Auth/authContext';
+import { cartContext, type CartContextValue } from '../context/Cart/cartContext';
+import { productsContext, type ProductsContextValue } from '../context/Products/productsContext';
+import { wishlistContext, type WishlistContextValue } from '../context/Wishlist/wishlistContext';
 
 export function createTestQueryClient(): QueryClient {
   return new QueryClient({
@@ -85,9 +73,7 @@ export function renderWithProviders(
 
   if (productsValue) {
     content = (
-      <productsContext.Provider
-        value={{ ...defaultProductsValue, ...productsValue }}
-      >
+      <productsContext.Provider value={{ ...defaultProductsValue, ...productsValue }}>
         {content}
       </productsContext.Provider>
     );
@@ -95,9 +81,7 @@ export function renderWithProviders(
 
   if (wishlistValue) {
     content = (
-      <wishlistContext.Provider
-        value={{ ...defaultWishlistValue, ...wishlistValue }}
-      >
+      <wishlistContext.Provider value={{ ...defaultWishlistValue, ...wishlistValue }}>
         {content}
       </wishlistContext.Provider>
     );
@@ -119,9 +103,7 @@ export function renderWithProviders(
     );
   }
 
-  content = (
-    <QueryClientProvider client={queryClient}>{content}</QueryClientProvider>
-  );
+  content = <QueryClientProvider client={queryClient}>{content}</QueryClientProvider>;
 
   if (withRouter) {
     content = <MemoryRouter initialEntries={[route]}>{content}</MemoryRouter>;

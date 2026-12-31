@@ -21,9 +21,7 @@ describe('Navbar', () => {
       productsValue: { data: [], setSearchRes: vi.fn() },
     });
 
-    expect(screen.getByRole('link', { name: /login/i })).toHaveClass(
-      'text-white',
-    );
+    expect(screen.getByRole('link', { name: /login/i })).toHaveClass('text-white');
     expect(screen.getByRole('link', { name: /register/i })).toBeInTheDocument();
     expect(screen.queryByPlaceholderText('Search...')).not.toBeInTheDocument();
   });
