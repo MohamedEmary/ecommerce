@@ -6,7 +6,7 @@ import Cart from './Cart';
 
 describe('Cart', () => {
   it('shows spinner while cart data is null', () => {
-    const { container } = renderWithProviders(<Cart />, {
+    renderWithProviders(<Cart />, {
       cartValue: {
         cart: null,
         isLoading: true,
@@ -15,7 +15,7 @@ describe('Cart', () => {
       },
     });
 
-    expect(container.querySelector('span')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeInTheDocument();
   });
 
   it('shows empty state when cart has no products', () => {
@@ -28,7 +28,7 @@ describe('Cart', () => {
     });
 
     expect(screen.getByText('Wow, such empty!')).toBeInTheDocument();
-    expect(screen.getByText('EGP 0')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Continue Shopping' })).toHaveAttribute('href', '/');
   });
 
   it('updates quantity, uses product alt text, and deletes product', async () => {
@@ -61,21 +61,20 @@ describe('Cart', () => {
 
     expect(screen.getByAltText('Watch')).toBeInTheDocument();
     expect(screen.getAllByText('EGP 400')).toHaveLength(2);
+    expect(screen.getByText('EGP 60')).toBeInTheDocument();
+    expect(screen.getByText('EGP 460')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Place Order' })).toHaveAttribute(
       'href',
       '/checkout/cart-1',
     );
 
-    const qtyButtons = screen.getAllByRole('button', {
-      name: 'Quantity button',
-    });
-    await user.click(qtyButtons[0]);
+    await user.click(screen.getByRole('button', { name: 'Decrease quantity of Watch' }));
     expect(updateProductQuantity).toHaveBeenCalledWith('p1', 1);
 
-    await user.click(qtyButtons[1]);
+    await user.click(screen.getByRole('button', { name: 'Increase quantity of Watch' }));
     expect(updateProductQuantity).toHaveBeenCalledWith('p1', 3);
 
-    await user.click(screen.getByRole('button', { name: 'Remove' }));
+    await user.click(screen.getByRole('button', { name: 'Remove Watch' }));
     expect(deleteProduct).toHaveBeenCalledWith('p1');
   });
 });
