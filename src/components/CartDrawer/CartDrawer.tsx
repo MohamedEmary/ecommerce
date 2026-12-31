@@ -29,7 +29,11 @@ export default function CartDrawer() {
     subtotal >= BRAND.freeShippingThreshold || subtotal === 0 ? 0 : FLAT_SHIPPING_FEE;
   const estimatedTotal = subtotal + shipping;
   const cartIds = new Set(items.map((item) => item.product._id));
-  const upsell = products?.find((product) => !cartIds.has(product._id));
+  const cartTitles = new Set(items.map((item) => item.product.title.trim().toLowerCase()));
+  const upsell =
+    products?.find(
+      (product) => !cartIds.has(product._id) && !cartTitles.has(product.title.trim().toLowerCase()),
+    ) ?? products?.find((product) => !cartIds.has(product._id));
 
   return (
     <Sheet open={isDrawerOpen} onOpenChange={(open) => !open && closeDrawer()}>
@@ -76,7 +80,9 @@ export default function CartDrawer() {
               </div>
               <div className="flex items-center justify-between text-secondary-foreground">
                 <span>Shipping</span>
-                <span className="font-medium text-primary tabular-nums">
+                <span
+                  className={`font-medium tabular-nums ${shipping === 0 ? 'text-primary' : 'text-foreground'}`}
+                >
                   {shipping === 0 ? 'FREE' : formatEgp(shipping)}
                 </span>
               </div>

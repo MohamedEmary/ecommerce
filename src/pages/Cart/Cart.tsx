@@ -70,7 +70,9 @@ export default function Cart() {
                     </div>
                     <div className="flex justify-between text-secondary-foreground">
                       <span>Shipping</span>
-                      <span className="font-medium text-primary">
+                      <span
+                        className={`font-medium ${shipping === 0 ? 'text-primary' : 'text-foreground'}`}
+                      >
                         {shipping === 0 ? 'FREE' : formatEgp(shipping)}
                       </span>
                     </div>

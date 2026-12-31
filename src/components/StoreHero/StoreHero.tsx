@@ -11,8 +11,21 @@ interface StoreHeroProps {
 
 export default function StoreHero({ onShopBestsellers, onShopSale }: StoreHeroProps) {
   const { data } = useProducts();
-  const featured = data?.[0];
-  const secondary = data?.[1];
+  const featured =
+    data?.find((item) => getDiscountPercent(item.price, item.priceAfterDiscount) !== null) ??
+    data?.[0];
+  const secondary =
+    data?.find(
+      (item) =>
+        item._id !== featured?._id &&
+        item.title.toLowerCase() !== featured?.title.toLowerCase() &&
+        item.category?.name !== featured?.category?.name,
+    ) ??
+    data?.find(
+      (item) =>
+        item._id !== featured?._id && item.title.toLowerCase() !== featured?.title.toLowerCase(),
+    ) ??
+    data?.find((item) => item._id !== featured?._id);
   const featuredDiscount = featured
     ? getDiscountPercent(featured.price, featured.priceAfterDiscount)
     : null;
@@ -68,7 +81,7 @@ export default function StoreHero({ onShopBestsellers, onShopSale }: StoreHeroPr
                   </p>
                   <p className="truncate text-sm font-semibold text-foreground">{featured.title}</p>
                 </div>
-                <span className="shrink-0 text-sm font-bold text-primary tabular-nums">
+                <span className="shrink-0 text-sm font-bold text-foreground tabular-nums">
                   {formatEgp(featured.priceAfterDiscount ?? featured.price)}
                 </span>
               </div>
@@ -80,7 +93,7 @@ export default function StoreHero({ onShopBestsellers, onShopSale }: StoreHeroPr
               <p className="font-display text-3xl font-extrabold tracking-tight tabular-nums">
                 4.8 / 5
               </p>
-              <p className="mt-1 text-xs text-primary-on-dark">12,400+ verified orders</p>
+              <p className="mt-1 text-xs text-primary-on-dark">12,400+ orders</p>
             </div>
             {secondary && (
               <Link
