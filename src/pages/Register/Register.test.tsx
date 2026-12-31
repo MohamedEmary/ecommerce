@@ -60,7 +60,7 @@ describe('Register', () => {
     await user.type(screen.getByLabelText('Email address'), 'mohamed@example.com');
     await user.type(screen.getByLabelText('Password'), 'Pass@1234');
     await user.type(screen.getByLabelText('Confirm password'), 'Pass@1234');
-    await user.type(screen.getByLabelText('Phone number (123-456-7890)'), '01012345678');
+    await user.type(screen.getByLabelText('Phone number (01012345678)'), '01012345678');
     await user.click(screen.getByRole('button', { name: 'Register' }));
 
     await waitFor(() => {
@@ -86,10 +86,27 @@ describe('Register', () => {
     await user.type(screen.getByLabelText('Email address'), 'mohamed@example.com');
     await user.type(screen.getByLabelText('Password'), 'Pass@1234');
     await user.type(screen.getByLabelText('Confirm password'), 'Pass@1234');
-    await user.type(screen.getByLabelText('Phone number (123-456-7890)'), '01012345678');
+    await user.type(screen.getByLabelText('Phone number (01012345678)'), '01012345678');
     await user.click(screen.getByRole('button', { name: 'Register' }));
 
     expect(await screen.findByText('Account Already Exists')).toBeInTheDocument();
     expect(toast.error).toHaveBeenCalledWith('Please try again');
+  });
+
+  it('rejects mismatched passwords and invalid phone format', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Register />, {
+      authValue: { userToken: null, setUserToken: vi.fn() },
+    });
+
+    await user.type(screen.getByLabelText('Name'), 'Mohamed');
+    await user.type(screen.getByLabelText('Email address'), 'mohamed@example.com');
+    await user.type(screen.getByLabelText('Password'), 'Pass@1234');
+    await user.type(screen.getByLabelText('Confirm password'), 'Other@1234');
+    await user.type(screen.getByLabelText('Phone number (01012345678)'), '123-456-7890');
+    await user.click(screen.getByRole('button', { name: 'Register' }));
+
+    expect(await screen.findByText('Passwords do not match')).toBeInTheDocument();
+    expect(screen.getByText('Phone number is not valid (01012345678)')).toBeInTheDocument();
   });
 });

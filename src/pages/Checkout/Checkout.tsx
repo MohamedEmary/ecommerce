@@ -7,7 +7,7 @@ import { apiClient, getCheckoutReturnUrl } from '@/api/client';
 import FormAlert from '@/components/FormAlert/FormAlert';
 import FormField from '@/components/FormField/FormField';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { BRAND } from '@/config/brand';
 import { EGYPT_PHONE_REGEX } from '@/utils/formSchemas';
 import { getApiErrorMessage } from '@/utils/getApiErrorMessage';
@@ -26,7 +26,11 @@ function isSafeCheckoutUrl(raw: string): boolean {
 }
 
 const CHECKOUT_SCHEMA = z.object({
-  city: z.string().min(1, 'Address is required').min(3, 'Address must be at least 3 characters'),
+  city: z
+    .string()
+    .trim()
+    .min(1, 'Address is required')
+    .min(3, 'Address must be at least 3 characters'),
   details: z.string(),
   phone: z
     .string()
@@ -50,7 +54,7 @@ export default function Checkout() {
     void apiClient
       .post<{ status?: string; session?: { url?: string } }>(
         `/orders/checkout-session/${id}`,
-        data,
+        { ...data, city: data.city.trim() },
         {
           params: { url: getCheckoutReturnUrl() },
         },
@@ -82,11 +86,13 @@ export default function Checkout() {
       <div className="container py-12">
         <Card className="mx-auto max-w-md">
           <CardHeader>
-            <CardTitle>Checkout</CardTitle>
+            <h1 className="font-display text-2xl font-bold leading-tight tracking-tight">
+              Checkout
+            </h1>
           </CardHeader>
           <CardContent>
             {err && <FormAlert message={err} />}
-            <form method="post" className="space-y-4" onSubmit={formik.handleSubmit}>
+            <form method="post" noValidate className="space-y-4" onSubmit={formik.handleSubmit}>
               <FormField
                 id="details"
                 name="details"
@@ -116,7 +122,14 @@ export default function Checkout() {
                 error={formik.touched.phone && formik.errors.phone}
               />
               <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
-                {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Checkout'}
+                {isLoading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    <span className="sr-only">Submitting...</span>
+                  </>
+                ) : (
+                  'Checkout'
+                )}
               </Button>
             </form>
           </CardContent>

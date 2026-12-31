@@ -48,15 +48,6 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
-
-  dialog:modal {
-    overscroll-behavior: contain;
-  }
-
-  dialog::backdrop {
-    overflow: hidden;
-    overscroll-behavior: contain;
-  }
 }
 
 @utility container {

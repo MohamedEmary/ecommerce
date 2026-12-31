@@ -63,7 +63,7 @@ export default function ForgotPassword() {
       }
     >
       {err && <FormAlert message={err} />}
-      <form method="post" className="space-y-4" onSubmit={formik.handleSubmit}>
+      <form method="post" noValidate className="space-y-4" onSubmit={formik.handleSubmit}>
         <FormField
           id="email"
           name="email"
@@ -76,7 +76,14 @@ export default function ForgotPassword() {
           error={formik.touched.email && formik.errors.email}
         />
         <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
-          {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Reset Password'}
+          {isLoading ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <span className="sr-only">Submitting...</span>
+            </>
+          ) : (
+            'Reset Password'
+          )}
         </Button>
       </form>
     </AuthShell>

@@ -10,18 +10,19 @@ import FormAlert from '@/components/FormAlert/FormAlert';
 import FormField from '@/components/FormField/FormField';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/Auth/authContext';
-import { strongPasswordSchema } from '@/utils/formSchemas';
+import { emailSchema, strongPasswordSchema } from '@/utils/formSchemas';
 import { getApiErrorMessage } from '@/utils/getApiErrorMessage';
 import { validateWithZod } from '@/utils/validateWithZod';
 
 const RESET_PASSWORD_SCHEMA = z.object({
-  email: z.string(),
+  email: emailSchema,
   newPassword: strongPasswordSchema,
 });
 
 export default function ResetPassword() {
   const [err, setErr] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [storedEmail] = useState(() => localStorage.getItem('email') ?? '');
   const { setUserToken } = useAuth();
   const navigate = useNavigate();
 
@@ -29,7 +30,10 @@ export default function ResetPassword() {
     setIsLoading(true);
     setErr(null);
     apiClient
-      .put<{ token?: string }>('/auth/resetPassword', data)
+      .put<{ token?: string }>('/auth/resetPassword', {
+        email: data.email.trim(),
+        newPassword: data.newPassword,
+      })
       .then((res) => {
         setIsLoading(false);
         const token = res.data.token;
@@ -53,7 +57,7 @@ export default function ResetPassword() {
 
   const formik = useFormik({
     initialValues: {
-      email: localStorage.getItem('email') ?? '',
+      email: storedEmail,
       newPassword: '',
     },
     onSubmit: handleReset,
@@ -67,7 +71,20 @@ export default function ResetPassword() {
       description="Choose a strong password with at least 8 characters, a number, and a symbol."
     >
       {err && <FormAlert message={err} />}
-      <form method="post" className="space-y-4" onSubmit={formik.handleSubmit}>
+      <form method="post" noValidate className="space-y-4" onSubmit={formik.handleSubmit}>
+        {!storedEmail && (
+          <FormField
+            id="email"
+            name="email"
+            type="email"
+            label="Email address"
+            autoComplete="email"
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            value={formik.values.email}
+            error={formik.touched.email && formik.errors.email}
+          />
+        )}
         <FormField
           id="newPassword"
           name="newPassword"
@@ -80,7 +97,14 @@ export default function ResetPassword() {
           error={formik.touched.newPassword && formik.errors.newPassword}
         />
         <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
-          {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Submit'}
+          {isLoading ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <span className="sr-only">Submitting...</span>
+            </>
+          ) : (
+            'Submit'
+          )}
         </Button>
       </form>
     </AuthShell>

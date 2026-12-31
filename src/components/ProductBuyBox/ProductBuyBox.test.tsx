@@ -61,4 +61,19 @@ describe('ProductBuyBox', () => {
     await user.click(screen.getByRole('button', { name: 'Shipping & Delivery' }));
     expect(screen.getByText(/Standard delivery takes 1-3 business days/i)).toBeInTheDocument();
   });
+
+  it('handles null sold and ratingsQuantity without crashing', () => {
+    render(
+      <ProductBuyBox
+        product={{ ...SAMPLE_PRODUCT, sold: null, ratingsQuantity: null }}
+        isWished={false}
+        onAddToCart={vi.fn()}
+        onToggleWishlist={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByText('Running Shoe')).toBeInTheDocument();
+    expect(screen.queryByText(/sold/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/reviews/)).not.toBeInTheDocument();
+  });
 });

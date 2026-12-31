@@ -45,6 +45,9 @@ export function SheetContent({ side = 'right', className, children, ...props }: 
         {...props}
       >
         {children}
+        <DialogPrimitive.Description className="sr-only">
+          Drawer dialog panel
+        </DialogPrimitive.Description>
         <DialogPrimitive.Close
           aria-label="Close"
           className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-muted text-foreground transition-colors hover:bg-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

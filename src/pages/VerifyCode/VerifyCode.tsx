@@ -57,7 +57,7 @@ export default function VerifyCode() {
       description="Please enter the 6 digit code we sent via email."
     >
       {err && <FormAlert message={err} />}
-      <form method="post" className="space-y-4" onSubmit={formik.handleSubmit}>
+      <form method="post" noValidate className="space-y-4" onSubmit={formik.handleSubmit}>
         <FormField
           id="resetCode"
           name="resetCode"
@@ -70,7 +70,14 @@ export default function VerifyCode() {
           error={formik.touched.resetCode && formik.errors.resetCode}
         />
         <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
-          {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Submit'}
+          {isLoading ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <span className="sr-only">Submitting...</span>
+            </>
+          ) : (
+            'Submit'
+          )}
         </Button>
       </form>
     </AuthShell>

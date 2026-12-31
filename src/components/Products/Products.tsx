@@ -80,6 +80,7 @@ export default function Products({
             <ProductItem
               key={product._id}
               product={product}
+              headingAs="h3"
               isWished={wishlistIds.has(product._id)}
               handleWishlist={(id) => void toggleWishlist(id)}
             />

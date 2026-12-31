@@ -26,12 +26,12 @@ export default function FreeShippingBar({ subtotal }: FreeShippingBarProps) {
           </>
         )}
       </div>
-      <div className="h-2 w-full overflow-hidden rounded-full bg-primary-soft-border">
-        <div
-          className="h-full rounded-full bg-primary transition-all duration-300"
-          style={{ width: `${progress}%` }}
-        />
-      </div>
+      <progress
+        aria-label="Free shipping progress"
+        value={progress}
+        max={100}
+        className="block h-2 w-full overflow-hidden rounded-full bg-primary-soft-border [&::-moz-progress-bar]:rounded-full [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:rounded-full [&::-webkit-progress-bar]:bg-primary-soft-border [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-primary [&::-webkit-progress-value]:transition-all"
+      />
     </div>
   );
 }

@@ -50,9 +50,9 @@ export default function Footer() {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
             <div>
-              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-background/60">
+              <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-background/60">
                 Shop
-              </h3>
+              </h2>
               <ul className="mt-4 space-y-2.5 text-sm text-background/90">
                 {userToken ? (
                   <>
@@ -100,9 +100,9 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-background/60">
+              <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-background/60">
                 Support
-              </h3>
+              </h2>
               <ul className="mt-4 space-y-2.5 text-sm text-background/90">
                 <li>Shipping Info</li>
                 <li>30-Day Returns</li>
@@ -112,9 +112,9 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-background/60">
+              <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-background/60">
                 Connect
-              </h3>
+              </h2>
               <ul className="mt-4 space-y-2.5 text-sm text-background/90">
                 <li>
                   <a
