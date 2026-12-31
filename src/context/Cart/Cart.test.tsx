@@ -1,143 +1,105 @@
-import { renderHook } from '@testing-library/react';
-import axios from 'axios';
-import { useContext, type PropsWithChildren } from 'react';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import type { PropsWithChildren } from 'react';
 import toast from 'react-hot-toast';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { authContext } from '../Auth/Auth';
-import CartContextProvider, { cartContext } from './Cart';
+import { apiClient } from '../../api/client';
+import { createTestQueryClient } from '../../test/testUtils';
+import { authContext } from '../Auth/authContext';
+import { useCart } from './cartContext';
+import CartProvider from './CartProvider';
 
-vi.mock('axios');
+vi.mock('../../api/client', () => ({
+  apiClient: {
+    get: vi.fn(),
+    post: vi.fn(),
+    put: vi.fn(),
+    delete: vi.fn(),
+  },
+}));
 vi.mock('react-hot-toast', () => {
   const toastMock = {
-    promise: vi.fn((promise) => promise),
+    promise: vi.fn((promise: Promise<unknown>) => promise),
   };
-  return {
-    default: toastMock,
-    toast: toastMock,
-  };
+  return { default: toastMock, toast: toastMock };
 });
 
-const mockedAxios = vi.mocked(axios, true);
+const mockedClient = vi.mocked(apiClient);
 
-function wrapper({ children }: PropsWithChildren) {
+function CartConsumer() {
+  const {
+    cart,
+    isLoading,
+    addProduct,
+    deleteProduct,
+    updateProductQuantity,
+    emptyCart,
+  } = useCart();
+
+  return (
+    <div>
+      <span data-testid="loading">{String(isLoading)}</span>
+      <span data-testid="total">{cart?.totalCartPrice ?? 0}</span>
+      <button onClick={() => void addProduct('p1')}>Add</button>
+      <button onClick={() => void deleteProduct('p1')}>Delete</button>
+      <button onClick={() => void updateProductQuantity('p1', 3)}>
+        Update
+      </button>
+      <button onClick={() => void emptyCart()}>Empty</button>
+    </div>
+  );
+}
+
+function Wrapper({ children }: PropsWithChildren) {
   return (
     <authContext.Provider
       value={{ userToken: 'tok-123', setUserToken: vi.fn() }}
     >
-      <CartContextProvider>{children}</CartContextProvider>
+      <QueryClientProvider client={createTestQueryClient()}>
+        <CartProvider>{children}</CartProvider>
+      </QueryClientProvider>
     </authContext.Provider>
   );
 }
 
-describe('CartContextProvider', () => {
+describe('CartProvider', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it('gets cart products and returns response data', async () => {
-    mockedAxios.mockResolvedValueOnce({
-      data: { data: { products: [{ _id: '1' }] } },
+  it('loads cart and executes cart mutations', async () => {
+    const user = userEvent.setup();
+    mockedClient.get.mockResolvedValue({
+      data: { data: { _id: 'c1', totalCartPrice: 300, products: [] } },
     });
-    const { result } = renderHook(() => useContext(cartContext), { wrapper });
+    mockedClient.post.mockResolvedValue({ data: { status: 'success' } });
+    mockedClient.delete.mockResolvedValue({ data: { status: 'success' } });
+    mockedClient.put.mockResolvedValue({ data: { status: 'success' } });
 
-    const data = await result.current.getProducts();
-    expect(data).toEqual({ products: [{ _id: '1' }] });
-    expect(mockedAxios).toHaveBeenCalledWith({
-      method: 'get',
-      url: 'https://ecommerce.routemisr.com/api/v1/cart',
-      headers: { token: 'tok-123' },
+    render(
+      <Wrapper>
+        <CartConsumer />
+      </Wrapper>,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId('total')).toHaveTextContent('300');
     });
-  });
 
-  it('rethrows error when getProducts fails', async () => {
-    mockedAxios.mockRejectedValueOnce(new Error('network fail'));
-    const { result } = renderHook(() => useContext(cartContext), { wrapper });
-
-    await expect(result.current.getProducts()).rejects.toThrow('network fail');
-  });
-
-  it('adds product with toast.promise', async () => {
-    mockedAxios.mockResolvedValueOnce({ data: { status: 'success' } });
-    const { result } = renderHook(() => useContext(cartContext), { wrapper });
-
-    const res = await result.current.addProduct('p1');
-    expect(res).toEqual({ status: 'success' });
+    await user.click(screen.getByRole('button', { name: 'Add' }));
+    expect(mockedClient.post).toHaveBeenCalledWith('/cart', {
+      productId: 'p1',
+    });
     expect(toast.promise).toHaveBeenCalled();
-    expect(mockedAxios).toHaveBeenCalledWith({
-      method: 'post',
-      url: 'https://ecommerce.routemisr.com/api/v1/cart',
-      headers: { token: 'tok-123' },
-      data: { productId: 'p1' },
-    });
-  });
 
-  it('rethrows error when addProduct fails', async () => {
-    mockedAxios.mockRejectedValueOnce(new Error('add fail'));
-    const { result } = renderHook(() => useContext(cartContext), { wrapper });
+    await user.click(screen.getByRole('button', { name: 'Update' }));
+    expect(mockedClient.put).toHaveBeenCalledWith('/cart/p1', { count: 3 });
 
-    await expect(result.current.addProduct('p1')).rejects.toThrow('add fail');
-  });
+    await user.click(screen.getByRole('button', { name: 'Delete' }));
+    expect(mockedClient.delete).toHaveBeenCalledWith('/cart/p1');
 
-  it('deletes product with toast.promise', async () => {
-    mockedAxios.mockResolvedValueOnce({ data: { status: 'success' } });
-    const { result } = renderHook(() => useContext(cartContext), { wrapper });
-
-    const res = await result.current.deleteProduct('p1');
-    expect(res).toEqual({ status: 'success' });
-    expect(mockedAxios).toHaveBeenCalledWith({
-      method: 'delete',
-      url: 'https://ecommerce.routemisr.com/api/v1/cart/p1',
-      headers: { token: 'tok-123' },
-    });
-  });
-
-  it('rethrows error when deleteProduct fails', async () => {
-    mockedAxios.mockRejectedValueOnce(new Error('delete fail'));
-    const { result } = renderHook(() => useContext(cartContext), { wrapper });
-
-    await expect(result.current.deleteProduct('p1')).rejects.toThrow(
-      'delete fail',
-    );
-  });
-
-  it('updates product quantity with toast.promise', async () => {
-    mockedAxios.mockResolvedValueOnce({ data: { status: 'success' } });
-    const { result } = renderHook(() => useContext(cartContext), { wrapper });
-
-    const res = await result.current.updateProductQuantity('p1', 3);
-    expect(res).toEqual({ status: 'success' });
-    expect(mockedAxios).toHaveBeenCalledWith({
-      method: 'put',
-      url: 'https://ecommerce.routemisr.com/api/v1/cart/p1',
-      headers: { token: 'tok-123' },
-      data: { count: 3 },
-    });
-  });
-
-  it('rethrows error when updateProductQuantity fails', async () => {
-    mockedAxios.mockRejectedValueOnce(new Error('update fail'));
-    const { result } = renderHook(() => useContext(cartContext), { wrapper });
-
-    await expect(result.current.updateProductQuantity('p1', 2)).rejects.toThrow(
-      'update fail',
-    );
-  });
-
-  it('empties cart and rethrows on error', async () => {
-    mockedAxios.request = vi
-      .fn()
-      .mockResolvedValueOnce({ data: { message: 'success' } })
-      .mockRejectedValueOnce(new Error('empty fail'));
-    const { result } = renderHook(() => useContext(cartContext), { wrapper });
-
-    const res = await result.current.emptyCart();
-    expect(res).toEqual({ message: 'success' });
-    expect(mockedAxios.request).toHaveBeenCalledWith({
-      method: 'delete',
-      url: 'https://ecommerce.routemisr.com/api/v1/cart',
-      headers: { token: 'tok-123' },
-    });
-
-    await expect(result.current.emptyCart()).rejects.toThrow('empty fail');
+    await user.click(screen.getByRole('button', { name: 'Empty' }));
+    expect(mockedClient.delete).toHaveBeenCalledWith('/cart');
   });
 });

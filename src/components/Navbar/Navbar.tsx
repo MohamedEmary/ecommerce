@@ -1,15 +1,15 @@
 import logo from '../../assets/freshcart-logo.svg';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { useContext, useEffect, type KeyboardEvent } from 'react';
-import { authContext } from '../../context/Auth/Auth';
+import { useEffect, type KeyboardEvent } from 'react';
+import { useAuth } from '../../context/Auth/authContext';
 import { initFlowbite } from 'flowbite';
-import { productsContext } from '../../context/Products/Products';
+import { useProducts } from '../../context/Products/productsContext';
 
 export default function Navbar() {
-  const { userToken, setUserToken } = useContext(authContext);
+  const { userToken, setUserToken } = useAuth();
   const location = useLocation();
 
-  const { data, setSearchRes } = useContext(productsContext);
+  const { data, setSearchRes } = useProducts();
 
   function logout() {
     setUserToken(null);
@@ -99,7 +99,7 @@ export default function Navbar() {
                   <input
                     type="text"
                     onKeyUp={(e) => handleSearch(e)}
-                    id="search-navbar"
+                    id="search-navbar-desktop"
                     className="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-green-500 focus:border-green-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-green-500 dark:focus:border-green-500"
                     placeholder="Search..."
                   />
@@ -159,7 +159,7 @@ export default function Navbar() {
                 <input
                   type="text"
                   onKeyUp={(e) => handleSearch(e)}
-                  id="search-navbar"
+                  id="search-navbar-mobile"
                   className="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-green-500 focus:border-green-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-green-500 dark:focus:border-green-500"
                   placeholder="Search..."
                 />

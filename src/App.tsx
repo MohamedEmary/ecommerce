@@ -1,33 +1,37 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { lazy, useState } from 'react';
+import { Toaster } from 'react-hot-toast';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import './App.css';
-import MainLayout from './pages/MainLayout/MainLayout';
-import Login from './pages/Login/Login';
-import Register from './pages/Register/Register';
-import NotFound from './pages/NotFound/NotFound';
-import AuthContextProvider from './context/Auth/Auth';
-import Home from './pages/Home/Home';
-import ProtectedRoute from './pages/ProtectedRoute/ProtectedRoute';
-import ProductDetails from './pages/ProductDetails/ProductDetails';
-import Cart from './pages/Cart/Cart';
-import CartContextProvider from './context/Cart/Cart';
-import WishlistContextProvider from './context/Wishlist/Wishlist';
-import { Toaster } from 'react-hot-toast';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import ForgotPassword from './pages/ForgotPassword/ForgotPassword';
-import ResetPassword from './pages/ResetPassword/ResetPassword';
-import VerifyCode from './pages/VerifyCode/VerifyCode';
-import Checkout from './pages/Checkout/Checkout';
-import Wishlist from './pages/Wishlist/Wishlist';
-import Brands from './pages/Brands/Brands';
-import Categories from './pages/Categories/Categories';
-import ProductsContextProvider from './context/Products/Products';
-import Search from './pages/Search/Search';
 import RedirectIfAuthenticated from './components/RedirectIfAuthenticated/RedirectIfAuthenticated';
+import AuthProvider from './context/Auth/AuthProvider';
+import CartProvider from './context/Cart/CartProvider';
+import ProductsProvider from './context/Products/ProductsProvider';
+import WishlistProvider from './context/Wishlist/WishlistProvider';
+import MainLayout from './pages/MainLayout/MainLayout';
+import ProtectedRoute from './pages/ProtectedRoute/ProtectedRoute';
 
-function App() {
-  const queryClient = new QueryClient();
+const Home = lazy(() => import('./pages/Home/Home'));
+const Login = lazy(() => import('./pages/Login/Login'));
+const Register = lazy(() => import('./pages/Register/Register'));
+const ForgotPassword = lazy(
+  () => import('./pages/ForgotPassword/ForgotPassword'),
+);
+const VerifyCode = lazy(() => import('./pages/VerifyCode/VerifyCode'));
+const ResetPassword = lazy(() => import('./pages/ResetPassword/ResetPassword'));
+const ProductDetails = lazy(
+  () => import('./pages/ProductDetails/ProductDetails'),
+);
+const Checkout = lazy(() => import('./pages/Checkout/Checkout'));
+const Cart = lazy(() => import('./pages/Cart/Cart'));
+const Wishlist = lazy(() => import('./pages/Wishlist/Wishlist'));
+const Brands = lazy(() => import('./pages/Brands/Brands'));
+const Categories = lazy(() => import('./pages/Categories/Categories'));
+const Search = lazy(() => import('./pages/Search/Search'));
+const NotFound = lazy(() => import('./pages/NotFound/NotFound'));
 
-  const router = createBrowserRouter([
+function createAppRouter() {
+  return createBrowserRouter([
     {
       path: '',
       element: <MainLayout />,
@@ -125,20 +129,25 @@ function App() {
       ],
     },
   ]);
+}
+
+function App() {
+  const [queryClient] = useState(() => new QueryClient());
+  const [router] = useState(() => createAppRouter());
+
   return (
-    <AuthContextProvider>
-      <CartContextProvider>
-        <WishlistContextProvider>
-          <QueryClientProvider client={queryClient}>
-            <ProductsContextProvider>
+    <AuthProvider>
+      <QueryClientProvider client={queryClient}>
+        <CartProvider>
+          <WishlistProvider>
+            <ProductsProvider>
               <Toaster />
-              {/* <ReactQueryDevtools initialIsOpen={false} /> */}
               <RouterProvider router={router} />
-            </ProductsContextProvider>
-          </QueryClientProvider>
-        </WishlistContextProvider>
-      </CartContextProvider>
-    </AuthContextProvider>
+            </ProductsProvider>
+          </WishlistProvider>
+        </CartProvider>
+      </QueryClientProvider>
+    </AuthProvider>
   );
 }
 

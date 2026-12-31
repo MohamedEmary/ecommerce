@@ -1,11 +1,13 @@
 import { screen, waitFor } from '@testing-library/react';
-import axios from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { apiClient } from '../../api/client';
 import { renderWithProviders } from '../../test/testUtils';
 import Categories from './Categories';
 
-vi.mock('axios');
-const mockedAxios = vi.mocked(axios, true);
+vi.mock('../../api/client', () => ({
+  apiClient: { get: vi.fn() },
+}));
+const mockedClient = vi.mocked(apiClient);
 
 describe('Categories', () => {
   beforeEach(() => {
@@ -13,21 +15,20 @@ describe('Categories', () => {
   });
 
   it('shows spinner while categories load', () => {
-    mockedAxios.get.mockImplementation(() => new Promise(() => {}));
+    mockedClient.get.mockImplementation(() => new Promise(() => {}));
 
     const { container } = renderWithProviders(<Categories />);
     expect(screen.getByText('Our Categories')).toBeInTheDocument();
     expect(container.querySelector('span')).toBeInTheDocument();
   });
 
-  it('renders category cards after loading', async () => {
-    mockedAxios.get.mockResolvedValue({
+  it('renders category cards using category.name as alt text', async () => {
+    mockedClient.get.mockResolvedValue({
       data: {
         data: [
           {
             _id: 'cat-1',
             name: 'Books',
-            title: 'Books title',
             image: 'https://img/books.png',
           },
         ],
@@ -39,7 +40,8 @@ describe('Categories', () => {
     await waitFor(() => {
       expect(screen.getByText('Books')).toBeInTheDocument();
     });
-    expect(screen.getByAltText('Books title')).toHaveAttribute(
+    expect(mockedClient.get).toHaveBeenCalledTimes(1);
+    expect(screen.getByAltText('Books')).toHaveAttribute(
       'src',
       'https://img/books.png',
     );

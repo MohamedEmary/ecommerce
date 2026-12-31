@@ -18,7 +18,7 @@ describe('Navbar', () => {
     renderWithProviders(<Navbar />, {
       route: '/login',
       authValue: { userToken: null, setUserToken: vi.fn() },
-      productsValue: { data: [], setSearchRes: vi.fn(), renderStars: vi.fn() },
+      productsValue: { data: [], setSearchRes: vi.fn() },
     });
 
     expect(screen.getByRole('link', { name: /login/i })).toHaveClass(
@@ -56,7 +56,7 @@ describe('Navbar', () => {
       {
         route: '/',
         authValue: { userToken: 'token', setUserToken: vi.fn() },
-        productsValue: { data: products, setSearchRes, renderStars: vi.fn() },
+        productsValue: { data: products, setSearchRes },
       },
     );
 
@@ -85,7 +85,6 @@ describe('Navbar', () => {
           },
         ],
         setSearchRes,
-        renderStars: vi.fn(),
       },
     });
 
@@ -102,7 +101,7 @@ describe('Navbar', () => {
     renderWithProviders(<Navbar />, {
       route: '/',
       authValue: { userToken: 'token', setUserToken },
-      productsValue: { data: [], setSearchRes: vi.fn(), renderStars: vi.fn() },
+      productsValue: { data: [], setSearchRes: vi.fn() },
     });
 
     await user.click(screen.getByRole('link', { name: /logout/i }));

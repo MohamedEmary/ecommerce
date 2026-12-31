@@ -1,16 +1,17 @@
 import { useFormik } from 'formik';
-import axios, { AxiosError } from 'axios';
+import { AxiosError } from 'axios';
 import * as Yup from 'yup';
-import { useContext, useState, type ButtonHTMLAttributes } from 'react';
+import { useState, type ButtonHTMLAttributes } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { authContext } from '../../context/Auth/Auth';
+import { apiClient } from '../../api/client';
+import { useAuth } from '../../context/Auth/authContext';
 import { Helmet } from 'react-helmet';
 import type { ApiErrorBody } from '../../types/models';
 
 export default function Login() {
   const [err, setErr] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const { setUserToken } = useContext(authContext);
+  const { setUserToken } = useAuth();
 
   const buttonProps: ButtonHTMLAttributes<HTMLButtonElement> = {
     type: 'submit',
@@ -24,11 +25,8 @@ export default function Login() {
 
   function handleLogin(data: { email: string; password: string }) {
     setIsLoading(true);
-    axios
-      .post<{ message: string; token: string }>(
-        'https://ecommerce.routemisr.com/api/v1/auth/signin',
-        data,
-      )
+    apiClient
+      .post<{ message: string; token: string }>('/auth/signin', data)
       .then((res) => {
         setUserToken(res.data.token);
         localStorage.setItem('authToken', res.data.token);

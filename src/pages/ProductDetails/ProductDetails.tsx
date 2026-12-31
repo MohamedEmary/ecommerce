@@ -1,17 +1,17 @@
-import axios from 'axios';
-import { useContext, useEffect, useState } from 'react';
-import Slider from 'react-slick';
-import { useParams } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
 import { Helmet } from 'react-helmet';
-import { cartContext } from '../../context/Cart/Cart';
-import { productsContext } from '../../context/Products/Products';
-import { wishlistContext } from '../../context/Wishlist/Wishlist';
+import { useParams } from 'react-router-dom';
+import Slider from 'react-slick';
+import { apiClient } from '../../api/client';
+import { useCart } from '../../context/Cart/cartContext';
+import { useWishlist } from '../../context/Wishlist/wishlistContext';
 import type { ApiDataResponse, Product } from '../../types/models';
+import { renderStars } from '../../utils/renderStars';
 
 export default function ProductDetails() {
-  const { addProduct } = useContext(cartContext);
-  const { renderStars } = useContext(productsContext);
-  const [ProdDetails, setProdDetails] = useState<Partial<Product>>({});
+  const { addProduct } = useCart();
+  const { addToWishlist } = useWishlist();
+  const { id } = useParams();
 
   const settings = {
     dots: true,
@@ -24,27 +24,19 @@ export default function ProductDetails() {
     pauseOnHover: true,
   };
 
-  const { id } = useParams();
-
-  const { addToWishlist } = useContext(wishlistContext);
-
-  useEffect(() => {
-    axios
-      .get<ApiDataResponse<Product>>(
-        `https://ecommerce.routemisr.com/api/v1/products/${id}`,
-      )
-      .then((response) => {
-        setProdDetails(response.data.data);
-      })
-      .catch((error: unknown) => {
-        throw error;
-      });
-  }, []);
+  const { data: prodDetails = {} } = useQuery<Partial<Product>>({
+    queryKey: ['product', id],
+    queryFn: () =>
+      apiClient
+        .get<ApiDataResponse<Product>>(`/products/${id}`)
+        .then((response) => response.data.data),
+    enabled: Boolean(id),
+  });
 
   return (
     <>
       <Helmet>
-        <title>{ProdDetails.title}</title>
+        <title>{prodDetails.title}</title>
       </Helmet>
 
       <div className="container dark:bg-gray-800">
@@ -52,8 +44,8 @@ export default function ProductDetails() {
           <div className="w-full md:w-1/3 mb-8 md:mb-0">
             <div className="rounded-lg mb-7 dark:bg-gray-700">
               <Slider {...settings}>
-                {ProdDetails.images
-                  ? ProdDetails.images.map((img, index) => (
+                {prodDetails.images
+                  ? prodDetails.images.map((img, index) => (
                       <div key={index} className="w-full h-[460px]">
                         <img
                           className="w-full h-full object-contain rounded-lg"
@@ -67,14 +59,18 @@ export default function ProductDetails() {
             </div>
             <div className="flex mt-4 space-x-4">
               <button
-                onClick={() => ProdDetails.id && addProduct(ProdDetails.id)}
+                onClick={() =>
+                  prodDetails.id && void addProduct(prodDetails.id)
+                }
                 className="w-1/2 bg-green-700 hover:bg-green-800 dark:bg-green-600 text-white py-2 px-4 rounded-lg font-bold dark:hover:bg-green-700"
               >
                 Add to cart
               </button>
               <button
                 className="w-1/2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white py-2 px-4 rounded-lg font-bold hover:bg-gray-300 dark:hover:bg-gray-600"
-                onClick={() => ProdDetails.id && addToWishlist(ProdDetails.id)}
+                onClick={() =>
+                  prodDetails.id && void addToWishlist(prodDetails.id)
+                }
               >
                 Add to Wishlist
               </button>
@@ -83,14 +79,14 @@ export default function ProductDetails() {
 
           <div className="w-full md:w-2/3">
             <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-10">
-              {ProdDetails.title}
+              {prodDetails.title}
             </h2>
 
             <span className="text-xl font-bold text-gray-700 dark:text-gray-300">
               Product Description:
             </span>
             <p className="text-lg text-gray-600 dark:text-gray-300 mb-5">
-              {ProdDetails.description}
+              {prodDetails.description}
             </p>
 
             <div className="mb-4">
@@ -101,7 +97,7 @@ export default function ProductDetails() {
                 <div className="flex items-center">
                   <span className="flex">
                     {renderStars(
-                      Math.round(ProdDetails.ratingsAverage ?? 0),
+                      Math.round(prodDetails.ratingsAverage ?? 0),
                     ).map((star, index) => (
                       <span key={index} className="transform scale-150">
                         {star}
@@ -109,7 +105,7 @@ export default function ProductDetails() {
                     ))}
                   </span>
                   <span className="bg-gray-100 text-gray-800 text-xl font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800 ml-3">
-                    {ProdDetails.ratingsAverage}
+                    {prodDetails.ratingsAverage}
                   </span>
                 </div>
               </div>
@@ -118,7 +114,7 @@ export default function ProductDetails() {
                 <div className="text-2xl font-bold text-gray-700 dark:text-gray-300">
                   Price
                 </div>
-                <div className="text-xl font-bold">EGP {ProdDetails.price}</div>
+                <div className="text-xl font-bold">EGP {prodDetails.price}</div>
               </div>
             </div>
           </div>

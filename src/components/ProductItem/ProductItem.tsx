@@ -1,7 +1,6 @@
-import { useContext } from 'react';
 import { Link } from 'react-router-dom';
-import { cartContext } from '../../context/Cart/Cart';
-import { productsContext } from '../../context/Products/Products';
+import { useCart } from '../../context/Cart/cartContext';
+import { renderStars } from '../../utils/renderStars';
 import type { Product } from '../../types/models';
 
 interface ProductItemProps {
@@ -15,8 +14,7 @@ export default function ProductItem({
   isWished,
   handleWishlist,
 }: ProductItemProps) {
-  const { addProduct } = useContext(cartContext);
-  const { renderStars } = useContext(productsContext);
+  const { addProduct } = useCart();
   return (
     <div className="w-full lg:md:w-1/4 md:w-1/3 sm:w-1/2 p-3">
       <div className="relative bg-white mx-auto hover:scale-105 transition-all duration-400 hover:shadow-green-300 shadow-md rounded-lg max-w-sm dark:bg-gray-800 dark:border-gray-700">

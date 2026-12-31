@@ -1,13 +1,15 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import axios from 'axios';
 import { Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { apiClient } from '../../api/client';
 import { renderWithProviders } from '../../test/testUtils';
 import VerifyCode from './VerifyCode';
 
-vi.mock('axios');
-const mockedAxios = vi.mocked(axios, true);
+vi.mock('../../api/client', () => ({
+  apiClient: { post: vi.fn() },
+}));
+const mockedAxios = vi.mocked(apiClient);
 
 describe('VerifyCode', () => {
   beforeEach(() => {

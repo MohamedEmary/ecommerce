@@ -1,13 +1,15 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import axios from 'axios';
 import { Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { apiClient } from '../../api/client';
 import { renderWithProviders } from '../../test/testUtils';
 import Login from './Login';
 
-vi.mock('axios');
-const mockedAxios = vi.mocked(axios, true);
+vi.mock('../../api/client', () => ({
+  apiClient: { post: vi.fn() },
+}));
+const mockedAxios = vi.mocked(apiClient);
 
 describe('Login', () => {
   beforeEach(() => {
@@ -79,10 +81,10 @@ describe('Login', () => {
     await user.click(screen.getByRole('button', { name: 'Demo Login' }));
 
     await waitFor(() => {
-      expect(mockedAxios.post).toHaveBeenCalledWith(
-        'https://ecommerce.routemisr.com/api/v1/auth/signin',
-        { email: 'demo1@demo.com', password: '123456@demo' },
-      );
+      expect(mockedAxios.post).toHaveBeenCalledWith('/auth/signin', {
+        email: 'demo1@demo.com',
+        password: '123456@demo',
+      });
     });
     expect(setUserToken).toHaveBeenCalledWith('demo-jwt');
   });
