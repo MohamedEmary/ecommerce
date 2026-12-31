@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { Heart, LogOut, ShoppingBag, User } from 'lucide-react';
+import { Heart, LogOut, ShoppingBag } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import BrandWordmark from '@/components/BrandWordmark/BrandWordmark';
 import { Button } from '@/components/ui/button';
@@ -84,20 +84,9 @@ export default function Navbar() {
                   )}
                 </Link>
               </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                className="hidden gap-2 rounded-full pl-1.5 sm:inline-flex"
-                asChild
-              >
+              <Button variant="outline" className="hidden rounded-full sm:inline-flex" asChild>
                 <Link to="/login" onClick={logout}>
-                  <span
-                    aria-hidden="true"
-                    className="flex h-6 w-6 items-center justify-center rounded-full bg-muted text-foreground"
-                  >
-                    <User className="h-3.5 w-3.5" />
-                  </span>
-                  <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
                   Logout
                 </Link>
               </Button>
