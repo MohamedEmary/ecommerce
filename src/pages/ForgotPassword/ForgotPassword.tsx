@@ -7,6 +7,7 @@ import { useState, type ButtonHTMLAttributes } from 'react';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import type { ApiErrorBody } from '../../types/models';
+import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 
 export default function ForgotPassword() {
   const [err, setErr] = useState<string | null>(null);
@@ -36,7 +37,7 @@ export default function ForgotPassword() {
       })
       .catch((error: AxiosError<ApiErrorBody>) => {
         setIsLoading(false);
-        setErr(error.response?.data?.message ?? null);
+        setErr(getApiErrorMessage(error));
       });
   }
 

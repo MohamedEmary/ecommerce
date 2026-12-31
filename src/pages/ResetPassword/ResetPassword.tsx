@@ -8,6 +8,7 @@ import FormAlert from '../../components/FormAlert/FormAlert';
 import { useAuth } from '../../context/Auth/authContext';
 import toast from 'react-hot-toast';
 import type { ApiErrorBody } from '../../types/models';
+import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 
 export default function ResetPassword() {
   const [err, setErr] = useState<string | null>(null);
@@ -40,7 +41,7 @@ export default function ResetPassword() {
       .catch((error: AxiosError<ApiErrorBody>) => {
         toast.error('Something went wrong, please try again');
         setIsLoading(false);
-        setErr(error.response?.data?.message ?? null);
+        setErr(getApiErrorMessage(error));
       });
   }
 
