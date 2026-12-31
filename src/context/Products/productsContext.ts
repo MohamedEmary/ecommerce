@@ -1,9 +1,4 @@
-import {
-  createContext,
-  useContext,
-  type Dispatch,
-  type SetStateAction,
-} from 'react';
+import { createContext, useContext, type Dispatch, type SetStateAction } from 'react';
 import type { Product } from '../../types/models';
 
 export interface ProductsContextValue {

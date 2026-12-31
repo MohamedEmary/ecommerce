@@ -46,9 +46,7 @@ export default function CategorySlider() {
   const { data } = useQuery({
     queryKey: ['category'],
     queryFn: () =>
-      apiClient
-        .get<ApiDataResponse<Category[]>>('/categories')
-        .then((res) => res.data.data),
+      apiClient.get<ApiDataResponse<Category[]>>('/categories').then((res) => res.data.data),
   });
 
   return (
@@ -68,11 +66,9 @@ export default function CategorySlider() {
                   alt={category.name}
                 />
                 <div className="text-center">
-                  <a href="#">
-                    <h3 className="text-gray-900 mt-2 overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-xl tracking-tight dark:text-white">
-                      {category.name}
-                    </h3>
-                  </a>
+                  <h3 className="text-gray-900 mt-2 overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-xl tracking-tight dark:text-white">
+                    {category.name}
+                  </h3>
                 </div>
               </div>
             ))}

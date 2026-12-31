@@ -9,9 +9,7 @@ vi.mock('../../api/client', () => ({
   apiClient: { get: vi.fn() },
 }));
 vi.mock('react-slick', () => ({
-  default: ({ children }: PropsWithChildren) => (
-    <div data-testid="slider">{children}</div>
-  ),
+  default: ({ children }: PropsWithChildren) => <div data-testid="slider">{children}</div>,
 }));
 
 const mockedClient = vi.mocked(apiClient);
@@ -46,9 +44,6 @@ describe('CategorySlider', () => {
     });
     expect(mockedClient.get).toHaveBeenCalledTimes(1);
     expect(screen.getByText('Fashion')).toBeInTheDocument();
-    expect(screen.getByAltText('Electronics')).toHaveAttribute(
-      'src',
-      'https://img/e.png',
-    );
+    expect(screen.getByAltText('Electronics')).toHaveAttribute('src', 'https://img/e.png');
   });
 });

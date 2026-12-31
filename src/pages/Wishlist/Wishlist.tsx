@@ -61,10 +61,7 @@ export default function Wishlist() {
                       </td>
 
                       <td className="px-6 py-4 font-semibold text-gray-900 dark:text-white">
-                        <Link
-                          to={`/product/${product._id}`}
-                          className="hover:underline"
-                        >
+                        <Link to={`/product/${product._id}`} className="hover:underline">
                           {product.title}
                         </Link>
                       </td>
@@ -78,9 +75,7 @@ export default function Wishlist() {
                             className="text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
                           >
                             <i className="fas fa-cart-plus me-2"></i>
-                            <span className="hidden md:inline">
-                              Add to cart
-                            </span>
+                            <span className="hidden md:inline">Add to cart</span>
                           </button>
 
                           <button

@@ -34,9 +34,7 @@ describe('Register', () => {
     expect(await screen.findByText('Name is required')).toBeInTheDocument();
     expect(screen.getByText('Email is required')).toBeInTheDocument();
     expect(screen.getByText('Password is required')).toBeInTheDocument();
-    expect(
-      screen.getByText('Confirm password is required'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Confirm password is required')).toBeInTheDocument();
     expect(screen.getByText('Phone number is required')).toBeInTheDocument();
   });
 
@@ -59,16 +57,10 @@ describe('Register', () => {
     );
 
     await user.type(screen.getByLabelText('Name'), 'Mohamed');
-    await user.type(
-      screen.getByLabelText('Email address'),
-      'mohamed@example.com',
-    );
+    await user.type(screen.getByLabelText('Email address'), 'mohamed@example.com');
     await user.type(screen.getByLabelText('Password'), 'Pass@1234');
     await user.type(screen.getByLabelText('Confirm password'), 'Pass@1234');
-    await user.type(
-      screen.getByLabelText('Phone number (123-456-7890)'),
-      '01012345678',
-    );
+    await user.type(screen.getByLabelText('Phone number (123-456-7890)'), '01012345678');
     await user.click(screen.getByRole('button', { name: 'Register' }));
 
     await waitFor(() => {
@@ -90,21 +82,13 @@ describe('Register', () => {
     });
 
     await user.type(screen.getByLabelText('Name'), 'Mohamed');
-    await user.type(
-      screen.getByLabelText('Email address'),
-      'mohamed@example.com',
-    );
+    await user.type(screen.getByLabelText('Email address'), 'mohamed@example.com');
     await user.type(screen.getByLabelText('Password'), 'Pass@1234');
     await user.type(screen.getByLabelText('Confirm password'), 'Pass@1234');
-    await user.type(
-      screen.getByLabelText('Phone number (123-456-7890)'),
-      '01012345678',
-    );
+    await user.type(screen.getByLabelText('Phone number (123-456-7890)'), '01012345678');
     await user.click(screen.getByRole('button', { name: 'Register' }));
 
-    expect(
-      await screen.findByText('Account Already Exists'),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('Account Already Exists')).toBeInTheDocument();
     expect(toast.error).toHaveBeenCalledWith('Please try again');
   });
 });

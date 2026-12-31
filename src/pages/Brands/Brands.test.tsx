@@ -35,10 +35,7 @@ describe('Brands', () => {
     renderWithProviders(<Brands />);
 
     await waitFor(() => {
-      expect(screen.getByAltText('Nike')).toHaveAttribute(
-        'src',
-        'https://img/nike.png',
-      );
+      expect(screen.getByAltText('Nike')).toHaveAttribute('src', 'https://img/nike.png');
     });
     expect(mockedClient.get).toHaveBeenCalledTimes(1);
     expect(screen.getByAltText('Adidas')).toBeInTheDocument();

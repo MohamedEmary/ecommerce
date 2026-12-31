@@ -27,7 +27,7 @@ export default function VerifyCode() {
         setErr(null);
         setIsLoading(false);
         if (res.data.status === 'Success') {
-          navigate('resetPassword');
+          void navigate('resetPassword');
         }
       })
       .catch((error: AxiosError<ApiErrorBody>) => {
@@ -54,14 +54,8 @@ export default function VerifyCode() {
     <>
       <title>Verify Code</title>
 
-      <form
-        method="post"
-        className="max-w-md mx-auto"
-        onSubmit={formik.handleSubmit}
-      >
-        <h1 className="text-2xl text-gray-500 mb-5 font-bold">
-          Enter Verification Code:
-        </h1>
+      <form method="post" className="max-w-md mx-auto" onSubmit={formik.handleSubmit}>
+        <h1 className="text-2xl text-gray-500 mb-5 font-bold">Enter Verification Code:</h1>
         {err && <div className="bg-red-300 py-1 mb-4 font-light">{err}</div>}
 
         <div className="relative z-0 w-full mb-5 group">
@@ -82,9 +76,7 @@ export default function VerifyCode() {
             6 Digit Code
           </label>
           {formik.errors.resetCode && formik.touched.resetCode && (
-            <span className="text-red-600 font-light text-sm">
-              {formik.errors.resetCode}
-            </span>
+            <span className="text-red-600 font-light text-sm">{formik.errors.resetCode}</span>
           )}
         </div>
         <p

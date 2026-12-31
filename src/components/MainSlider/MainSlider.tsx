@@ -23,14 +23,17 @@ export default function MainSlider() {
             <img
               className="w-full h-[400px] object-cover object-right rounded-lg md:rounded-l-lg md:rounded-r-none"
               src={img1}
+              alt="Featured promotion 1"
             />
             <img
               className="w-full h-[400px] object-cover object-right rounded-lg md:rounded-l-lg md:rounded-r-none"
               src={img2}
+              alt="Featured promotion 2"
             />
             <img
               className="w-full h-[400px] object-cover object-right rounded-lg md:rounded-l-lg md:rounded-r-none"
               src={img3}
+              alt="Featured promotion 3"
             />
           </Slider>
         </div>
@@ -39,12 +42,14 @@ export default function MainSlider() {
             <img
               className="w-full h-[200px] object-cover md:rounded-tr-lg"
               src={img2}
+              alt="Side promotion 1"
             />
           </div>
           <div className="h-1/2">
             <img
               className="w-full h-[200px] object-cover md:rounded-br-lg"
               src={img3}
+              alt="Side promotion 2"
             />
           </div>
         </div>

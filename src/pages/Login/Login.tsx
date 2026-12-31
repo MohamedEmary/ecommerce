@@ -32,7 +32,7 @@ export default function Login() {
         setErr(null);
         setIsLoading(false);
         if (res.data.message === 'success') {
-          navigate('/');
+          void navigate('/');
         }
       })
       .catch((error: AxiosError<ApiErrorBody>) => {
@@ -42,9 +42,7 @@ export default function Login() {
   }
 
   const validate = Yup.object({
-    email: Yup.string()
-      .required('Email is required')
-      .email('Email is not valid'),
+    email: Yup.string().required('Email is required').email('Email is not valid'),
 
     password: Yup.string().required('Password is required'),
   });
@@ -88,9 +86,7 @@ export default function Login() {
               Email address
             </label>
             {formik.errors.email && formik.touched.email && (
-              <span className="text-red-600 font-light text-sm">
-                {formik.errors.email}
-              </span>
+              <span className="text-red-600 font-light text-sm">{formik.errors.email}</span>
             )}
           </div>
           <div className="relative z-0 w-full group">
@@ -111,15 +107,10 @@ export default function Login() {
               Password
             </label>
             {formik.errors.password && formik.touched.password && (
-              <span className="text-red-600 font-light text-sm">
-                {formik.errors.password}
-              </span>
+              <span className="text-red-600 font-light text-sm">{formik.errors.password}</span>
             )}
           </div>
-          <Link
-            to="/forgotPassword"
-            className="text-green-800 text-sm underline block my-3"
-          >
+          <Link to="/forgotPassword" className="text-green-800 text-sm underline block my-3">
             Forgot password?
           </Link>
           <div className="flex space-x-2">

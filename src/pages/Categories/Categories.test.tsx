@@ -41,9 +41,6 @@ describe('Categories', () => {
       expect(screen.getByText('Books')).toBeInTheDocument();
     });
     expect(mockedClient.get).toHaveBeenCalledTimes(1);
-    expect(screen.getByAltText('Books')).toHaveAttribute(
-      'src',
-      'https://img/books.png',
-    );
+    expect(screen.getByAltText('Books')).toHaveAttribute('src', 'https://img/books.png');
   });
 });

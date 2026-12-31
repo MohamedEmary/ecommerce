@@ -26,7 +26,7 @@ export default function Navbar() {
       );
 
       setSearchRes(filteredProducts);
-      navigate('/search');
+      void navigate('/search');
     }
   }
 
@@ -44,10 +44,7 @@ export default function Navbar() {
     <>
       <nav className="bg-white border-gray-200 shadow-md dark:bg-gray-900 fixed top-0 w-full z-50">
         <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
-          <Link
-            to="/"
-            className="flex items-center space-x-3 rtl:space-x-reverse"
-          >
+          <Link to="/" className="flex items-center space-x-3 rtl:space-x-reverse">
             <img src={logo} className="h-8" alt="Freshcart Logo" />
           </Link>
           <div className="flex lg:order-2">
@@ -176,11 +173,7 @@ export default function Navbar() {
                 <>
                   {' '}
                   <li>
-                    <Link
-                      to="/"
-                      className={getLinkClass('/')}
-                      aria-current="page"
-                    >
+                    <Link to="/" className={getLinkClass('/')} aria-current="page">
                       <div className="flex lg:flex-col lg:justify-center items-center space-x-1">
                         <i className="fas fa-home fa-fw"></i>
                         <span>Home</span>
@@ -212,10 +205,7 @@ export default function Navbar() {
                     </Link>
                   </li>
                   <li>
-                    <Link
-                      to="categories"
-                      className={getLinkClass('/categories')}
-                    >
+                    <Link to="categories" className={getLinkClass('/categories')}>
                       <div className="flex lg:flex-col lg:justify-center items-center space-x-1">
                         <i className="fa-solid fa-list" />
                         <span>Categories</span>
@@ -223,11 +213,7 @@ export default function Navbar() {
                     </Link>
                   </li>
                   <li>
-                    <Link
-                      to="login"
-                      onClick={logout}
-                      className={getLinkClass('/login')}
-                    >
+                    <Link to="login" onClick={logout} className={getLinkClass('/login')}>
                       <div className="flex lg:flex-col lg:justify-center items-center space-x-1">
                         <i className="fas fa-arrow-right-from-bracket fa-fw"></i>
                         <span>Logout</span>

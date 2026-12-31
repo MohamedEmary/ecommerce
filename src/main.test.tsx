@@ -15,9 +15,7 @@ describe('main', () => {
     document.body.innerHTML = '<div id="root"></div>';
     await import('./main');
 
-    expect(createRootMock).toHaveBeenCalledWith(
-      document.getElementById('root'),
-    );
+    expect(createRootMock).toHaveBeenCalledWith(document.getElementById('root'));
     expect(renderMock).toHaveBeenCalledTimes(1);
   });
 });
