@@ -4,15 +4,14 @@ import * as Yup from 'yup';
 import { useContext, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
-import { cartContext } from '../../context/Cart/Cart';
 import { authContext } from '../../context/Auth/Auth';
 
 export default function Checkout() {
   const [isLoading, setIsLoading] = useState(false);
   const { id } = useParams();
-  const { emptyCart } = useContext(cartContext);
   const { userToken } = useContext(authContext);
 
+  /** @type {{ type: 'submit', className: string }} */
   const buttonProps = {
     type: 'submit',
     className:
@@ -51,7 +50,7 @@ export default function Checkout() {
       .required('Phone number is required')
       .matches(
         /^01[0-2|5]{1}[0-9]{8}$/,
-        'Phone number is not valid (01234567891)'
+        'Phone number is not valid (01234567891)',
       ),
   });
 
@@ -97,7 +96,7 @@ export default function Checkout() {
             </label>
             {formik.errors.details && formik.touched.details && (
               <span className="text-red-600 font-light text-sm">
-                {formik.errors.details}
+                {String(formik.errors.details)}
               </span>
             )}
           </div>
@@ -120,7 +119,7 @@ export default function Checkout() {
             </label>
             {formik.errors.city && formik.touched.city && (
               <span className="text-red-600 font-light text-sm">
-                {formik.errors.city}
+                {String(formik.errors.city)}
               </span>
             )}
           </div>
@@ -143,7 +142,7 @@ export default function Checkout() {
             </label>
             {formik.errors.phone && formik.touched.phone && (
               <span className="text-red-600 font-light text-sm">
-                {formik.errors.phone}
+                {String(formik.errors.phone)}
               </span>
             )}
           </div>

@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import axios from 'axios';
 import Spinner from '../../components/Spinner/Spinner';
 import { useQuery } from '@tanstack/react-query';
-import { Link } from 'react-router-dom';
 
 export default function Categories() {
   // Queries

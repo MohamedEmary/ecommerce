@@ -47,7 +47,7 @@ export default function CartContextProvider(props) {
         loading: 'Adding product...',
         success: 'Product added successfully!',
         error: 'Error adding product',
-      }
+      },
     );
   }
 
@@ -68,7 +68,7 @@ export default function CartContextProvider(props) {
         loading: 'Deleting product...',
         success: 'Product deleted successfully!',
         error: 'Error deleting product',
-      }
+      },
     );
   }
 
@@ -92,7 +92,7 @@ export default function CartContextProvider(props) {
         loading: 'Updating product quantity...',
         success: 'Product quantity updated successfully!',
         error: 'Error updating product quantity',
-      }
+      },
     );
   }
 

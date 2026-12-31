@@ -10,6 +10,7 @@ export default function ForgotPassword() {
   const [err, setErr] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
+  /** @type {{ type: 'submit', className: string }} */
   const buttonProps = {
     type: 'submit',
     className:
@@ -88,7 +89,7 @@ export default function ForgotPassword() {
           </label>
           {formik.errors.email && formik.touched.email && (
             <span className="text-red-600 font-light text-sm">
-              {formik.errors.email}
+              {String(formik.errors.email)}
             </span>
           )}
         </div>
