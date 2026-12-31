@@ -36,6 +36,7 @@ export default function ForgotPassword() {
       .catch((err) => {
         setIsLoading(false);
         setErr(err.response.data.message);
+        throw err;
       });
   }
 
