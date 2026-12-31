@@ -11,6 +11,7 @@ export default function Login() {
   const [isLoading, setIsLoading] = useState(false);
   const { setUserToken } = useContext(authContext);
 
+  /** @type {{ type: 'submit', className: string }} */
   const buttonProps = {
     type: 'submit',
     className:
@@ -90,7 +91,7 @@ export default function Login() {
             </label>
             {formik.errors.email && formik.touched.email && (
               <span className="text-red-600 font-light text-sm">
-                {formik.errors.email}
+                {String(formik.errors.email)}
               </span>
             )}
           </div>
@@ -113,7 +114,7 @@ export default function Login() {
             </label>
             {formik.errors.password && formik.touched.password && (
               <span className="text-red-600 font-light text-sm">
-                {formik.errors.password}
+                {String(formik.errors.password)}
               </span>
             )}
           </div>

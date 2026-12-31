@@ -9,6 +9,7 @@ export default function VerifyCode() {
   const [err, setErr] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
+  /** @type {{ type: 'submit', className: string }} */
   const buttonProps = {
     type: 'submit',
     className:
@@ -84,7 +85,7 @@ export default function VerifyCode() {
           </label>
           {formik.errors.resetCode && formik.touched.resetCode && (
             <span className="text-red-600 font-light text-sm">
-              {formik.errors.resetCode}
+              {String(formik.errors.resetCode)}
             </span>
           )}
         </div>

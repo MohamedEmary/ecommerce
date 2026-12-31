@@ -34,7 +34,7 @@ export default function WishlistContextProvider(props) {
         loading: 'Adding product to wishlist...',
         success: 'Product added successfully!',
         error: 'Error adding product',
-      }
+      },
     );
   }
 
@@ -55,7 +55,7 @@ export default function WishlistContextProvider(props) {
         loading: 'Removing product from wishlist...',
         success: 'Product removed successfully!',
         error: 'Error removing product',
-      }
+      },
     );
   }
 

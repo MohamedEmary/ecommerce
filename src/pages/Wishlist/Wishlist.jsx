@@ -86,7 +86,6 @@ export default function Wishlist() {
                       <td className="px-6 py-4">
                         <div className="flex flex-col space-y-3">
                           <button
-                            href="#"
                             onClick={() => addProduct(product._id)}
                             className="text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
                           >
@@ -109,7 +108,7 @@ export default function Wishlist() {
                 )
               ) : (
                 <tr>
-                  <td colSpan="4" className="py-4">
+                  <td colSpan={4} className="py-4">
                     <div>
                       <Spinner />
                     </div>

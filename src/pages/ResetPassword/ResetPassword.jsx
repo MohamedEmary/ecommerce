@@ -12,6 +12,7 @@ export default function ResetPassword() {
   const [isLoading, setIsLoading] = useState(false);
   const { setUserToken } = useContext(authContext);
 
+  /** @type {{ type: 'submit', className: string }} */
   const buttonProps = {
     type: 'submit',
     className:
@@ -49,7 +50,7 @@ export default function ResetPassword() {
       .matches(/\d/, 'Password must contain at least one number')
       .matches(
         /[!@#$%^&*(),.?":{}|<>+\-_]/,
-        'Password must contain at least one special character'
+        'Password must contain at least one special character',
       )
       .required('Password is required'),
   });
@@ -97,7 +98,7 @@ export default function ResetPassword() {
           </label>
           {formik.errors.newPassword && formik.touched.newPassword && (
             <span className="text-red-600 font-light text-sm">
-              {formik.errors.newPassword}
+              {String(formik.errors.newPassword)}
             </span>
           )}
         </div>
