@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { renderWithProviders } from '../../test/testUtils';
@@ -28,10 +28,13 @@ describe('ProductItem', () => {
     expect(screen.getByText('Wireless Mouse')).toBeInTheDocument();
     expect(screen.getByText('EGP 250')).toBeInTheDocument();
     expect(screen.getByText('4.3')).toBeInTheDocument();
+    for (const link of screen.getAllByRole('link', { name: 'Wireless Mouse' })) {
+      expect(link).toHaveAttribute('href', '/product/prod-1');
+    }
 
-    const buttons = screen.getAllByRole('button');
-    expect(buttons[0].querySelector('i')).toHaveClass('far');
-    await user.click(buttons[0]);
+    const wishlistButton = screen.getByRole('button', { name: 'Add to wishlist' });
+    expect(wishlistButton.querySelector('i')).toHaveClass('far');
+    await user.click(wishlistButton);
     expect(handleWishlist).toHaveBeenCalledWith('prod-1');
 
     await user.click(screen.getByRole('button', { name: 'Add to cart' }));
@@ -46,7 +49,22 @@ describe('ProductItem', () => {
       },
     );
 
-    const wishlistButton = screen.getAllByRole('button')[0];
+    const wishlistButton = screen.getByRole('button', { name: 'Remove from wishlist' });
     expect(wishlistButton.querySelector('i')).toHaveClass('fas');
+  });
+
+  it('shows placeholder when product image fails to load', () => {
+    renderWithProviders(
+      <ProductItem product={sampleProduct} isWished={false} handleWishlist={vi.fn()} />,
+      {
+        cartValue: { addProduct: vi.fn() },
+      },
+    );
+
+    const img = screen.getByRole('img', { name: 'Wireless Mouse' });
+    fireEvent.error(img);
+
+    expect(screen.queryByRole('img', { name: 'Wireless Mouse' })).not.toBeInTheDocument();
+    expect(document.querySelector('.fa-image')).toBeInTheDocument();
   });
 });

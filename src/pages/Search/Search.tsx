@@ -8,7 +8,7 @@ export default function Search() {
   const { wishlistIds, toggleWishlist } = useWishlist();
 
   return (
-    <div className="container flex flex-wrap items-center">
+    <div className="container flex flex-wrap items-stretch">
       <h3 className="text-3xl font-medium mb-5 w-full">Search Results:</h3>
       {searchRes ? (
         searchRes.map((product) => (

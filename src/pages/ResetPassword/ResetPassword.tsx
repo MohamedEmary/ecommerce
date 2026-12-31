@@ -4,6 +4,7 @@ import * as Yup from 'yup';
 import { useState, type ButtonHTMLAttributes } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiClient } from '../../api/client';
+import FormAlert from '../../components/FormAlert/FormAlert';
 import { useAuth } from '../../context/Auth/authContext';
 import toast from 'react-hot-toast';
 import type { ApiErrorBody } from '../../types/models';
@@ -67,7 +68,7 @@ export default function ResetPassword() {
 
       <form method="post" className="max-w-md mx-auto" onSubmit={formik.handleSubmit}>
         <h1 className="text-2xl text-gray-500 mb-5 font-bold">Reset Password</h1>
-        {err && <div className="bg-red-300 py-1 mb-4 font-light">{err}</div>}
+        {err && <FormAlert message={err} />}
         <div className="relative z-0 w-full mb-5 group">
           <input
             type="password"

@@ -2,6 +2,18 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
+const apiProxy = {
+  '/api/v1': {
+    target: 'https://ecommerce.routemisr.com',
+    changeOrigin: true,
+  },
+  '/media': {
+    target: 'https://ecommerce.routemisr.com',
+    changeOrigin: true,
+    rewrite: (path: string) => path.replace(/^\/media/, ''),
+  },
+};
+
 export default defineConfig({
   plugins: [
     tailwindcss(),
@@ -9,6 +21,12 @@ export default defineConfig({
       compiler: true,
     }),
   ],
+  server: {
+    proxy: apiProxy,
+  },
+  preview: {
+    proxy: apiProxy,
+  },
   test: {
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',

@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/api/v1/:path*",
+      "destination": "https://ecommerce.routemisr.com/api/v1/:path*"
+    },
+    {
+      "source": "/media/:path*",
+      "destination": "https://ecommerce.routemisr.com/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
