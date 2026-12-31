@@ -28,14 +28,8 @@ vi.mock('react-hot-toast', () => {
 const mockedClient = vi.mocked(apiClient);
 
 function CartConsumer() {
-  const {
-    cart,
-    isLoading,
-    addProduct,
-    deleteProduct,
-    updateProductQuantity,
-    emptyCart,
-  } = useCart();
+  const { cart, isLoading, addProduct, deleteProduct, updateProductQuantity, emptyCart } =
+    useCart();
 
   return (
     <div>
@@ -43,9 +37,7 @@ function CartConsumer() {
       <span data-testid="total">{cart?.totalCartPrice ?? 0}</span>
       <button onClick={() => void addProduct('p1')}>Add</button>
       <button onClick={() => void deleteProduct('p1')}>Delete</button>
-      <button onClick={() => void updateProductQuantity('p1', 3)}>
-        Update
-      </button>
+      <button onClick={() => void updateProductQuantity('p1', 3)}>Update</button>
       <button onClick={() => void emptyCart()}>Empty</button>
     </div>
   );
@@ -53,9 +45,7 @@ function CartConsumer() {
 
 function Wrapper({ children }: PropsWithChildren) {
   return (
-    <authContext.Provider
-      value={{ userToken: 'tok-123', setUserToken: vi.fn() }}
-    >
+    <authContext.Provider value={{ userToken: 'tok-123', setUserToken: vi.fn() }}>
       <QueryClientProvider client={createTestQueryClient()}>
         <CartProvider>{children}</CartProvider>
       </QueryClientProvider>

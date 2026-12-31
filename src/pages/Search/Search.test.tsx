@@ -42,9 +42,7 @@ describe('Search', () => {
       },
     });
 
-    expect(screen.getAllByRole('button')[0].querySelector('i')).toHaveClass(
-      'fas',
-    );
+    expect(screen.getAllByRole('button')[0].querySelector('i')).toHaveClass('fas');
     await user.click(screen.getAllByRole('button')[0]);
     expect(toggleWishlist).toHaveBeenCalledWith('s1');
   });

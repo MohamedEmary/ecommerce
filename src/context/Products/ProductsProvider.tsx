@@ -10,9 +10,7 @@ export default function ProductsProvider({ children }: PropsWithChildren) {
   const { data } = useQuery({
     queryKey: ['products'],
     queryFn: () =>
-      apiClient
-        .get<ApiDataResponse<Product[]>>('/products')
-        .then((res) => res.data.data),
+      apiClient.get<ApiDataResponse<Product[]>>('/products').then((res) => res.data.data),
   });
 
   return (

@@ -14,21 +14,13 @@ export default function Checkout() {
       'sm:w-36 w-full text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800 select-none',
   };
 
-  function handleCheckout(data: {
-    city: string;
-    details: string;
-    phone: string;
-  }) {
+  function handleCheckout(data: { city: string; details: string; phone: string }) {
     setIsLoading(true);
 
-    apiClient
-      .post<{ status: string; session: { url: string } }>(
-        `/orders/checkout-session/${id}`,
-        data,
-        {
-          params: { url: getCheckoutReturnUrl() },
-        },
-      )
+    void apiClient
+      .post<{ status: string; session: { url: string } }>(`/orders/checkout-session/${id}`, data, {
+        params: { url: getCheckoutReturnUrl() },
+      })
       .then((response) => {
         setIsLoading(false);
 
@@ -47,10 +39,7 @@ export default function Checkout() {
 
     phone: Yup.string()
       .required('Phone number is required')
-      .matches(
-        /^01[0-2|5]{1}[0-9]{8}$/,
-        'Phone number is not valid (01234567891)',
-      ),
+      .matches(/^01[0-2|5]{1}[0-9]{8}$/, 'Phone number is not valid (01234567891)'),
   });
 
   const formik = useFormik({
@@ -68,11 +57,7 @@ export default function Checkout() {
       <title>Checkout</title>
 
       <div className="container">
-        <form
-          method="post"
-          className="max-w-md mx-auto"
-          onSubmit={formik.handleSubmit}
-        >
+        <form method="post" className="max-w-md mx-auto" onSubmit={formik.handleSubmit}>
           <h1 className="text-2xl text-gray-500 mb-5 font-bold">Checkout</h1>
           <div className="relative z-0 w-full mb-5 group">
             <input
@@ -92,9 +77,7 @@ export default function Checkout() {
               Details
             </label>
             {formik.errors.details && formik.touched.details && (
-              <span className="text-red-600 font-light text-sm">
-                {formik.errors.details}
-              </span>
+              <span className="text-red-600 font-light text-sm">{formik.errors.details}</span>
             )}
           </div>
           <div className="relative z-0 w-full mb-5 group">
@@ -115,9 +98,7 @@ export default function Checkout() {
               Address*
             </label>
             {formik.errors.city && formik.touched.city && (
-              <span className="text-red-600 font-light text-sm">
-                {formik.errors.city}
-              </span>
+              <span className="text-red-600 font-light text-sm">{formik.errors.city}</span>
             )}
           </div>
           <div className="relative z-0 w-full mb-5 group">
@@ -138,9 +119,7 @@ export default function Checkout() {
               Phone Number*
             </label>
             {formik.errors.phone && formik.touched.phone && (
-              <span className="text-red-600 font-light text-sm">
-                {formik.errors.phone}
-              </span>
+              <span className="text-red-600 font-light text-sm">{formik.errors.phone}</span>
             )}
           </div>
           {isLoading ? (

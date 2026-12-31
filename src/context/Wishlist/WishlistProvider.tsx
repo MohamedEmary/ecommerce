@@ -14,10 +14,7 @@ export default function WishlistProvider({ children }: PropsWithChildren) {
 
   const { data: wishlistProducts = EMPTY_PRODUCTS, isLoading } = useQuery({
     queryKey: ['wishlist', userToken],
-    queryFn: () =>
-      apiClient
-        .get<ApiDataResponse<Product[]>>('/wishlist')
-        .then((r) => r.data.data),
+    queryFn: () => apiClient.get<ApiDataResponse<Product[]>>('/wishlist').then((r) => r.data.data),
     enabled: Boolean(userToken),
   });
 
@@ -26,18 +23,15 @@ export default function WishlistProvider({ children }: PropsWithChildren) {
     [wishlistProducts],
   );
 
-  const invalidateWishlist = () =>
-    queryClient.invalidateQueries({ queryKey: ['wishlist'] });
+  const invalidateWishlist = () => queryClient.invalidateQueries({ queryKey: ['wishlist'] });
 
   const addMutation = useMutation({
-    mutationFn: (id: string) =>
-      apiClient.post('/wishlist', { productId: id }).then((r) => r.data),
+    mutationFn: (id: string) => apiClient.post('/wishlist', { productId: id }).then((r) => r.data),
     onSuccess: invalidateWishlist,
   });
 
   const deleteMutation = useMutation({
-    mutationFn: (id: string) =>
-      apiClient.delete(`/wishlist/${id}`).then((r) => r.data),
+    mutationFn: (id: string) => apiClient.delete(`/wishlist/${id}`).then((r) => r.data),
     onSuccess: invalidateWishlist,
   });
 

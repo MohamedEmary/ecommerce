@@ -6,9 +6,7 @@ export function renderStars(rating: number): ReactElement[] {
     stars.push(
       <svg
         key={i}
-        className={`w-5 h-5 ${
-          i < rating ? 'text-yellow-300' : 'text-gray-300'
-        }`}
+        className={`w-5 h-5 ${i < rating ? 'text-yellow-300' : 'text-gray-300'}`}
         fill="currentColor"
         viewBox="0 0 20 20"
         xmlns="http://www.w3.org/2000/svg"

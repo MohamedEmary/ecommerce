@@ -11,9 +11,7 @@ vi.mock('../../api/client', () => ({
   apiClient: { get: vi.fn() },
 }));
 vi.mock('react-slick', () => ({
-  default: ({ children }: PropsWithChildren) => (
-    <div data-testid="detail-slider">{children}</div>
-  ),
+  default: ({ children }: PropsWithChildren) => <div data-testid="detail-slider">{children}</div>,
 }));
 
 const mockedClient = vi.mocked(apiClient);
@@ -62,8 +60,8 @@ describe('ProductDetails', () => {
     expect(screen.getByText('Aluminum stand')).toBeInTheDocument();
     expect(screen.getByText('EGP 750')).toBeInTheDocument();
     expect(screen.getByText('4.7')).toBeInTheDocument();
-    expect(screen.getByAltText('Product image 1')).toBeInTheDocument();
-    expect(screen.getByAltText('Product image 2')).toBeInTheDocument();
+    expect(screen.getByAltText('Laptop Stand 1')).toBeInTheDocument();
+    expect(screen.getByAltText('Laptop Stand 2')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Add to cart' }));
     expect(addProduct).toHaveBeenCalledWith('p-42');

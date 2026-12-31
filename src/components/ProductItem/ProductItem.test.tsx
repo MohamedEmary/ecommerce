@@ -19,11 +19,7 @@ describe('ProductItem', () => {
     const handleWishlist = vi.fn();
 
     renderWithProviders(
-      <ProductItem
-        product={sampleProduct}
-        isWished={false}
-        handleWishlist={handleWishlist}
-      />,
+      <ProductItem product={sampleProduct} isWished={false} handleWishlist={handleWishlist} />,
       {
         cartValue: { addProduct },
       },
@@ -44,11 +40,7 @@ describe('ProductItem', () => {
 
   it('renders filled heart icon when wished', () => {
     renderWithProviders(
-      <ProductItem
-        product={sampleProduct}
-        isWished={true}
-        handleWishlist={vi.fn()}
-      />,
+      <ProductItem product={sampleProduct} isWished={true} handleWishlist={vi.fn()} />,
       {
         cartValue: { addProduct: vi.fn() },
       },
