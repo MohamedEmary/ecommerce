@@ -1,13 +1,15 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import axios from 'axios';
 import toast from 'react-hot-toast';
 import { Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { apiClient } from '../../api/client';
 import { renderWithProviders } from '../../test/testUtils';
 import ResetPassword from './ResetPassword';
 
-vi.mock('axios');
+vi.mock('../../api/client', () => ({
+  apiClient: { put: vi.fn() },
+}));
 vi.mock('react-hot-toast', () => ({
   default: {
     success: vi.fn(),
@@ -15,7 +17,7 @@ vi.mock('react-hot-toast', () => ({
   },
 }));
 
-const mockedAxios = vi.mocked(axios, true);
+const mockedAxios = vi.mocked(apiClient);
 
 describe('ResetPassword', () => {
   beforeEach(() => {
@@ -64,10 +66,10 @@ describe('ResetPassword', () => {
     await waitFor(() => {
       expect(screen.getByText('Home Page')).toBeInTheDocument();
     });
-    expect(mockedAxios.put).toHaveBeenCalledWith(
-      'https://ecommerce.routemisr.com/api/v1/auth/resetPassword',
-      { email: 'user@example.com', newPassword: 'NewPass@123' },
-    );
+    expect(mockedAxios.put).toHaveBeenCalledWith('/auth/resetPassword', {
+      email: 'user@example.com',
+      newPassword: 'NewPass@123',
+    });
     expect(setUserToken).toHaveBeenCalledWith('reset-jwt');
     expect(localStorage.getItem('authToken')).toBe('reset-jwt');
     expect(localStorage.getItem('email')).toBeNull();

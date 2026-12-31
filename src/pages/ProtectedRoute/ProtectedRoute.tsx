@@ -1,13 +1,12 @@
+import type { PropsWithChildren } from 'react';
 import { Navigate } from 'react-router-dom';
-import { authContext } from '../../context/Auth/Auth';
-import { useContext, type PropsWithChildren } from 'react';
+import { useAuth } from '../../context/Auth/authContext';
 
 export default function ProtectedRoute({ children }: PropsWithChildren) {
-  const { userToken } = useContext(authContext);
+  const { userToken } = useAuth();
 
   if (userToken) {
     return children;
-  } else {
-    return <Navigate to="/login" />;
   }
+  return <Navigate to="/login" />;
 }

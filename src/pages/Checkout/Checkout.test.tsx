@@ -1,20 +1,23 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import axios from 'axios';
 import { Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { apiClient } from '../../api/client';
 import { renderWithProviders } from '../../test/testUtils';
 import Checkout from './Checkout';
 
-vi.mock('axios');
-const mockedAxios = vi.mocked(axios, true);
+vi.mock('../../api/client', () => ({
+  apiClient: { post: vi.fn() },
+  getCheckoutReturnUrl: () => 'http://localhost',
+}));
+const mockedClient = vi.mocked(apiClient);
 
 describe('Checkout', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     Object.defineProperty(window, 'location', {
       configurable: true,
-      value: { href: 'http://localhost/' },
+      value: { href: 'http://localhost/', origin: 'http://localhost' },
     });
   });
 
@@ -49,7 +52,7 @@ describe('Checkout', () => {
 
   it('submits checkout session and redirects to Stripe URL', async () => {
     const user = userEvent.setup();
-    mockedAxios.request = vi.fn().mockResolvedValueOnce({
+    mockedClient.post.mockResolvedValueOnce({
       data: {
         status: 'success',
         session: { url: 'https://checkout.stripe.com/pay/123' },
@@ -74,19 +77,16 @@ describe('Checkout', () => {
     await waitFor(() => {
       expect(window.location.href).toBe('https://checkout.stripe.com/pay/123');
     });
-    expect(mockedAxios.request).toHaveBeenCalledWith({
-      method: 'post',
-      url: 'https://ecommerce.routemisr.com/api/v1/orders/checkout-session/cart-9?url=https://ecommerce-nine-ivory-88.vercel.app/',
-      headers: { token: 'tok-9' },
-      data: { city: 'Cairo', details: 'Apt 4', phone: '01012345678' },
-    });
+    expect(mockedClient.post).toHaveBeenCalledWith(
+      '/orders/checkout-session/cart-9',
+      { city: 'Cairo', details: 'Apt 4', phone: '01012345678' },
+      { params: { url: 'http://localhost' } },
+    );
   });
 
   it('does not redirect when checkout status is not success', async () => {
     const user = userEvent.setup();
-    mockedAxios.request = vi
-      .fn()
-      .mockResolvedValueOnce({ data: { status: 'pending' } });
+    mockedClient.post.mockResolvedValueOnce({ data: { status: 'pending' } });
 
     renderWithProviders(
       <Routes>
@@ -103,7 +103,7 @@ describe('Checkout', () => {
     await user.click(screen.getByRole('button', { name: 'Checkout' }));
 
     await waitFor(() => {
-      expect(mockedAxios.request).toHaveBeenCalled();
+      expect(mockedClient.post).toHaveBeenCalled();
     });
     expect(window.location.href).toBe('http://localhost/');
   });

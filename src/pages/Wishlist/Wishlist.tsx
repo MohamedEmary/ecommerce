@@ -1,30 +1,15 @@
-import { useContext, useEffect, useState } from 'react';
-import { wishlistContext } from '../../context/Wishlist/Wishlist';
-import Spinner from '../../components/Spinner/Spinner';
-import { cartContext } from '../../context/Cart/Cart';
 import { Link } from 'react-router-dom';
-import type { Product } from '../../types/models';
+import Spinner from '../../components/Spinner/Spinner';
+import { useCart } from '../../context/Cart/cartContext';
+import { useWishlist } from '../../context/Wishlist/wishlistContext';
 
 export default function Wishlist() {
-  const { getWishlist, deleteWishlistItem } = useContext(wishlistContext);
-  const { addProduct } = useContext(cartContext);
-  const [wishlistProducts, setWishlistProducts] = useState<Product[] | null>(
-    null,
-  );
+  const { wishlistProducts, isLoading, deleteWishlistItem } = useWishlist();
+  const { addProduct } = useCart();
 
-  async function fetchGetWishlist() {
-    const products = await getWishlist();
-    setWishlistProducts(products);
+  function fetchDeleteProduct(id: string) {
+    void deleteWishlistItem(id);
   }
-
-  async function fetchDeleteProduct(id: string) {
-    await deleteWishlistItem(id);
-    fetchGetWishlist();
-  }
-
-  useEffect(() => {
-    fetchGetWishlist();
-  }, []);
 
   return (
     <>
@@ -48,7 +33,7 @@ export default function Wishlist() {
               </tr>
             </thead>
             <tbody>
-              {wishlistProducts ? (
+              {!isLoading ? (
                 wishlistProducts.length === 0 ? (
                   <tr>
                     <td

@@ -1,10 +1,9 @@
 import { Link } from 'react-router-dom';
 import logo from '../../assets/freshcart-logo.svg';
-import { useContext } from 'react';
-import { authContext } from '../../context/Auth/Auth';
+import { useAuth } from '../../context/Auth/authContext';
 
 export default function Footer() {
-  const { userToken } = useContext(authContext);
+  const { userToken } = useAuth();
 
   return (
     <>

@@ -1,9 +1,10 @@
 import { useFormik } from 'formik';
-import axios, { AxiosError } from 'axios';
+import { AxiosError } from 'axios';
 import * as Yup from 'yup';
-import { useContext, useState, type ButtonHTMLAttributes } from 'react';
+import { useState, type ButtonHTMLAttributes } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { authContext } from '../../context/Auth/Auth';
+import { apiClient } from '../../api/client';
+import { useAuth } from '../../context/Auth/authContext';
 import { Helmet } from 'react-helmet';
 import toast from 'react-hot-toast';
 import type { ApiErrorBody } from '../../types/models';
@@ -11,7 +12,7 @@ import type { ApiErrorBody } from '../../types/models';
 export default function ResetPassword() {
   const [err, setErr] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const { setUserToken } = useContext(authContext);
+  const { setUserToken } = useAuth();
 
   const buttonProps: ButtonHTMLAttributes<HTMLButtonElement> = {
     type: 'submit',
@@ -23,11 +24,8 @@ export default function ResetPassword() {
 
   function handleRegister(data: { email: string; newPassword: string }) {
     setIsLoading(true);
-    axios
-      .put<{ token: string }>(
-        'https://ecommerce.routemisr.com/api/v1/auth/resetPassword',
-        data,
-      )
+    apiClient
+      .put<{ token: string }>('/auth/resetPassword', data)
       .then((res) => {
         setErr(null);
         toast.success('Password has been reset successfully');

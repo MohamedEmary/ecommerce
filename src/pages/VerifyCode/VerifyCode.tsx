@@ -1,5 +1,6 @@
 import { useFormik } from 'formik';
-import axios, { AxiosError } from 'axios';
+import { AxiosError } from 'axios';
+import { apiClient } from '../../api/client';
 import * as Yup from 'yup';
 import { useState, type ButtonHTMLAttributes } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -21,11 +22,8 @@ export default function VerifyCode() {
   function handleResetCode(data: { resetCode: string }) {
     setIsLoading(true);
 
-    axios
-      .post<{ status: string }>(
-        'https://ecommerce.routemisr.com/api/v1/auth/verifyResetCode',
-        data,
-      )
+    apiClient
+      .post<{ status: string }>('/auth/verifyResetCode', data)
       .then((res) => {
         setErr(null);
         setIsLoading(false);

@@ -1,13 +1,8 @@
-import type { MouseEvent } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link, useNavigate } from 'react-router-dom';
 
 export default function NotFound() {
   const navigate = useNavigate();
-  const handleGoBack = (event: MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    navigate(-1);
-  };
 
   return (
     <>
@@ -23,24 +18,21 @@ export default function NotFound() {
           <p className="mt-6 text-base leading-7 text-gray-600">
             Sorry, we couldn’t find the page you’re looking for.
           </p>
-          <Link
-            to="/"
-            className="mt-10 flex items-center justify-center gap-x-6"
-          >
-            <a
-              href="#"
+          <div className="mt-10 flex items-center justify-center gap-x-6">
+            <Link
+              to="/"
               className="rounded-md bg-green-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-green-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600"
             >
               Take me home
-            </a>
-            <a
-              href="#"
-              onClick={handleGoBack}
+            </Link>
+            <button
+              type="button"
+              onClick={() => navigate(-1)}
               className="text-sm font-semibold text-gray-900"
             >
               Go back <span aria-hidden="true">→</span>
-            </a>
-          </Link>
+            </button>
+          </div>
         </div>
       </div>
     </>

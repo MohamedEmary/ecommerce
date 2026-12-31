@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import axios from 'axios';
-import { useEffect } from 'react';
 import Slider from 'react-slick';
+import { apiClient } from '../../api/client';
 import type { ApiDataResponse, Category } from '../../types/models';
 import Spinner from '../Spinner/Spinner';
 
@@ -46,19 +45,11 @@ export default function CategorySlider() {
 
   const { data } = useQuery({
     queryKey: ['category'],
-    queryFn: getCategories,
-    select: (res) => res.data.data,
+    queryFn: () =>
+      apiClient
+        .get<ApiDataResponse<Category[]>>('/categories')
+        .then((res) => res.data.data),
   });
-
-  function getCategories() {
-    return axios.get<ApiDataResponse<Category[]>>(
-      'https://ecommerce.routemisr.com/api/v1/categories',
-    );
-  }
-
-  useEffect(() => {
-    getCategories();
-  }, []);
 
   return (
     <div className="container my-10">

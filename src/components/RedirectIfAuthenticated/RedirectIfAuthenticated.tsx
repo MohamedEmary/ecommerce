@@ -1,15 +1,14 @@
-import { useContext, type PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 import { Navigate } from 'react-router-dom';
-import { authContext } from '../../context/Auth/Auth';
+import { useAuth } from '../../context/Auth/authContext';
 
 export default function RedirectIfAuthenticated({
   children,
 }: PropsWithChildren) {
-  const { userToken } = useContext(authContext);
+  const { userToken } = useAuth();
 
   if (userToken) {
     return <Navigate to="/" />;
-  } else {
-    return children;
   }
+  return children;
 }

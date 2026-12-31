@@ -1,11 +1,11 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { useContext } from 'react';
 import { describe, expect, it } from 'vitest';
-import AuthContextProvider, { authContext } from './Auth';
+import { useAuth } from './authContext';
+import AuthProvider from './AuthProvider';
 
 function AuthConsumer() {
-  const { userToken, setUserToken } = useContext(authContext);
+  const { userToken, setUserToken } = useAuth();
   return (
     <div>
       <span data-testid="token">{userToken ?? 'none'}</span>
@@ -14,38 +14,36 @@ function AuthConsumer() {
   );
 }
 
-describe('AuthContextProvider', () => {
+describe('AuthProvider', () => {
   it('starts with null token when localStorage is empty', () => {
     render(
-      <AuthContextProvider>
+      <AuthProvider>
         <AuthConsumer />
-      </AuthContextProvider>,
+      </AuthProvider>,
     );
 
     expect(screen.getByTestId('token')).toHaveTextContent('none');
   });
 
-  it('loads authToken from localStorage on mount', async () => {
+  it('loads authToken synchronously from localStorage on initial render', () => {
     localStorage.setItem('authToken', 'saved-token');
 
     render(
-      <AuthContextProvider>
+      <AuthProvider>
         <AuthConsumer />
-      </AuthContextProvider>,
+      </AuthProvider>,
     );
 
-    await waitFor(() => {
-      expect(screen.getByTestId('token')).toHaveTextContent('saved-token');
-    });
+    expect(screen.getByTestId('token')).toHaveTextContent('saved-token');
   });
 
   it('updates userToken via setUserToken', async () => {
     const user = userEvent.setup();
 
     render(
-      <AuthContextProvider>
+      <AuthProvider>
         <AuthConsumer />
-      </AuthContextProvider>,
+      </AuthProvider>,
     );
 
     await user.click(screen.getByRole('button', { name: 'Set token' }));

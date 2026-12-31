@@ -1,7 +1,9 @@
-import Navbar from '../../components/Navbar/Navbar';
+import { Suspense } from 'react';
+import { Offline } from 'react-detect-offline';
 import { Outlet } from 'react-router-dom';
 import Footer from '../../components/Footer/Footer';
-import { Offline } from 'react-detect-offline';
+import Navbar from '../../components/Navbar/Navbar';
+import Spinner from '../../components/Spinner/Spinner';
 
 export default function MainLayout() {
   return (
@@ -14,7 +16,9 @@ export default function MainLayout() {
       <Navbar />
       <main className="flex-grow flex mt-[87px]">
         <div className="w-full">
-          <Outlet />
+          <Suspense fallback={<Spinner />}>
+            <Outlet />
+          </Suspense>
         </div>
       </main>
       <Footer />
