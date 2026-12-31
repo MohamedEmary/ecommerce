@@ -1,4 +1,3 @@
-import { AxiosError } from 'axios';
 import { useFormik } from 'formik';
 import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
@@ -11,7 +10,6 @@ import FormAlert from '@/components/FormAlert/FormAlert';
 import FormField from '@/components/FormField/FormField';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/Auth/authContext';
-import type { ApiErrorBody } from '@/types/models';
 import { EGYPT_PHONE_REGEX, emailSchema, strongPasswordSchema } from '@/utils/formSchemas';
 import { getApiErrorMessage } from '@/utils/getApiErrorMessage';
 import { validateWithZod } from '@/utils/validateWithZod';
@@ -48,18 +46,21 @@ export default function Register() {
     setIsLoading(true);
     setErr(null);
     apiClient
-      .post<{ message: string; token: string }>('/auth/signup', data)
+      .post<{ message?: string; token?: string }>('/auth/signup', data)
       .then((res) => {
-        setErr(null);
-        toast.success('Account created successfully');
-        setUserToken(res.data.token);
-        localStorage.setItem('authToken', res.data.token);
         setIsLoading(false);
-        if (res.data.message === 'success') {
-          void navigate('/login');
+        const token = res.data.token;
+        if (res.data.message === 'success' && typeof token === 'string' && token.length > 0) {
+          setErr(null);
+          toast.success('Account created successfully');
+          setUserToken(token);
+          localStorage.setItem('authToken', token);
+          void navigate('/');
+          return;
         }
+        setErr('Unable to create account. Please try again.');
       })
-      .catch((error: AxiosError<ApiErrorBody>) => {
+      .catch((error: unknown) => {
         toast.error('Please try again');
         setIsLoading(false);
         setErr(getApiErrorMessage(error));

@@ -1,4 +1,3 @@
-import { AxiosError } from 'axios';
 import { useFormik } from 'formik';
 import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
@@ -10,7 +9,6 @@ import FormAlert from '@/components/FormAlert/FormAlert';
 import FormField from '@/components/FormField/FormField';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/Auth/authContext';
-import type { ApiErrorBody } from '@/types/models';
 import { emailSchema } from '@/utils/formSchemas';
 import { getApiErrorMessage } from '@/utils/getApiErrorMessage';
 import { validateWithZod } from '@/utils/validateWithZod';
@@ -32,17 +30,20 @@ export default function Login() {
     setIsLoading(true);
     setErr(null);
     apiClient
-      .post<{ message: string; token: string }>('/auth/signin', data)
+      .post<{ message?: string; token?: string }>('/auth/signin', data)
       .then((res) => {
-        setUserToken(res.data.token);
-        localStorage.setItem('authToken', res.data.token);
-        setErr(null);
         setIsLoading(false);
-        if (res.data.message === 'success') {
+        const token = res.data.token;
+        if (res.data.message === 'success' && typeof token === 'string' && token.length > 0) {
+          setUserToken(token);
+          localStorage.setItem('authToken', token);
+          setErr(null);
           void navigate('/');
+          return;
         }
+        setErr('Unable to sign in. Please try again.');
       })
-      .catch((error: AxiosError<ApiErrorBody>) => {
+      .catch((error: unknown) => {
         setIsLoading(false);
         setErr(getApiErrorMessage(error));
       });

@@ -1,7 +1,6 @@
 import { Search as SearchIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ProductItem from '@/components/ProductItem/ProductItem';
-import Spinner from '@/components/Spinner/Spinner';
 import { Button } from '@/components/ui/button';
 import { BRAND } from '@/config/brand';
 import { useProducts } from '@/context/Products/productsContext';
@@ -20,7 +19,15 @@ export default function Search() {
         </h1>
 
         {!searchRes ? (
-          <Spinner />
+          <div className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-border bg-card py-20 text-center">
+            <SearchIcon className="h-10 w-10 text-muted-foreground" aria-hidden="true" />
+            <p className="text-base font-medium text-secondary-foreground">
+              Use the search bar above to find products.
+            </p>
+            <Button asChild>
+              <Link to="/">Browse All Products</Link>
+            </Button>
+          </div>
         ) : searchRes.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-border bg-card py-20 text-center">
             <SearchIcon className="h-10 w-10 text-muted-foreground" aria-hidden="true" />

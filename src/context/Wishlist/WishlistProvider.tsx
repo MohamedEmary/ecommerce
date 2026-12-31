@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useMemo, type PropsWithChildren } from 'react';
+import { useMemo, useRef, type PropsWithChildren } from 'react';
 import { toast } from 'react-hot-toast';
 import { apiClient } from '../../api/client';
 import type { ApiDataResponse, Product } from '../../types/models';
@@ -11,6 +11,7 @@ const EMPTY_PRODUCTS: Product[] = [];
 export default function WishlistProvider({ children }: PropsWithChildren) {
   const { userToken } = useAuth();
   const queryClient = useQueryClient();
+  const pendingIdsRef = useRef<Set<string>>(new Set());
 
   const { data: wishlistProducts = EMPTY_PRODUCTS, isLoading } = useQuery({
     queryKey: ['wishlist', userToken],
@@ -36,19 +37,37 @@ export default function WishlistProvider({ children }: PropsWithChildren) {
   });
 
   function addToWishlist(id: string): Promise<unknown> {
-    return toast.promise(addMutation.mutateAsync(id), {
-      loading: 'Adding product to wishlist...',
-      success: 'Product added successfully!',
-      error: 'Error adding product',
-    });
+    if (pendingIdsRef.current.has(id)) {
+      return Promise.resolve(undefined);
+    }
+    pendingIdsRef.current.add(id);
+    return toast
+      .promise(addMutation.mutateAsync(id), {
+        loading: 'Adding product to wishlist...',
+        success: 'Product added successfully!',
+        error: 'Error adding product',
+      })
+      .catch(() => undefined)
+      .finally(() => {
+        pendingIdsRef.current.delete(id);
+      });
   }
 
   function deleteWishlistItem(id: string): Promise<unknown> {
-    return toast.promise(deleteMutation.mutateAsync(id), {
-      loading: 'Removing product from wishlist...',
-      success: 'Product removed successfully!',
-      error: 'Error removing product',
-    });
+    if (pendingIdsRef.current.has(id)) {
+      return Promise.resolve(undefined);
+    }
+    pendingIdsRef.current.add(id);
+    return toast
+      .promise(deleteMutation.mutateAsync(id), {
+        loading: 'Removing product from wishlist...',
+        success: 'Product removed successfully!',
+        error: 'Error removing product',
+      })
+      .catch(() => undefined)
+      .finally(() => {
+        pendingIdsRef.current.delete(id);
+      });
   }
 
   function toggleWishlist(id: string): Promise<unknown> {

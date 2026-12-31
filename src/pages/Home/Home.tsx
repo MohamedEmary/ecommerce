@@ -22,9 +22,9 @@ export default function Home() {
         onShopBestsellers={() => scrollToCatalog('All')}
         onShopSale={() => scrollToCatalog('On Sale')}
       />
-      <TrustStrip />
       <CategoryGrid />
       <Products activeFilter={activeFilter} onFilterChange={setActiveFilter} />
+      <TrustStrip />
       <PromoBanner onShopSale={() => scrollToCatalog('On Sale')} />
       <BrandStrip />
     </>

@@ -1,4 +1,3 @@
-import { AxiosError } from 'axios';
 import { useFormik } from 'formik';
 import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
@@ -9,7 +8,6 @@ import AuthShell from '@/components/AuthShell/AuthShell';
 import FormAlert from '@/components/FormAlert/FormAlert';
 import FormField from '@/components/FormField/FormField';
 import { Button } from '@/components/ui/button';
-import type { ApiErrorBody } from '@/types/models';
 import { getApiErrorMessage } from '@/utils/getApiErrorMessage';
 import { validateWithZod } from '@/utils/validateWithZod';
 
@@ -30,15 +28,17 @@ export default function VerifyCode() {
     setErr(null);
 
     apiClient
-      .post<{ status: string }>('/auth/verifyResetCode', data)
+      .post<{ status?: string }>('/auth/verifyResetCode', data)
       .then((res) => {
-        setErr(null);
         setIsLoading(false);
         if (res.data.status === 'Success') {
+          setErr(null);
           void navigate('resetPassword');
+          return;
         }
+        setErr('Reset code could not be verified. Please try again.');
       })
-      .catch((error: AxiosError<ApiErrorBody>) => {
+      .catch((error: unknown) => {
         setIsLoading(false);
         setErr(getApiErrorMessage(error));
       });

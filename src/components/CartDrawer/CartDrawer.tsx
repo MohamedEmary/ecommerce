@@ -1,5 +1,6 @@
 import { ShoppingBag } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Spinner from '@/components/Spinner/Spinner';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { BRAND, formatEgp } from '@/config/brand';
@@ -9,11 +10,11 @@ import CartItemRow from './CartItemRow';
 import CartUpsellCard from './CartUpsellCard';
 import FreeShippingBar from './FreeShippingBar';
 
-const FLAT_SHIPPING_FEE = 60;
-
 export default function CartDrawer() {
   const {
     cart,
+    isLoading,
+    isMutating,
     itemCount,
     isDrawerOpen,
     closeDrawer,
@@ -26,7 +27,7 @@ export default function CartDrawer() {
   const items = cart?.products ?? [];
   const subtotal = cart?.totalCartPrice ?? 0;
   const shipping =
-    subtotal >= BRAND.freeShippingThreshold || subtotal === 0 ? 0 : FLAT_SHIPPING_FEE;
+    subtotal >= BRAND.freeShippingThreshold || subtotal === 0 ? 0 : BRAND.flatShippingFee;
   const estimatedTotal = subtotal + shipping;
   const cartIds = new Set(items.map((item) => item.product._id));
   const cartTitles = new Set(items.map((item) => item.product.title.trim().toLowerCase()));
@@ -45,7 +46,9 @@ export default function CartDrawer() {
         <FreeShippingBar subtotal={subtotal} />
 
         <div className="flex-1 overflow-y-auto px-6 py-2">
-          {items.length === 0 ? (
+          {isLoading && !cart ? (
+            <Spinner />
+          ) : items.length === 0 ? (
             <div className="flex h-full min-h-[240px] flex-col items-center justify-center gap-3 text-center">
               <ShoppingBag className="h-10 w-10 text-muted-foreground" aria-hidden="true" />
               <p className="text-sm font-medium text-secondary-foreground">Your bag is empty.</p>
@@ -59,6 +62,7 @@ export default function CartDrawer() {
                 <CartItemRow
                   key={item._id}
                   item={item}
+                  disabled={isMutating}
                   onUpdateQty={(id, qty) => void updateProductQuantity(id, qty)}
                   onRemove={(id) => void deleteProduct(id)}
                   onNavigate={closeDrawer}

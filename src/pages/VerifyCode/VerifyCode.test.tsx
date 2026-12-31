@@ -56,6 +56,7 @@ describe('VerifyCode', () => {
   it('shows server error message when code verification fails', async () => {
     const user = userEvent.setup();
     mockedAxios.post.mockRejectedValueOnce({
+      isAxiosError: true,
       response: { data: { message: 'Reset code is invalid or has expired' } },
     });
 

@@ -60,7 +60,7 @@ describe('ProductDetails', () => {
     expect(screen.getByAltText('Laptop Stand 2')).toBeInTheDocument();
 
     await user.click(screen.getAllByRole('button', { name: 'Add to Cart' })[0]);
-    expect(addProduct).toHaveBeenCalledWith('p-42');
+    expect(addProduct).toHaveBeenCalledWith('p-42', 1);
 
     await user.click(screen.getByRole('button', { name: 'Add to wishlist' }));
     expect(toggleWishlist).toHaveBeenCalledWith('p-42');

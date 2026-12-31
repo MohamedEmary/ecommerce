@@ -2,11 +2,12 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { apiClient } from '@/api/client';
+import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { ApiDataResponse, Category } from '@/types/models';
 
 export default function CategoryGrid() {
-  const { data } = useQuery({
+  const { data, isError, refetch } = useQuery({
     queryKey: ['categories'],
     queryFn: () =>
       apiClient
@@ -36,12 +37,19 @@ export default function CategoryGrid() {
         </Link>
       </div>
 
-      {data ? (
+      {isError ? (
+        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card py-12 text-center">
+          <p className="text-sm text-secondary-foreground">Could not load categories right now.</p>
+          <Button variant="outline" size="sm" onClick={() => void refetch()}>
+            Try Again
+          </Button>
+        </div>
+      ) : data ? (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
           {featured.map((category) => (
             <Link
               key={category._id}
-              to={`/categories`}
+              to="/categories"
               className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-muted"
             >
               <img

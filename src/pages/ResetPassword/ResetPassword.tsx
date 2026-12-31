@@ -1,4 +1,3 @@
-import { AxiosError } from 'axios';
 import { useFormik } from 'formik';
 import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
@@ -11,7 +10,6 @@ import FormAlert from '@/components/FormAlert/FormAlert';
 import FormField from '@/components/FormField/FormField';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/Auth/authContext';
-import type { ApiErrorBody } from '@/types/models';
 import { strongPasswordSchema } from '@/utils/formSchemas';
 import { getApiErrorMessage } from '@/utils/getApiErrorMessage';
 import { validateWithZod } from '@/utils/validateWithZod';
@@ -31,19 +29,22 @@ export default function ResetPassword() {
     setIsLoading(true);
     setErr(null);
     apiClient
-      .put<{ token: string }>('/auth/resetPassword', data)
+      .put<{ token?: string }>('/auth/resetPassword', data)
       .then((res) => {
-        setErr(null);
-        toast.success('Password has been reset successfully');
-        localStorage.removeItem('email');
-        setUserToken(res.data.token);
-        localStorage.setItem('authToken', res.data.token);
         setIsLoading(false);
-        if (res.status === 200) {
+        const token = res.data.token;
+        if (res.status === 200 && typeof token === 'string' && token.length > 0) {
+          setErr(null);
+          toast.success('Password has been reset successfully');
+          localStorage.removeItem('email');
+          setUserToken(token);
+          localStorage.setItem('authToken', token);
           void navigate('/');
+          return;
         }
+        setErr('Unable to reset password. Please try again.');
       })
-      .catch((error: AxiosError<ApiErrorBody>) => {
+      .catch((error: unknown) => {
         toast.error('Something went wrong, please try again');
         setIsLoading(false);
         setErr(getApiErrorMessage(error));

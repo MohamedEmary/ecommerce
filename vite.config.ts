@@ -8,7 +8,7 @@ const routeProxy = {
     target: 'https://ecommerce.routemisr.com',
     changeOrigin: true,
   },
-  '/media': {
+  '/media/Route-Academy-': {
     target: 'https://ecommerce.routemisr.com',
     changeOrigin: true,
     rewrite: (p: string) => p.replace(/^\/media/, ''),

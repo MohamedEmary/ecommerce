@@ -4,6 +4,7 @@ import { apiClient } from './api/client';
 import App from './App';
 
 vi.mock('./api/client', () => ({
+  AUTH_UNAUTHORIZED_EVENT: 'auth:unauthorized',
   apiClient: {
     get: vi.fn(),
     post: vi.fn(),
