@@ -7,10 +7,13 @@ const themePath = resolve(rootDir, 'src/config/theme.json');
 const outputPath = resolve(rootDir, 'src/styles/theme-tokens.css');
 
 const theme = JSON.parse(readFileSync(themePath, 'utf8'));
-const { colors } = theme;
+const { colors, fonts } = theme;
 
 const css = `/* Generated from src/config/theme.json by pnpm theme:sync */
 :root {
+  --font-display-family: '${fonts.display}', ui-sans-serif, system-ui, sans-serif;
+  --font-sans-family: '${fonts.sans}', ui-sans-serif, system-ui, sans-serif;
+  --font-mono-family: '${fonts.mono}', ui-monospace, monospace;
   --primary: ${colors.primary};
   --primary-hover: ${colors.primaryHover};
   --primary-soft: ${colors.primarySoft};

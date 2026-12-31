@@ -8,7 +8,10 @@ interface BrandWordmarkProps {
 export default function BrandWordmark({ className }: BrandWordmarkProps) {
   return (
     <span
-      className={cn('font-serif text-3xl leading-none tracking-tight text-foreground', className)}
+      className={cn(
+        'font-display text-2xl font-extrabold leading-none tracking-[-0.04em] text-foreground',
+        className,
+      )}
     >
       {BRAND.name}.
     </span>

@@ -63,7 +63,10 @@ export function SheetHeader({ className, ...props }: ComponentProps<'div'>) {
 export function SheetTitle({ className, ...props }: ComponentProps<typeof DialogPrimitive.Title>) {
   return (
     <DialogPrimitive.Title
-      className={cn('font-serif text-2xl leading-none tracking-tight text-foreground', className)}
+      className={cn(
+        'font-display text-xl font-bold leading-none tracking-tight text-foreground',
+        className,
+      )}
       {...props}
     />
   );

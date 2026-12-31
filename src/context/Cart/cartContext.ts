@@ -4,6 +4,10 @@ import type { CartData } from '../../types/models';
 export interface CartContextValue {
   cart: CartData | null;
   isLoading: boolean;
+  itemCount: number;
+  isDrawerOpen: boolean;
+  openDrawer: () => void;
+  closeDrawer: () => void;
   addProduct: (id: string) => Promise<unknown>;
   deleteProduct: (id: string) => Promise<unknown>;
   updateProductQuantity: (id: string, quantity: number) => Promise<unknown>;
@@ -11,10 +15,15 @@ export interface CartContextValue {
 }
 
 const notReady = () => Promise.reject(new Error('CartContext not mounted'));
+const noop = () => {};
 
 export const cartContext = createContext<CartContextValue>({
   cart: null,
   isLoading: false,
+  itemCount: 0,
+  isDrawerOpen: false,
+  openDrawer: noop,
+  closeDrawer: noop,
   addProduct: notReady,
   deleteProduct: notReady,
   updateProductQuantity: notReady,

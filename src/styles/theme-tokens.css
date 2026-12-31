@@ -1,5 +1,8 @@
 /* Generated from src/config/theme.json by pnpm theme:sync */
 :root {
+  --font-display-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono-family: 'IBM Plex Mono', ui-monospace, monospace;
   --primary: #1e40af;
   --primary-hover: #1e3a8a;
   --primary-soft: #eff6ff;
