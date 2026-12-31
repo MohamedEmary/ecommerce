@@ -42,12 +42,8 @@ describe('Checkout', () => {
     await user.type(screen.getByLabelText('Phone Number*'), '12345');
     await user.tab();
 
-    expect(
-      await screen.findByText('Address must be at least 3 characters'),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText('Phone number is not valid (01234567891)'),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('Address must be at least 3 characters')).toBeInTheDocument();
+    expect(screen.getByText('Phone number is not valid (01234567891)')).toBeInTheDocument();
   });
 
   it('submits checkout session and redirects to Stripe URL', async () => {

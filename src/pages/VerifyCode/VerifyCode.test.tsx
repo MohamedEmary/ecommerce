@@ -25,9 +25,7 @@ describe('VerifyCode', () => {
 
     await user.type(screen.getByLabelText('6 Digit Code'), '123');
     await user.tab();
-    expect(
-      await screen.findByText('Code must be 6 digits'),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('Code must be 6 digits')).toBeInTheDocument();
   });
 
   it('navigates to resetPassword when code is valid', async () => {
@@ -65,8 +63,6 @@ describe('VerifyCode', () => {
     await user.type(screen.getByLabelText('6 Digit Code'), '000000');
     await user.click(screen.getByRole('button', { name: 'Submit' }));
 
-    expect(
-      await screen.findByText('Reset code is invalid or has expired'),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('Reset code is invalid or has expired')).toBeInTheDocument();
   });
 });

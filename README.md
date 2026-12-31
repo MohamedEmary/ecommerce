@@ -17,7 +17,7 @@ Live demo: https://ecommerce-nine-ivory-88.vercel.app
 
 ## Tech stack
 
-- React 19, React Compiler, TypeScript, and Vite 8
+- React 19, React Compiler, TypeScript 7, and Vite 8
 - Tailwind CSS v4 (`@tailwindcss/vite`) and Flowbite 5
 - React Router for client-side routing
 - TanStack Query for API caching
@@ -55,10 +55,11 @@ Requires Node.js 26 and pnpm 12.
 | `pnpm dev`          | Start the Vite development server       |
 | `pnpm build`        | Build the app for production            |
 | `pnpm preview`      | Preview the production build locally    |
-| `pnpm lint`         | Run ESLint across the repository        |
-| `pnpm format`       | Format files with Prettier              |
+| `pnpm lint`         | Run Oxlint with type-aware checks       |
+| `pnpm lint:fix`     | Run Oxlint and auto-fix issues          |
+| `pnpm format`       | Format files with Oxfmt                 |
 | `pnpm format:check` | Check formatting without changing files |
-| `pnpm typecheck`    | Run TypeScript type checks              |
+| `pnpm typecheck`    | Run TypeScript 7 type checks            |
 | `pnpm test`         | Run Vitest tests                        |
 
 ## Video demo

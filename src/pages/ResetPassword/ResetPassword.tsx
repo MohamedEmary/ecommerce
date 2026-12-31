@@ -33,7 +33,7 @@ export default function ResetPassword() {
         localStorage.setItem('authToken', res.data.token);
         setIsLoading(false);
         if (res.status === 200) {
-          navigate('/');
+          void navigate('/');
         }
       })
       .catch((error: AxiosError<ApiErrorBody>) => {
@@ -48,10 +48,7 @@ export default function ResetPassword() {
       .min(8, 'Password must be at least 8 characters long')
       .matches(/[A-Za-z]/, 'Password must contain at least one letter')
       .matches(/\d/, 'Password must contain at least one number')
-      .matches(
-        /[!@#$%^&*(),.?":{}|<>+\-_]/,
-        'Password must contain at least one special character',
-      )
+      .matches(/[!@#$%^&*(),.?":{}|<>+\-_]/, 'Password must contain at least one special character')
       .required('Password is required'),
   });
 
@@ -68,14 +65,8 @@ export default function ResetPassword() {
     <>
       <title>Reset Password</title>
 
-      <form
-        method="post"
-        className="max-w-md mx-auto"
-        onSubmit={formik.handleSubmit}
-      >
-        <h1 className="text-2xl text-gray-500 mb-5 font-bold">
-          Reset Password
-        </h1>
+      <form method="post" className="max-w-md mx-auto" onSubmit={formik.handleSubmit}>
+        <h1 className="text-2xl text-gray-500 mb-5 font-bold">Reset Password</h1>
         {err && <div className="bg-red-300 py-1 mb-4 font-light">{err}</div>}
         <div className="relative z-0 w-full mb-5 group">
           <input
@@ -95,9 +86,7 @@ export default function ResetPassword() {
             New Password
           </label>
           {formik.errors.newPassword && formik.touched.newPassword && (
-            <span className="text-red-600 font-light text-sm">
-              {formik.errors.newPassword}
-            </span>
+            <span className="text-red-600 font-light text-sm">{formik.errors.newPassword}</span>
           )}
         </div>
         {isLoading ? (

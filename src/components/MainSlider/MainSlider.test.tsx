@@ -4,9 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import MainSlider from './MainSlider';
 
 vi.mock('react-slick', () => ({
-  default: ({ children }: PropsWithChildren) => (
-    <div data-testid="main-slider">{children}</div>
-  ),
+  default: ({ children }: PropsWithChildren) => <div data-testid="main-slider">{children}</div>,
 }));
 
 describe('MainSlider', () => {

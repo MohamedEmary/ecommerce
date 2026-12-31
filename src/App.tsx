@@ -14,14 +14,10 @@ import ProtectedRoute from './pages/ProtectedRoute/ProtectedRoute';
 const Home = lazy(() => import('./pages/Home/Home'));
 const Login = lazy(() => import('./pages/Login/Login'));
 const Register = lazy(() => import('./pages/Register/Register'));
-const ForgotPassword = lazy(
-  () => import('./pages/ForgotPassword/ForgotPassword'),
-);
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword/ForgotPassword'));
 const VerifyCode = lazy(() => import('./pages/VerifyCode/VerifyCode'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword/ResetPassword'));
-const ProductDetails = lazy(
-  () => import('./pages/ProductDetails/ProductDetails'),
-);
+const ProductDetails = lazy(() => import('./pages/ProductDetails/ProductDetails'));
 const Checkout = lazy(() => import('./pages/Checkout/Checkout'));
 const Cart = lazy(() => import('./pages/Cart/Cart'));
 const Wishlist = lazy(() => import('./pages/Wishlist/Wishlist'));

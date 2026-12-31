@@ -7,8 +7,6 @@ export default function AuthProvider({ children }: PropsWithChildren) {
   );
 
   return (
-    <authContext.Provider value={{ userToken, setUserToken }}>
-      {children}
-    </authContext.Provider>
+    <authContext.Provider value={{ userToken, setUserToken }}>{children}</authContext.Provider>
   );
 }

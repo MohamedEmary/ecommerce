@@ -12,9 +12,9 @@ export default function Footer() {
           <div className="lg:flex">
             <div className="w-full -mx-6 lg:w-2/5">
               <div className="px-6">
-                <a href="#">
+                <Link to="/">
                   <img className="w-auto h-7" src={logo} alt="Site Logo" />
-                </a>
+                </Link>
                 <div className="max-w-sm mt-2 text-gray-500 dark:text-gray-400">
                   Discover More, Spend Less - Shop the Best at Your Fingertips!
                 </div>
@@ -23,9 +23,7 @@ export default function Footer() {
             <div className="mt-6 lg:mt-0 lg:flex-1">
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
                 <div>
-                  <h3 className="text-gray-700 uppercase dark:text-white">
-                    Other Sites
-                  </h3>
+                  <h3 className="text-gray-700 uppercase dark:text-white">Other Sites</h3>
                   <a
                     href="https://mohamedemary.github.io/route-frontend/assignments/10-daniels/index.html"
                     target="_blank"
@@ -60,9 +58,7 @@ export default function Footer() {
                   </a>
                 </div>
                 <div>
-                  <h3 className="text-gray-700 uppercase dark:text-white">
-                    Jump to
-                  </h3>
+                  <h3 className="text-gray-700 uppercase dark:text-white">Jump to</h3>
                   {userToken ? (
                     <>
                       <Link
@@ -114,19 +110,16 @@ export default function Footer() {
                   )}
                 </div>
                 <div>
-                  <h3 className="text-gray-700 uppercase dark:text-white">
-                    Contact
-                  </h3>
+                  <h3 className="text-gray-700 uppercase dark:text-white">Contact</h3>
                   <span className="block mt-2 text-sm text-gray-600 dark:text-gray-400 hover:underline">
-                    <a href="mailto:mohamed.ahmed.emary@gmail.com">
-                      mohamed.ahmed.emary@gmail.com
-                    </a>
+                    <a href="mailto:mohamed.ahmed.emary@gmail.com">mohamed.ahmed.emary@gmail.com</a>
                   </span>
                   <span className="block space-x-2 mt-2 text-sm text-gray-600 dark:text-gray-400 hover:underline">
                     <a
                       href="https://linkedin.com/in/mohamedemary"
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label="LinkedIn"
                     >
                       <i className="fa-lg fa-fw  fab fa-linkedin"></i>
                     </a>
@@ -134,6 +127,7 @@ export default function Footer() {
                       href="https://github.com/mohamedemary"
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label="GitHub"
                     >
                       <i className="fa-lg fa-fw  fab fa-github"></i>
                     </a>
@@ -141,6 +135,7 @@ export default function Footer() {
                       href="mailto:mohamed.ahmed.emary@gmail.com"
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label="Email"
                     >
                       <i className="fa-lg fa-fw  far fa-envelope"></i>
                     </a>
@@ -149,6 +144,7 @@ export default function Footer() {
                       className="inline"
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label="LeetCode"
                     >
                       <svg
                         className="inline text-sm"
@@ -171,8 +167,8 @@ export default function Footer() {
           <hr className="h-px my-4 bg-gray-200 border-none dark:bg-gray-700" />
           <div>
             <div className="text-center text-gray-500 dark:text-gray-400">
-              &quot;It does not matter how slowly you go as long as you do not
-              stop.&quot; - <span className="italic text-md">Confucius</span>
+              &quot;It does not matter how slowly you go as long as you do not stop.&quot; -{' '}
+              <span className="italic text-md">Confucius</span>
             </div>
           </div>
           <div>

@@ -73,9 +73,7 @@ describe('ResetPassword', () => {
     expect(setUserToken).toHaveBeenCalledWith('reset-jwt');
     expect(localStorage.getItem('authToken')).toBe('reset-jwt');
     expect(localStorage.getItem('email')).toBeNull();
-    expect(toast.success).toHaveBeenCalledWith(
-      'Password has been reset successfully',
-    );
+    expect(toast.success).toHaveBeenCalledWith('Password has been reset successfully');
   });
 
   it('shows error banner and toast when reset fails', async () => {
@@ -92,8 +90,6 @@ describe('ResetPassword', () => {
     await user.click(screen.getByRole('button', { name: 'Submit' }));
 
     expect(await screen.findByText('Reset failed')).toBeInTheDocument();
-    expect(toast.error).toHaveBeenCalledWith(
-      'Something went wrong, please try again',
-    );
+    expect(toast.error).toHaveBeenCalledWith('Something went wrong, please try again');
   });
 });

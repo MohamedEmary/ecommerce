@@ -30,7 +30,7 @@ export default function ForgotPassword() {
         setIsLoading(false);
         if (res.data.statusMsg === 'success') {
           localStorage.setItem('email', data.email);
-          navigate('verifyCode');
+          void navigate('verifyCode');
         }
       })
       .catch((error: AxiosError<ApiErrorBody>) => {
@@ -40,9 +40,7 @@ export default function ForgotPassword() {
   }
 
   const validate = Yup.object({
-    email: Yup.string()
-      .required('Email is required')
-      .email('Email is not valid'),
+    email: Yup.string().required('Email is required').email('Email is not valid'),
   });
 
   const formik = useFormik({
@@ -57,14 +55,8 @@ export default function ForgotPassword() {
     <>
       <title>Forgot Password</title>
 
-      <form
-        method="post"
-        className="max-w-md mx-auto"
-        onSubmit={formik.handleSubmit}
-      >
-        <h1 className="text-2xl text-gray-500 mb-5 font-bold">
-          Enter Your Email:
-        </h1>
+      <form method="post" className="max-w-md mx-auto" onSubmit={formik.handleSubmit}>
+        <h1 className="text-2xl text-gray-500 mb-5 font-bold">Enter Your Email:</h1>
         {err && <div className="bg-red-300 py-1 mb-4 font-light">{err}</div>}
 
         <div className="relative z-0 w-full mb-5 group">
@@ -85,9 +77,7 @@ export default function ForgotPassword() {
             Email address
           </label>
           {formik.errors.email && formik.touched.email && (
-            <span className="text-red-600 font-light text-sm">
-              {formik.errors.email}
-            </span>
+            <span className="text-red-600 font-light text-sm">{formik.errors.email}</span>
           )}
         </div>
 

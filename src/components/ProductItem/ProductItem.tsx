@@ -9,11 +9,7 @@ interface ProductItemProps {
   handleWishlist: (id: string) => void;
 }
 
-export default function ProductItem({
-  product,
-  isWished,
-  handleWishlist,
-}: ProductItemProps) {
+export default function ProductItem({ product, isWished, handleWishlist }: ProductItemProps) {
   const { addProduct } = useCart();
   return (
     <div className="w-full lg:md:w-1/4 md:w-1/3 sm:w-1/2 p-3">
@@ -46,9 +42,7 @@ export default function ProductItem({
             </h3>
           </Link>
           <div className="flex items-center justify-between mt-2.5 mb-5">
-            <span className="flex">
-              {renderStars(Math.round(product.ratingsAverage))}
-            </span>
+            <span className="flex">{renderStars(Math.round(product.ratingsAverage))}</span>
             <span className="bg-green-100 text-green-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800 ml-3">
               {product.ratingsAverage}
             </span>

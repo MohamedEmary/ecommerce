@@ -44,10 +44,7 @@ describe('ForgotPassword', () => {
     renderWithProviders(
       <Routes>
         <Route path="/forgotPassword" element={<ForgotPassword />} />
-        <Route
-          path="/forgotPassword/verifyCode"
-          element={<div>Verify Code Page</div>}
-        />
+        <Route path="/forgotPassword/verifyCode" element={<div>Verify Code Page</div>} />
       </Routes>,
       { route: '/forgotPassword' },
     );
@@ -58,9 +55,7 @@ describe('ForgotPassword', () => {
     await waitFor(() => {
       expect(screen.getByText('Verify Code Page')).toBeInTheDocument();
     });
-    expect(toast.success).toHaveBeenCalledWith(
-      'An email has been sent to you!',
-    );
+    expect(toast.success).toHaveBeenCalledWith('An email has been sent to you!');
     expect(localStorage.getItem('email')).toBe('user@example.com');
   });
 
@@ -71,10 +66,7 @@ describe('ForgotPassword', () => {
     });
 
     renderWithProviders(<ForgotPassword />);
-    await user.type(
-      screen.getByLabelText('Email address'),
-      'missing@example.com',
-    );
+    await user.type(screen.getByLabelText('Email address'), 'missing@example.com');
     await user.click(screen.getByRole('button', { name: 'Reset Password' }));
 
     expect(await screen.findByText('User not found')).toBeInTheDocument();

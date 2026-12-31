@@ -38,7 +38,7 @@ export default function Register() {
         localStorage.setItem('authToken', res.data.token);
         setIsLoading(false);
         if (res.data.message === 'success') {
-          navigate('/login');
+          void navigate('/login');
         }
       })
       .catch((error: AxiosError<ApiErrorBody>) => {
@@ -49,22 +49,15 @@ export default function Register() {
   }
 
   const validate = Yup.object({
-    name: Yup.string()
-      .required('Name is required')
-      .min(3, 'Name must be at least 3 characters'),
+    name: Yup.string().required('Name is required').min(3, 'Name must be at least 3 characters'),
 
-    email: Yup.string()
-      .required('Email is required')
-      .email('Email is not valid'),
+    email: Yup.string().required('Email is required').email('Email is not valid'),
 
     password: Yup.string()
       .min(8, 'Password must be at least 8 characters long')
       .matches(/[A-Za-z]/, 'Password must contain at least one letter')
       .matches(/\d/, 'Password must contain at least one number')
-      .matches(
-        /[!@#$%^&*(),.?":{}|<>+\-_]/,
-        'Password must contain at least one special character',
-      )
+      .matches(/[!@#$%^&*(),.?":{}|<>+\-_]/, 'Password must contain at least one special character')
       .required('Password is required'),
 
     rePassword: Yup.string()
@@ -73,10 +66,7 @@ export default function Register() {
 
     phone: Yup.string()
       .required('Phone number is required')
-      .matches(
-        /^01[0-2|5]{1}[0-9]{8}$/,
-        'Phone number is not valid (123-456-7890)',
-      ),
+      .matches(/^01[0-2|5]{1}[0-9]{8}$/, 'Phone number is not valid (123-456-7890)'),
   });
 
   const formik = useFormik({
@@ -101,9 +91,7 @@ export default function Register() {
           className="max-w-md mx-auto md:mt-12 mt-0"
           onSubmit={formik.handleSubmit}
         >
-          <h1 className="text-2xl text-gray-500 mb-5 font-bold">
-            Register Now
-          </h1>
+          <h1 className="text-2xl text-gray-500 mb-5 font-bold">Register Now</h1>
           {err && <div className="bg-red-300 py-1 mb-4 font-light">{err}</div>}
           <div className="relative z-0 w-full mb-5 group">
             <input
@@ -123,9 +111,7 @@ export default function Register() {
               Name
             </label>
             {formik.errors.name && formik.touched.name && (
-              <span className="text-red-600 font-light text-sm">
-                {formik.errors.name}
-              </span>
+              <span className="text-red-600 font-light text-sm">{formik.errors.name}</span>
             )}
           </div>
           <div className="relative z-0 w-full mb-5 group">
@@ -146,9 +132,7 @@ export default function Register() {
               Email address
             </label>
             {formik.errors.email && formik.touched.email && (
-              <span className="text-red-600 font-light text-sm">
-                {formik.errors.email}
-              </span>
+              <span className="text-red-600 font-light text-sm">{formik.errors.email}</span>
             )}
           </div>
           <div className="relative z-0 w-full mb-5 group">
@@ -169,9 +153,7 @@ export default function Register() {
               Password
             </label>
             {formik.errors.password && formik.touched.password && (
-              <span className="text-red-600 font-light text-sm">
-                {formik.errors.password}
-              </span>
+              <span className="text-red-600 font-light text-sm">{formik.errors.password}</span>
             )}
           </div>
           <div className="relative z-0 w-full mb-5 group">
@@ -192,9 +174,7 @@ export default function Register() {
               Confirm password
             </label>
             {formik.errors.rePassword && formik.touched.rePassword && (
-              <span className="text-red-600 font-light text-sm">
-                {formik.errors.rePassword}
-              </span>
+              <span className="text-red-600 font-light text-sm">{formik.errors.rePassword}</span>
             )}
           </div>
           <div className="relative z-0 w-full mb-5 group">
@@ -215,9 +195,7 @@ export default function Register() {
               Phone number (123-456-7890)
             </label>
             {formik.errors.phone && formik.touched.phone && (
-              <span className="text-red-600 font-light text-sm">
-                {formik.errors.phone}
-              </span>
+              <span className="text-red-600 font-light text-sm">{formik.errors.phone}</span>
             )}
           </div>
           {isLoading ? (
