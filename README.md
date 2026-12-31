@@ -1,55 +1,62 @@
-# E-commerce Website
+# FreshCart e-commerce
 
-## Overview
+A React and Vite storefront that connects to the backend API.
 
-This is an E-Commerce website built using React & Vite. The project features user authentication and authorization, search functionality, product details pages, shopping cart and checkout functionality, and a wishlist feature.
+Live demo: https://ecommerce-nine-ivory-88.vercel.app
 
 ## Features
 
-- User authentication and authorization
-- Search functionality
-- Product details page with images, descriptions, and reviews
-- Shopping cart and checkout functionality with stripe integration
-- Wishlist feature
-- Responsive design with mobile-friendly layout
+- User authentication: register, login, demo login, forgot password, verify reset code, and reset password
+- Product catalog with search
+- Product details page with image slider, description, rating, and price
+- Categories and brands pages
+- Shopping cart with add, quantity update, and remove actions
+- Checkout page that opens a Stripe checkout session
+- Wishlist page to view, remove, or move items to the cart
+- Offline status banner and responsive layout
 
-## Technical Details
+## Tech stack
 
-- Front-end built using React, Vite, and Tailwind CSS
-- State management using React Context and Reducers
-- Form handling and validation using Formik and Yup
+- React 18 and Vite
+- Tailwind CSS and Flowbite
+- React Router for client-side routing
+- TanStack Query for API caching
+- React Context for auth, cart, products, and wishlist state
+- Formik and Yup for form state and validation
+- Axios for HTTP requests
+- React Hot Toast, React Slick, and Font Awesome
 
-## Folder Structure
+## Project structure
 
-The project is organized in a modular structure, with separate folders for:
+- `src/assets`: logo, favicon, and home slider images
+- `src/components`: shared UI components (`Navbar`, `Footer`, `MainSlider`, `CategorySlider`, `Products`, `ProductItem`, `Spinner`, `RedirectIfAuthenticated`)
+- `src/context`: React context providers for `Auth`, `Cart`, `Products`, and `Wishlist`
+- `src/pages`: route views (`Home`, `Login`, `Register`, `ForgotPassword`, `VerifyCode`, `ResetPassword`, `ProductDetails`, `Cart`, `Checkout`, `Wishlist`, `Brands`, `Categories`, `Search`, `MainLayout`, `ProtectedRoute`, `NotFound`)
+- `.github/workflows/ci.yml`: GitHub Actions workflow that checks formatting, linting, typechecking, tests, and the build
 
-- `src`: contains the application code
-- `assets`: contains static assets such as images and icons
-- `components`: contains reusable UI components
-- `context`: contains React context for state management
-- `pages`: contains routes for the application
-- `styles`: contains CSS styles for the application
+## Local development
 
-## Dependencies
+Requires Node.js 26 and pnpm 12.
 
-- `@tanstack/react-query` for data fetching and caching
-- `@fortawesome/fontawesome-free` for icons
-- `react-router-dom` for client-side routing
-- `react-slick` for carousel functionality
-- `yup` for form validation
-- `axios` for making HTTP requests
-- `flowbite` for UI components
-- `formik` for form handling
+1. Clone the repository: `git clone https://github.com/MohamedEmary/ecommerce.git`
+2. Move into the folder: `cd ecommerce`
+3. Install packages: `pnpm install`
+4. Start the dev server: `pnpm dev`
+5. Open `http://localhost:5173/` in your browser
 
-## Local Development
+## Scripts
 
-To run the project locally:
+| Command             | Purpose                                 |
+| ------------------- | --------------------------------------- |
+| `pnpm dev`          | Start the Vite development server       |
+| `pnpm build`        | Build the app for production            |
+| `pnpm preview`      | Preview the production build locally    |
+| `pnpm lint`         | Run ESLint across the repository        |
+| `pnpm format`       | Format files with Prettier              |
+| `pnpm format:check` | Check formatting without changing files |
+| `pnpm typecheck`    | Run TypeScript checks on JS and JSX     |
+| `pnpm test`         | Run Vitest tests                        |
 
-1. Clone the repository using `git clone`
-2. Install dependencies using `npm install`
-3. Start the development server using `npm run dev` or `yarn dev`
-4. Open the application in your browser at `http://localhost:5173/`
-
-## Video Demo
+## Video demo
 
 https://github.com/user-attachments/assets/8c5d7dd3-3130-482c-a7d7-0d9b690827aa
