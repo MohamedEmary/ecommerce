@@ -1,15 +1,13 @@
 import { useFormik } from 'formik';
-import axios from 'axios';
 import * as Yup from 'yup';
-import { useContext, useState, type ButtonHTMLAttributes } from 'react';
+import { useState, type ButtonHTMLAttributes } from 'react';
 import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
-import { authContext } from '../../context/Auth/Auth';
+import { apiClient, getCheckoutReturnUrl } from '../../api/client';
 
 export default function Checkout() {
   const [isLoading, setIsLoading] = useState(false);
   const { id } = useParams();
-  const { userToken } = useContext(authContext);
 
   const buttonProps: ButtonHTMLAttributes<HTMLButtonElement> = {
     type: 'submit',
@@ -24,17 +22,14 @@ export default function Checkout() {
   }) {
     setIsLoading(true);
 
-    const config = {
-      method: 'post',
-      url: `https://ecommerce.routemisr.com/api/v1/orders/checkout-session/${id}?url=https://ecommerce-nine-ivory-88.vercel.app/`,
-      headers: {
-        token: userToken ?? '',
-      },
-      data,
-    };
-
-    axios
-      .request<{ status: string; session: { url: string } }>(config)
+    apiClient
+      .post<{ status: string; session: { url: string } }>(
+        `/orders/checkout-session/${id}`,
+        data,
+        {
+          params: { url: getCheckoutReturnUrl() },
+        },
+      )
       .then((response) => {
         setIsLoading(false);
 

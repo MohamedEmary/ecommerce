@@ -1,18 +1,20 @@
 import { screen, waitFor } from '@testing-library/react';
-import axios from 'axios';
 import type { PropsWithChildren } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { apiClient } from '../../api/client';
 import { renderWithProviders } from '../../test/testUtils';
 import CategorySlider from './CategorySlider';
 
-vi.mock('axios');
+vi.mock('../../api/client', () => ({
+  apiClient: { get: vi.fn() },
+}));
 vi.mock('react-slick', () => ({
   default: ({ children }: PropsWithChildren) => (
     <div data-testid="slider">{children}</div>
   ),
 }));
 
-const mockedAxios = vi.mocked(axios, true);
+const mockedClient = vi.mocked(apiClient);
 
 describe('CategorySlider', () => {
   beforeEach(() => {
@@ -20,7 +22,7 @@ describe('CategorySlider', () => {
   });
 
   it('shows spinner while categories are loading', () => {
-    mockedAxios.get.mockImplementation(() => new Promise(() => {}));
+    mockedClient.get.mockImplementation(() => new Promise(() => {}));
 
     const { container } = renderWithProviders(<CategorySlider />);
     expect(screen.getByText('Popular Categories')).toBeInTheDocument();
@@ -28,7 +30,7 @@ describe('CategorySlider', () => {
   });
 
   it('renders categories inside slider after loading', async () => {
-    mockedAxios.get.mockResolvedValue({
+    mockedClient.get.mockResolvedValue({
       data: {
         data: [
           { _id: 'c1', name: 'Electronics', image: 'https://img/e.png' },
@@ -42,6 +44,7 @@ describe('CategorySlider', () => {
     await waitFor(() => {
       expect(screen.getByText('Electronics')).toBeInTheDocument();
     });
+    expect(mockedClient.get).toHaveBeenCalledTimes(1);
     expect(screen.getByText('Fashion')).toBeInTheDocument();
     expect(screen.getByAltText('Electronics')).toHaveAttribute(
       'src',

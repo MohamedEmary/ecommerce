@@ -1,10 +1,18 @@
 import { render, screen, waitFor } from '@testing-library/react';
-import axios from 'axios';
 import type { PropsWithChildren } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { apiClient } from './api/client';
 import App from './App';
 
-vi.mock('axios');
+vi.mock('./api/client', () => ({
+  apiClient: {
+    get: vi.fn(),
+    post: vi.fn(),
+    put: vi.fn(),
+    delete: vi.fn(),
+  },
+  getCheckoutReturnUrl: () => 'http://localhost',
+}));
 vi.mock('flowbite', () => ({
   initFlowbite: vi.fn(),
 }));
@@ -15,13 +23,12 @@ vi.mock('react-detect-offline', () => ({
   Offline: ({ children }: PropsWithChildren) => <>{children}</>,
 }));
 
-const mockedAxios = vi.mocked(axios, true);
+const mockedClient = vi.mocked(apiClient);
 
 describe('App', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockedAxios.get.mockResolvedValue({ data: { data: [] } });
-    mockedAxios.mockResolvedValue({ data: { data: [] } });
+    mockedClient.get.mockResolvedValue({ data: { data: [] } });
     window.history.pushState({}, '', '/');
   });
 

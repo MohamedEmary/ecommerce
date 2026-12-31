@@ -1,13 +1,15 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import axios from 'axios';
 import toast from 'react-hot-toast';
 import { Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { apiClient } from '../../api/client';
 import { renderWithProviders } from '../../test/testUtils';
 import Register from './Register';
 
-vi.mock('axios');
+vi.mock('../../api/client', () => ({
+  apiClient: { post: vi.fn() },
+}));
 vi.mock('react-hot-toast', () => ({
   default: {
     success: vi.fn(),
@@ -15,7 +17,7 @@ vi.mock('react-hot-toast', () => ({
   },
 }));
 
-const mockedAxios = vi.mocked(axios, true);
+const mockedAxios = vi.mocked(apiClient);
 
 describe('Register', () => {
   beforeEach(() => {

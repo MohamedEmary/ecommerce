@@ -1,33 +1,17 @@
-import { useContext, useEffect, useState } from 'react';
-import { cartContext } from '../../context/Cart/Cart';
 import { Link } from 'react-router-dom';
 import Spinner from '../../components/Spinner/Spinner';
-import type { CartData } from '../../types/models';
+import { useCart } from '../../context/Cart/cartContext';
 
 export default function Cart() {
-  const { getProducts, deleteProduct, updateProductQuantity } =
-    useContext(cartContext);
+  const { cart: data, deleteProduct, updateProductQuantity } = useCart();
 
-  const [data, setData] = useState<CartData | null>(null);
-
-  const handleDeleteProduct = async (id: string) => {
-    await deleteProduct(id);
-    main();
+  const handleDeleteProduct = (id: string) => {
+    void deleteProduct(id);
   };
 
-  const handleUpdateProductQuantity = async (id: string, quantity: number) => {
-    await updateProductQuantity(id, quantity);
-    main();
+  const handleUpdateProductQuantity = (id: string, quantity: number) => {
+    void updateProductQuantity(id, quantity);
   };
-
-  async function main() {
-    const data = await getProducts();
-    setData(data);
-  }
-
-  useEffect(() => {
-    main();
-  }, []);
 
   return (
     <div className="container flex flex-wrap">
@@ -75,7 +59,7 @@ export default function Cart() {
                         <img
                           src={product.product.imageCover}
                           className="w-16 md:w-32 max-w-full max-h-full rounded-lg"
-                          alt="Apple Watch"
+                          alt={product.product.title}
                         />
                       </Link>
                     </td>
@@ -119,7 +103,7 @@ export default function Cart() {
                         <div>
                           <input
                             type="number"
-                            id="first_product"
+                            id={`product-qty-${product._id}`}
                             disabled
                             className="bg-gray-50 w-14 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block px-2.5 py-1 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                             placeholder={String(product.count)}

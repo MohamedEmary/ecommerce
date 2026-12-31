@@ -3,16 +3,22 @@ import { render, type RenderResult } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { vi } from 'vitest';
-import { authContext, type AuthContextValue } from '../context/Auth/Auth';
-import { cartContext, type CartContextValue } from '../context/Cart/Cart';
+import {
+  authContext,
+  type AuthContextValue,
+} from '../context/Auth/authContext';
+import {
+  cartContext,
+  type CartContextValue,
+} from '../context/Cart/cartContext';
 import {
   productsContext,
   type ProductsContextValue,
-} from '../context/Products/Products';
+} from '../context/Products/productsContext';
 import {
   wishlistContext,
   type WishlistContextValue,
-} from '../context/Wishlist/Wishlist';
+} from '../context/Wishlist/wishlistContext';
 
 export function createTestQueryClient(): QueryClient {
   return new QueryClient({
@@ -40,7 +46,8 @@ const defaultAuthValue: AuthContextValue = {
 };
 
 const defaultCartValue: CartContextValue = {
-  getProducts: vi.fn(),
+  cart: null,
+  isLoading: false,
   addProduct: vi.fn(),
   deleteProduct: vi.fn(),
   updateProductQuantity: vi.fn(),
@@ -48,16 +55,18 @@ const defaultCartValue: CartContextValue = {
 };
 
 const defaultWishlistValue: WishlistContextValue = {
+  wishlistProducts: [],
+  wishlistIds: new Set<string>(),
+  isLoading: false,
   addToWishlist: vi.fn(),
-  getWishlist: vi.fn(),
   deleteWishlistItem: vi.fn(),
+  toggleWishlist: vi.fn(),
 };
 
 const defaultProductsValue: ProductsContextValue = {
   data: undefined,
   searchRes: null,
   setSearchRes: vi.fn(),
-  renderStars: () => [],
 };
 
 export function renderWithProviders(
