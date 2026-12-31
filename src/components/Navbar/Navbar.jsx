@@ -4,13 +4,12 @@ import { useContext, useEffect } from 'react';
 import { authContext } from '../../context/Auth/Auth';
 import { initFlowbite } from 'flowbite';
 import { productsContext } from '../../context/Products/Products';
-import Search from '../../pages/Search/Search';
 
 export default function Navbar() {
   const { userToken, setUserToken } = useContext(authContext);
   const location = useLocation();
 
-  const { data, setSearchRes, searchRes } = useContext(productsContext);
+  const { data, setSearchRes } = useContext(productsContext);
 
   function logout() {
     setUserToken(null);
@@ -23,7 +22,7 @@ export default function Navbar() {
       const query = e.target.value;
 
       const filteredProducts = data.filter((product) =>
-        product.title.toLowerCase().includes(query.toLowerCase().trim())
+        product.title.toLowerCase().includes(query.toLowerCase().trim()),
       );
 
       setSearchRes(filteredProducts);

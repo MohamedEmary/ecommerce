@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { useContext, useEffect, useState } from 'react';
-import Slider from 'react-slick/lib/slider.js';
+import Slider from 'react-slick';
 import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { cartContext } from '../../context/Cart/Cart.jsx';
@@ -10,7 +10,7 @@ import { wishlistContext } from '../../context/Wishlist/Wishlist.jsx';
 export default function ProductDetails() {
   const { addProduct } = useContext(cartContext);
   const { renderStars } = useContext(productsContext);
-  const [ProdDetails, setProdDetails] = useState([]);
+  const [ProdDetails, setProdDetails] = useState(/** @type {any} */ ({}));
 
   const settings = {
     dots: true,
@@ -69,7 +69,8 @@ export default function ProductDetails() {
               >
                 Add to cart
               </button>
-              <button className="w-1/2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white py-2 px-4 rounded-lg font-bold hover:bg-gray-300 dark:hover:bg-gray-600"
+              <button
+                className="w-1/2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white py-2 px-4 rounded-lg font-bold hover:bg-gray-300 dark:hover:bg-gray-600"
                 onClick={() => addToWishlist(ProdDetails.id)}
               >
                 Add to Wishlist
@@ -101,7 +102,7 @@ export default function ProductDetails() {
                         <span key={index} className="transform scale-150">
                           {star}
                         </span>
-                      )
+                      ),
                     )}
                   </span>
                   <span className="bg-gray-100 text-gray-800 text-xl font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800 ml-3">

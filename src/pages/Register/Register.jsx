@@ -12,6 +12,7 @@ export default function Register() {
   const [isLoading, setIsLoading] = useState(false);
   const { setUserToken } = useContext(authContext);
 
+  /** @type {{ type: 'submit', className: string }} */
   const buttonProps = {
     type: 'submit',
     className:
@@ -56,7 +57,7 @@ export default function Register() {
       .matches(/\d/, 'Password must contain at least one number')
       .matches(
         /[!@#$%^&*(),.?":{}|<>+\-_]/,
-        'Password must contain at least one special character'
+        'Password must contain at least one special character',
       )
       .required('Password is required'),
 
@@ -68,7 +69,7 @@ export default function Register() {
       .required('Phone number is required')
       .matches(
         /^01[0-2|5]{1}[0-9]{8}$/,
-        'Phone number is not valid (123-456-7890)'
+        'Phone number is not valid (123-456-7890)',
       ),
   });
 
@@ -119,7 +120,7 @@ export default function Register() {
             </label>
             {formik.errors.name && formik.touched.name && (
               <span className="text-red-600 font-light text-sm">
-                {formik.errors.name}
+                {String(formik.errors.name)}
               </span>
             )}
           </div>
@@ -142,7 +143,7 @@ export default function Register() {
             </label>
             {formik.errors.email && formik.touched.email && (
               <span className="text-red-600 font-light text-sm">
-                {formik.errors.email}
+                {String(formik.errors.email)}
               </span>
             )}
           </div>
@@ -165,7 +166,7 @@ export default function Register() {
             </label>
             {formik.errors.password && formik.touched.password && (
               <span className="text-red-600 font-light text-sm">
-                {formik.errors.password}
+                {String(formik.errors.password)}
               </span>
             )}
           </div>
@@ -188,7 +189,7 @@ export default function Register() {
             </label>
             {formik.errors.rePassword && formik.touched.rePassword && (
               <span className="text-red-600 font-light text-sm">
-                {formik.errors.rePassword}
+                {String(formik.errors.rePassword)}
               </span>
             )}
           </div>
@@ -211,7 +212,7 @@ export default function Register() {
             </label>
             {formik.errors.phone && formik.touched.phone && (
               <span className="text-red-600 font-light text-sm">
-                {formik.errors.phone}
+                {String(formik.errors.phone)}
               </span>
             )}
           </div>
