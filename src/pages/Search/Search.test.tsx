@@ -6,7 +6,7 @@ import Search from './Search';
 
 describe('Search', () => {
   it('shows spinner when searchRes is null', () => {
-    const { container } = renderWithProviders(<Search />, {
+    renderWithProviders(<Search />, {
       productsValue: { searchRes: null },
       cartValue: { addProduct: vi.fn() },
       wishlistValue: {
@@ -15,8 +15,8 @@ describe('Search', () => {
       },
     });
 
-    expect(screen.getByText('Search Results:')).toBeInTheDocument();
-    expect(container.querySelector('span')).toBeInTheDocument();
+    expect(screen.getByText('Search Results')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeInTheDocument();
   });
 
   it('renders search results and toggles wishlist items', async () => {
