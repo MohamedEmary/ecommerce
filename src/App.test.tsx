@@ -24,7 +24,7 @@ describe('App', () => {
 
   it('redirects unauthenticated users to login route', async () => {
     render(<App />);
-    expect(await screen.findByText('Login Now')).toBeInTheDocument();
+    expect(await screen.findByText('Welcome back')).toBeInTheDocument();
   });
 
   it('renders home route for authenticated users', async () => {
