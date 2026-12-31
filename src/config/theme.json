@@ -1,0 +1,23 @@
+{
+  "brandName": "KAIRO",
+  "tagline": "Curated Fashion & Everyday Tech.",
+  "freeShippingThreshold": 1500,
+  "colors": {
+    "primary": "#1E40AF",
+    "primaryHover": "#1E3A8A",
+    "primarySoft": "#EFF6FF",
+    "primarySoftBorder": "#BFDBFE",
+    "primaryOnDark": "#DBEAFE",
+    "primaryForeground": "#FFFFFF",
+    "background": "#FAF9F6",
+    "card": "#FFFFFF",
+    "muted": "#F2F0EB",
+    "border": "#E7E5E0",
+    "foreground": "#141413",
+    "secondaryForeground": "#57534E",
+    "mutedForeground": "#78716C",
+    "destructive": "#B91C1C",
+    "destructiveSoft": "#FEE2E2",
+    "rating": "#B45309"
+  }
+}

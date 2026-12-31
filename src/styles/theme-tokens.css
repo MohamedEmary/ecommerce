@@ -1,0 +1,29 @@
+/* Generated from src/config/theme.json by pnpm theme:sync */
+:root {
+  --primary: #1e40af;
+  --primary-hover: #1e3a8a;
+  --primary-soft: #eff6ff;
+  --primary-soft-border: #bfdbfe;
+  --primary-on-dark: #dbeafe;
+  --primary-foreground: #ffffff;
+  --background: #faf9f6;
+  --card: #ffffff;
+  --card-foreground: #141413;
+  --muted: #f2f0eb;
+  --border: #e7e5e0;
+  --foreground: #141413;
+  --secondary-foreground: #57534e;
+  --muted-foreground: #78716c;
+  --destructive: #b91c1c;
+  --destructive-soft: #fee2e2;
+  --destructive-foreground: #ffffff;
+  --rating: #b45309;
+  --ring: var(--primary);
+  --input: var(--border);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--muted);
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --radius: 0.5rem;
+}
