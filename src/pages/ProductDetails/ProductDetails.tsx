@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query';
-import { Helmet } from 'react-helmet';
 import { useParams } from 'react-router-dom';
 import Slider from 'react-slick';
 import { apiClient } from '../../api/client';
@@ -35,9 +34,7 @@ export default function ProductDetails() {
 
   return (
     <>
-      <Helmet>
-        <title>{prodDetails.title}</title>
-      </Helmet>
+      <title>{prodDetails.title}</title>
 
       <div className="container dark:bg-gray-800">
         <div className="flex flex-col md:flex-row md:space-x-8">

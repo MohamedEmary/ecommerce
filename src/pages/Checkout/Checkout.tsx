@@ -2,7 +2,6 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { useState, type ButtonHTMLAttributes } from 'react';
 import { useParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet';
 import { apiClient, getCheckoutReturnUrl } from '../../api/client';
 
 export default function Checkout() {
@@ -66,9 +65,7 @@ export default function Checkout() {
 
   return (
     <>
-      <Helmet>
-        <title>Checkout</title>
-      </Helmet>
+      <title>Checkout</title>
 
       <div className="container">
         <form

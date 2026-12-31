@@ -5,7 +5,6 @@ import { useState, type ButtonHTMLAttributes } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { apiClient } from '../../api/client';
 import { useAuth } from '../../context/Auth/authContext';
-import { Helmet } from 'react-helmet';
 import type { ApiErrorBody } from '../../types/models';
 
 export default function Login() {
@@ -61,9 +60,7 @@ export default function Login() {
 
   return (
     <>
-      <Helmet>
-        <title>Login</title>
-      </Helmet>
+      <title>Login</title>
 
       <div className="container">
         <form
