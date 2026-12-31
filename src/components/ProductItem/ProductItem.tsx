@@ -21,7 +21,7 @@ export default function ProductItem({
         <div className="text-right absolute top-3 left-3">
           <button
             onClick={() => handleWishlist(product._id)}
-            className="p-2 rounded-full bg-green-500 bg-opacity-25 hover:bg-opacity-50"
+            className="p-2 rounded-full bg-green-500/25 hover:bg-green-500/50"
           >
             {isWished ? (
               <i className="fas fa-heart fa-fw fa-lg text-green-600"></i>

@@ -7,7 +7,7 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="bg-white border border-t-1 mt-6 dark:bg-gray-900">
+      <footer className="bg-white border border-t mt-6 dark:bg-gray-900">
         <div className=" p-6 mx-auto">
           <div className="lg:flex">
             <div className="w-full -mx-6 lg:w-2/5">

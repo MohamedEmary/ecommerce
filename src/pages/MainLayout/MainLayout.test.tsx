@@ -1,7 +1,6 @@
-import { screen } from '@testing-library/react';
-import type { PropsWithChildren } from 'react';
+import { act, screen } from '@testing-library/react';
 import { Route, Routes } from 'react-router-dom';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderWithProviders } from '../../test/testUtils';
 import MainLayout from './MainLayout';
 
@@ -11,14 +10,23 @@ vi.mock('../../components/Navbar/Navbar', () => ({
 vi.mock('../../components/Footer/Footer', () => ({
   default: () => <footer>Footer Stub</footer>,
 }));
-vi.mock('react-detect-offline', () => ({
-  Offline: ({ children }: PropsWithChildren) => (
-    <div data-testid="offline">{children}</div>
-  ),
-}));
 
 describe('MainLayout', () => {
-  it('renders navbar, outlet content, footer, and offline notice wrapper', () => {
+  const originalOnLine = navigator.onLine;
+
+  afterEach(() => {
+    Object.defineProperty(navigator, 'onLine', {
+      configurable: true,
+      value: originalOnLine,
+    });
+  });
+
+  it('renders navbar, outlet content, footer, and toggles offline banner', () => {
+    Object.defineProperty(navigator, 'onLine', {
+      configurable: true,
+      value: true,
+    });
+
     renderWithProviders(
       <Routes>
         <Route path="/" element={<MainLayout />}>
@@ -30,6 +38,16 @@ describe('MainLayout', () => {
     expect(screen.getByText('Navbar Stub')).toBeInTheDocument();
     expect(screen.getByText('Outlet Content')).toBeInTheDocument();
     expect(screen.getByText('Footer Stub')).toBeInTheDocument();
+    expect(screen.queryByText('You are offline')).not.toBeInTheDocument();
+
+    act(() => {
+      Object.defineProperty(navigator, 'onLine', {
+        configurable: true,
+        value: false,
+      });
+      window.dispatchEvent(new Event('offline'));
+    });
+
     expect(screen.getByText('You are offline')).toBeInTheDocument();
   });
 });

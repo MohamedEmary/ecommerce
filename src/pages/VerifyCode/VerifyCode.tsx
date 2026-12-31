@@ -4,7 +4,6 @@ import { apiClient } from '../../api/client';
 import * as Yup from 'yup';
 import { useState, type ButtonHTMLAttributes } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet';
 import type { ApiErrorBody } from '../../types/models';
 
 export default function VerifyCode() {
@@ -53,9 +52,7 @@ export default function VerifyCode() {
 
   return (
     <>
-      <Helmet>
-        <title>Verify Code</title>
-      </Helmet>
+      <title>Verify Code</title>
 
       <form
         method="post"
