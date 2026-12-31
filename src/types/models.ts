@@ -4,9 +4,21 @@ export interface Product {
   title: string;
   description?: string;
   price: number;
+  priceAfterDiscount?: number;
   ratingsAverage: number;
+  ratingsQuantity?: number;
+  sold?: number;
+  quantity?: number;
   imageCover: string;
   images?: string[];
+  brand?: {
+    _id: string;
+    name: string;
+  };
+  category?: {
+    _id: string;
+    name: string;
+  };
 }
 
 export interface Category {

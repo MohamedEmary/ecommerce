@@ -2,6 +2,11 @@
   "brandName": "KAIRO",
   "tagline": "Curated Fashion & Everyday Tech.",
   "freeShippingThreshold": 1500,
+  "fonts": {
+    "display": "Plus Jakarta Sans",
+    "sans": "Plus Jakarta Sans",
+    "mono": "IBM Plex Mono"
+  },
   "colors": {
     "primary": "#1E40AF",
     "primaryHover": "#1E3A8A",
