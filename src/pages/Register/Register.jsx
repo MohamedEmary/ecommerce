@@ -28,8 +28,8 @@ export default function Register() {
       .then((res) => {
         setErr(null);
         toast.success('Account created successfully');
-        setUserToken(data.data.token);
-        localStorage.setItem('authToken', data.data.token);
+        setUserToken(res.data.token);
+        localStorage.setItem('authToken', res.data.token);
         setIsLoading(false);
         if (res.data.message === 'success') {
           navigate('/login');
