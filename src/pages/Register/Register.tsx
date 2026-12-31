@@ -5,7 +5,6 @@ import { useState, type ButtonHTMLAttributes } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiClient } from '../../api/client';
 import { useAuth } from '../../context/Auth/authContext';
-import { Helmet } from 'react-helmet';
 import toast from 'react-hot-toast';
 import type { ApiErrorBody } from '../../types/models';
 
@@ -94,9 +93,7 @@ export default function Register() {
 
   return (
     <>
-      <Helmet>
-        <title>Register</title>
-      </Helmet>
+      <title>Register</title>
 
       <div className="container">
         <form

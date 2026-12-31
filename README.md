@@ -17,8 +17,8 @@ Live demo: https://ecommerce-nine-ivory-88.vercel.app
 
 ## Tech stack
 
-- React 18, TypeScript, and Vite
-- Tailwind CSS and Flowbite
+- React 19, React Compiler, TypeScript, and Vite 8
+- Tailwind CSS v4 (`@tailwindcss/vite`) and Flowbite 5
 - React Router for client-side routing
 - TanStack Query for API caching
 - React Context for auth, cart, products, and wishlist state
@@ -28,11 +28,14 @@ Live demo: https://ecommerce-nine-ivory-88.vercel.app
 
 ## Project structure
 
+- `src/api`: shared Axios client and environment URL helpers
 - `src/assets`: logo, favicon, and home slider images
 - `src/components`: shared UI components (`Navbar`, `Footer`, `MainSlider`, `CategorySlider`, `Products`, `ProductItem`, `Spinner`, `RedirectIfAuthenticated`)
-- `src/context`: React context providers for `Auth`, `Cart`, `Products`, and `Wishlist`
+- `src/context`: React context hooks and providers for `Auth`, `Cart`, `Products`, and `Wishlist`
+- `src/hooks`: custom hooks (`useOnlineStatus`)
 - `src/pages`: route views (`Home`, `Login`, `Register`, `ForgotPassword`, `VerifyCode`, `ResetPassword`, `ProductDetails`, `Cart`, `Checkout`, `Wishlist`, `Brands`, `Categories`, `Search`, `MainLayout`, `ProtectedRoute`, `NotFound`)
 - `src/types`: shared TypeScript interfaces for API models
+- `src/utils`: shared UI helpers (`renderStars`)
 - `.github/workflows/ci.yml`: GitHub Actions workflow that checks formatting, linting, typechecking, tests, and the build
 
 ## Local development
