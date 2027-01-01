@@ -51,12 +51,7 @@ Brand name, tagline, free-shipping threshold, fonts, and colors live in `src/con
 
 1. Edit `src/config/theme.json`.
 2. Run `pnpm theme:sync` to regenerate `src/styles/theme-tokens.css` and `src/assets/favicon.svg`.
-3. Update the matching `"KAIRO Theme"` variables in Bleed if you change colors or fonts.
-4. Re-run `scripts/build-promo-video.py` so the promo video uses the updated theme values.
-
-## Design reference
-
-The storefront redesign lives in the Bleed file `ECommerce-Store-Redesign`. It covers desktop, tablet, and mobile storefronts, the clean desktop product page, the desktop product page with the cart drawer open, the mobile product page, the login screen, and the `"KAIRO Theme"` design system. The public Bleed share URL can be added in this section once published from Bleed.
+3. Re-run `scripts/build-promo-video.py` so the promo video uses the updated theme values.
 
 ## Local development
 

@@ -18,5 +18,5 @@ export default defineConfig({
       },
     },
   ],
-  ignorePatterns: ['dist/**', 'coverage/**', 'template/**'],
+  ignorePatterns: ['dist/**', 'coverage/**'],
 });
