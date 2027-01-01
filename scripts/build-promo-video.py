@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 THEME_PATH = ROOT / "src" / "config" / "theme.json"
 SWIFT_RENDERER = Path(__file__).resolve().parent / "render-promo-video.swift"
+MUSIC_GENERATOR = Path(__file__).resolve().parent / "generate-promo-music.py"
 DEFAULT_CAPTURES = ROOT / "captures"
 FPS = 30
 WIDTH = 1920
@@ -719,9 +720,12 @@ def render_mp4(project_path: Path, out_mp4: Path, keep_frames: Path | None) -> N
     frames_dir.mkdir(parents=True, exist_ok=True)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
 
+    music_wav = tmp_dir / "music.wav"
+
     try:
         subprocess.run(["swiftc", "-O", str(SWIFT_RENDERER), "-o", str(bin_path)], check=True)
         subprocess.run([str(bin_path), str(project_path), str(frames_dir)], check=True)
+        subprocess.run(["python3", str(MUSIC_GENERATOR), "--out", str(music_wav)], check=True)
         subprocess.run(
             [
                 "ffmpeg",
@@ -730,12 +734,19 @@ def render_mp4(project_path: Path, out_mp4: Path, keep_frames: Path | None) -> N
                 str(FPS),
                 "-i",
                 str(frames_dir / "f%04d.png"),
+                "-i",
+                str(music_wav),
                 "-c:v",
                 "libx264",
                 "-pix_fmt",
                 "yuv420p",
                 "-crf",
-                "16",
+                "20",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "160k",
+                "-shortest",
                 "-movflags",
                 "+faststart",
                 str(out_mp4),
