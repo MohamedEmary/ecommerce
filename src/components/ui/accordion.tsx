@@ -29,7 +29,7 @@ export function AccordionTrigger({
         >
           {children}
           <ChevronDown
-            className="h-4 w-4 shrink-0 text-secondary-foreground transition-transform duration-200"
+            className="h-4 w-4 shrink-0 text-secondary-foreground motion-safe:transition-transform motion-safe:duration-200"
             aria-hidden="true"
           />
         </AccordionPrimitive.Trigger>
@@ -46,12 +46,12 @@ export function AccordionContent({
   return (
     <AccordionPrimitive.Content
       className={cn(
-        'overflow-hidden pb-4 text-sm leading-relaxed text-secondary-foreground',
+        'accordion-content overflow-hidden text-sm leading-relaxed text-secondary-foreground',
         className,
       )}
       {...props}
     >
-      {children}
+      <div className="pb-4 pt-0">{children}</div>
     </AccordionPrimitive.Content>
   );
 }
