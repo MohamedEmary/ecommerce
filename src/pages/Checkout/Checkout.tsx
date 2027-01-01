@@ -1,135 +1,139 @@
 import { useFormik } from 'formik';
-import * as Yup from 'yup';
-import { useState, type ButtonHTMLAttributes } from 'react';
+import { Loader2 } from 'lucide-react';
+import { useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { apiClient, getCheckoutReturnUrl } from '../../api/client';
+import { z } from 'zod';
+import { apiClient, getCheckoutReturnUrl } from '@/api/client';
+import FormAlert from '@/components/FormAlert/FormAlert';
+import FormField from '@/components/FormField/FormField';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { BRAND } from '@/config/brand';
+import { EGYPT_PHONE_REGEX } from '@/utils/formSchemas';
+import { getApiErrorMessage } from '@/utils/getApiErrorMessage';
+import { validateWithZod } from '@/utils/validateWithZod';
+
+function isSafeCheckoutUrl(raw: string): boolean {
+  try {
+    const parsed = new URL(raw);
+    return (
+      parsed.protocol === 'https:' &&
+      (parsed.hostname === 'checkout.stripe.com' || parsed.hostname.endsWith('.stripe.com'))
+    );
+  } catch {
+    return false;
+  }
+}
+
+const CHECKOUT_SCHEMA = z.object({
+  city: z
+    .string()
+    .trim()
+    .min(1, 'Address is required')
+    .min(3, 'Address must be at least 3 characters'),
+  details: z.string(),
+  phone: z
+    .string()
+    .min(1, 'Phone number is required')
+    .regex(EGYPT_PHONE_REGEX, 'Phone number is not valid (01234567891)'),
+});
 
 export default function Checkout() {
   const [isLoading, setIsLoading] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
   const { id } = useParams();
 
-  const buttonProps: ButtonHTMLAttributes<HTMLButtonElement> = {
-    type: 'submit',
-    className:
-      'sm:w-36 w-full text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800 select-none',
-  };
-
   function handleCheckout(data: { city: string; details: string; phone: string }) {
+    if (!id) {
+      setErr('Missing cart ID. Please return to your bag.');
+      return;
+    }
     setIsLoading(true);
+    setErr(null);
 
     void apiClient
-      .post<{ status: string; session: { url: string } }>(`/orders/checkout-session/${id}`, data, {
-        params: { url: getCheckoutReturnUrl() },
-      })
+      .post<{ status?: string; session?: { url?: string } }>(
+        `/orders/checkout-session/${id}`,
+        { ...data, city: data.city.trim() },
+        {
+          params: { url: getCheckoutReturnUrl() },
+        },
+      )
       .then((response) => {
         setIsLoading(false);
-
-        if (response.data.status === 'success') {
-          window.location.href = response.data.session.url;
+        const sessionUrl = response.data.session?.url;
+        if (response.data.status === 'success' && sessionUrl && isSafeCheckoutUrl(sessionUrl)) {
+          window.location.href = sessionUrl;
+          return;
         }
+        setErr('Unable to start checkout session. Please try again.');
+      })
+      .catch((error: unknown) => {
+        setIsLoading(false);
+        setErr(getApiErrorMessage(error));
       });
   }
 
-  const validate = Yup.object({
-    city: Yup.string()
-      .required('Address is required')
-      .min(3, 'Address must be at least 3 characters'),
-
-    details: Yup.string(),
-
-    phone: Yup.string()
-      .required('Phone number is required')
-      .matches(/^01[0-2|5]{1}[0-9]{8}$/, 'Phone number is not valid (01234567891)'),
-  });
-
   const formik = useFormik({
-    initialValues: {
-      city: '',
-      details: '',
-      phone: '',
-    },
+    initialValues: { city: '', details: '', phone: '' },
     onSubmit: handleCheckout,
-    validationSchema: validate,
+    validate: validateWithZod(CHECKOUT_SCHEMA),
   });
 
   return (
     <>
-      <title>Checkout</title>
-
-      <div className="container">
-        <form method="post" className="max-w-md mx-auto" onSubmit={formik.handleSubmit}>
-          <h1 className="text-2xl text-gray-500 mb-5 font-bold">Checkout</h1>
-          <div className="relative z-0 w-full mb-5 group">
-            <input
-              type="text"
-              name="details"
-              id="details"
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              value={formik.values.details}
-              className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-green-500 focus:outline-none focus:ring-0 focus:border-green-600 peer"
-              placeholder=" "
-            />
-            <label
-              htmlFor="details"
-              className="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-green-600 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-            >
-              Details
-            </label>
-            {formik.errors.details && formik.touched.details && (
-              <span className="text-red-600 font-light text-sm">{formik.errors.details}</span>
-            )}
-          </div>
-          <div className="relative z-0 w-full mb-5 group">
-            <input
-              type="text"
-              name="city"
-              id="city"
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              value={formik.values.city}
-              className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-green-500 focus:outline-none focus:ring-0 focus:border-green-600 peer"
-              placeholder=" "
-            />
-            <label
-              htmlFor="city"
-              className="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-green-600 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-            >
-              Address*
-            </label>
-            {formik.errors.city && formik.touched.city && (
-              <span className="text-red-600 font-light text-sm">{formik.errors.city}</span>
-            )}
-          </div>
-          <div className="relative z-0 w-full mb-5 group">
-            <input
-              type="tel"
-              name="phone"
-              id="phone"
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              value={formik.values.phone}
-              className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-green-500 focus:outline-none focus:ring-0 focus:border-green-600 peer"
-              placeholder=" "
-            />
-            <label
-              htmlFor="phone"
-              className="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-green-600 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-            >
-              Phone Number*
-            </label>
-            {formik.errors.phone && formik.touched.phone && (
-              <span className="text-red-600 font-light text-sm">{formik.errors.phone}</span>
-            )}
-          </div>
-          {isLoading ? (
-            <button {...buttonProps} disabled>
-              <i className="fa-solid fa-spinner animate-spin"></i>
-            </button>
-          ) : (
-            <button {...buttonProps}>Checkout</button>
-          )}
-        </form>
+      <title>{`Checkout | ${BRAND.name}`}</title>
+      <div className="container py-12">
+        <Card className="mx-auto max-w-md">
+          <CardHeader>
+            <h1 className="font-display text-2xl font-bold leading-tight tracking-tight">
+              Checkout
+            </h1>
+          </CardHeader>
+          <CardContent>
+            {err && <FormAlert message={err} />}
+            <form method="post" noValidate className="space-y-4" onSubmit={formik.handleSubmit}>
+              <FormField
+                id="details"
+                name="details"
+                label="Details"
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                value={formik.values.details}
+                error={formik.touched.details && formik.errors.details}
+              />
+              <FormField
+                id="city"
+                name="city"
+                label="Address*"
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                value={formik.values.city}
+                error={formik.touched.city && formik.errors.city}
+              />
+              <FormField
+                id="phone"
+                name="phone"
+                type="tel"
+                label="Phone Number*"
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                value={formik.values.phone}
+                error={formik.touched.phone && formik.errors.phone}
+              />
+              <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
+                {isLoading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    <span className="sr-only">Submitting...</span>
+                  </>
+                ) : (
+                  'Checkout'
+                )}
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
       </div>
     </>
   );

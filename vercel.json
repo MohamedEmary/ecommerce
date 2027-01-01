@@ -5,8 +5,8 @@
       "destination": "https://ecommerce.routemisr.com/api/v1/:path*"
     },
     {
-      "source": "/media/:path*",
-      "destination": "https://ecommerce.routemisr.com/:path*"
+      "source": "/media/Route-Academy-:folder/:path*",
+      "destination": "https://ecommerce.routemisr.com/Route-Academy-:folder/:path*"
     },
     {
       "source": "/(.*)",

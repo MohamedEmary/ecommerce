@@ -6,7 +6,7 @@ import Wishlist from './Wishlist';
 
 describe('Wishlist', () => {
   it('shows spinner while wishlist loads', () => {
-    const { container } = renderWithProviders(<Wishlist />, {
+    renderWithProviders(<Wishlist />, {
       wishlistValue: {
         isLoading: true,
         wishlistProducts: [],
@@ -15,7 +15,7 @@ describe('Wishlist', () => {
       cartValue: { addProduct: vi.fn() },
     });
 
-    expect(container.querySelector('span')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeInTheDocument();
   });
 
   it('shows empty state when wishlist has no items', () => {
@@ -34,7 +34,7 @@ describe('Wishlist', () => {
   it('adds wishlist item to cart and removes item', async () => {
     const user = userEvent.setup();
     const deleteWishlistItem = vi.fn().mockResolvedValue({});
-    const addProduct = vi.fn();
+    const addProduct = vi.fn().mockResolvedValue(undefined);
 
     renderWithProviders(<Wishlist />, {
       wishlistValue: {
@@ -54,12 +54,12 @@ describe('Wishlist', () => {
     });
 
     expect(screen.getByText('Smart Watch')).toBeInTheDocument();
-    expect(screen.getByText('EGP 1200')).toBeInTheDocument();
+    expect(screen.getByText('EGP 1,200')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /add to cart/i }));
+    await user.click(screen.getByRole('button', { name: '+ Quick Add' }));
     expect(addProduct).toHaveBeenCalledWith('w1');
 
-    await user.click(screen.getByRole('button', { name: 'Remove' }));
+    await user.click(screen.getByRole('button', { name: 'Remove from wishlist' }));
     expect(deleteWishlistItem).toHaveBeenCalledWith('w1');
   });
 });

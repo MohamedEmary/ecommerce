@@ -5,8 +5,8 @@ import { renderWithProviders } from '../../test/testUtils';
 import Search from './Search';
 
 describe('Search', () => {
-  it('shows spinner when searchRes is null', () => {
-    const { container } = renderWithProviders(<Search />, {
+  it('shows search prompt when searchRes is null', () => {
+    renderWithProviders(<Search />, {
       productsValue: { searchRes: null },
       cartValue: { addProduct: vi.fn() },
       wishlistValue: {
@@ -15,8 +15,8 @@ describe('Search', () => {
       },
     });
 
-    expect(screen.getByText('Search Results:')).toBeInTheDocument();
-    expect(container.querySelector('span')).toBeInTheDocument();
+    expect(screen.getByText('Search Results')).toBeInTheDocument();
+    expect(screen.getByText('Use the search bar above to find products.')).toBeInTheDocument();
   });
 
   it('renders search results and toggles wishlist items', async () => {
@@ -42,7 +42,7 @@ describe('Search', () => {
       },
     });
 
-    expect(screen.getAllByRole('button')[0].querySelector('i')).toHaveClass('fas');
+    expect(screen.getAllByRole('button')[0].querySelector('svg')).toHaveClass('fill-primary');
     await user.click(screen.getAllByRole('button')[0]);
     expect(toggleWishlist).toHaveBeenCalledWith('s1');
   });

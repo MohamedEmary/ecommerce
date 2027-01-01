@@ -5,10 +5,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderWithProviders } from '../../test/testUtils';
 import Navbar from './Navbar';
 
-vi.mock('flowbite', () => ({
-  initFlowbite: vi.fn(),
-}));
-
 describe('Navbar', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -21,9 +17,11 @@ describe('Navbar', () => {
       productsValue: { data: [], setSearchRes: vi.fn() },
     });
 
-    expect(screen.getByRole('link', { name: /login/i })).toHaveClass('text-white');
-    expect(screen.getByRole('link', { name: /register/i })).toBeInTheDocument();
-    expect(screen.queryByPlaceholderText('Search...')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Login' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Register' })).toBeInTheDocument();
+    expect(
+      screen.queryByPlaceholderText('Search 50+ products & brands...'),
+    ).not.toBeInTheDocument();
   });
 
   it('filters products on Enter and navigates to /search', async () => {
@@ -58,37 +56,26 @@ describe('Navbar', () => {
       },
     );
 
-    const searchInputs = screen.getAllByPlaceholderText('Search...');
-    await user.type(searchInputs[0], 'shirt{Enter}');
+    const searchInput = screen.getByPlaceholderText('Search 50+ products & brands...');
+    await user.type(searchInput, 'shirt{Enter}');
 
     expect(setSearchRes).toHaveBeenCalledWith([products[0]]);
     expect(screen.getByText('Search Page')).toBeInTheDocument();
   });
 
-  it('ignores non-Enter keys in search input', async () => {
+  it('opens cart drawer when Bag button is clicked', async () => {
     const user = userEvent.setup();
-    const setSearchRes = vi.fn();
+    const openDrawer = vi.fn();
 
     renderWithProviders(<Navbar />, {
       route: '/',
       authValue: { userToken: 'token', setUserToken: vi.fn() },
-      productsValue: {
-        data: [
-          {
-            _id: '1',
-            title: 'Red Shirt',
-            price: 100,
-            ratingsAverage: 4,
-            imageCover: 'https://img/shirt.png',
-          },
-        ],
-        setSearchRes,
-      },
+      cartValue: { itemCount: 2, openDrawer },
+      productsValue: { data: [], setSearchRes: vi.fn() },
     });
 
-    const searchInputs = screen.getAllByPlaceholderText('Search...');
-    await user.type(searchInputs[0], 'red');
-    expect(setSearchRes).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: 'Open bag (2)' }));
+    expect(openDrawer).toHaveBeenCalledOnce();
   });
 
   it('clears token and localStorage on Logout click', async () => {

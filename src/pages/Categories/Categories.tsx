@@ -1,10 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { apiClient } from '../../api/client';
-import Spinner from '../../components/Spinner/Spinner';
-import type { ApiDataResponse, Category } from '../../types/models';
+import { apiClient } from '@/api/client';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
+import { BRAND } from '@/config/brand';
+import type { ApiDataResponse, Category } from '@/types/models';
 
 export default function Categories() {
-  const { data } = useQuery({
+  const { data, isError, refetch } = useQuery({
     queryKey: ['categories'],
     queryFn: () =>
       apiClient
@@ -13,30 +15,54 @@ export default function Categories() {
   });
 
   return (
-    <div className="container flex flex-wrap items-center">
-      <h3 className="text-3xl font-medium mb-5 w-full">Our Categories</h3>
-      {data ? (
-        data.map((category) => (
-          <div className="w-full lg:md:w-1/4 md:w-1/3 sm:w-1/2 p-3" key={category._id}>
-            <div className="relative bg-white mx-auto hover:shadow-green-300 transition-shadow shadow-md rounded-lg max-w-sm dark:bg-gray-800 dark:border-gray-700">
-              <img
-                className="rounded-t-lg sm:object-cover object-contain object-top w-full h-80"
-                src={category.image}
-                alt={category.name}
-              />
-              <div className="px-5 py-2">
-                <h3 className="text-gray-900 overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-xl tracking-tight dark:text-white">
-                  {category.name}
-                </h3>
-              </div>
-            </div>
+    <>
+      <title>{`Categories | ${BRAND.name}`}</title>
+      <div className="container py-10">
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-primary">
+          Browse Collections
+        </p>
+        <h1 className="mb-8 mt-1.5 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          Our Categories
+        </h1>
+
+        {isError ? (
+          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card py-16 text-center">
+            <p className="text-sm text-secondary-foreground">Could not load categories.</p>
+            <Button variant="outline" size="sm" onClick={() => void refetch()}>
+              Try Again
+            </Button>
           </div>
-        ))
-      ) : (
-        <div className="w-full">
-          <Spinner />
-        </div>
-      )}
-    </div>
+        ) : data ? (
+          <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
+            {data.map((category) => (
+              <article
+                key={category._id}
+                className="overflow-hidden rounded-xl border border-border bg-card shadow-xs transition-shadow hover:shadow-md"
+              >
+                <div className="aspect-[4/5] w-full overflow-hidden bg-muted">
+                  <img
+                    className="h-full w-full object-cover object-top"
+                    src={category.image}
+                    alt={category.name}
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-4">
+                  <h2 className="truncate font-display text-lg font-bold text-foreground">
+                    {category.name}
+                  </h2>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((idx) => (
+              <Skeleton key={idx} className="aspect-[4/5] rounded-xl" />
+            ))}
+          </div>
+        )}
+      </div>
+    </>
   );
 }

@@ -80,7 +80,7 @@ describe('Checkout', () => {
     );
   });
 
-  it('does not redirect when checkout status is not success', async () => {
+  it('does not redirect and shows error when checkout status is not success', async () => {
     const user = userEvent.setup();
     mockedClient.post.mockResolvedValueOnce({ data: { status: 'pending' } });
 
@@ -98,9 +98,62 @@ describe('Checkout', () => {
     await user.type(screen.getByLabelText('Phone Number*'), '01212345678');
     await user.click(screen.getByRole('button', { name: 'Checkout' }));
 
-    await waitFor(() => {
-      expect(mockedClient.post).toHaveBeenCalled();
-    });
+    expect(
+      await screen.findByText('Unable to start checkout session. Please try again.'),
+    ).toBeInTheDocument();
     expect(window.location.href).toBe('http://localhost/');
+  });
+
+  it('blocks unsafe checkout redirect URLs', async () => {
+    const user = userEvent.setup();
+    mockedClient.post.mockResolvedValueOnce({
+      data: {
+        status: 'success',
+        session: { url: 'javascript:alert(1)' },
+      },
+    });
+
+    renderWithProviders(
+      <Routes>
+        <Route path="/checkout/:id" element={<Checkout />} />
+      </Routes>,
+      {
+        route: '/checkout/cart-9',
+        authValue: { userToken: 'tok-9', setUserToken: vi.fn() },
+      },
+    );
+
+    await user.type(screen.getByLabelText('Address*'), 'Giza');
+    await user.type(screen.getByLabelText('Phone Number*'), '01212345678');
+    await user.click(screen.getByRole('button', { name: 'Checkout' }));
+
+    expect(
+      await screen.findByText('Unable to start checkout session. Please try again.'),
+    ).toBeInTheDocument();
+    expect(window.location.href).toBe('http://localhost/');
+  });
+
+  it('shows server error alert when checkout request fails', async () => {
+    const user = userEvent.setup();
+    mockedClient.post.mockRejectedValueOnce({
+      isAxiosError: true,
+      response: { data: { message: 'Cart not found' } },
+    });
+
+    renderWithProviders(
+      <Routes>
+        <Route path="/checkout/:id" element={<Checkout />} />
+      </Routes>,
+      {
+        route: '/checkout/cart-9',
+        authValue: { userToken: 'tok-9', setUserToken: vi.fn() },
+      },
+    );
+
+    await user.type(screen.getByLabelText('Address*'), 'Giza');
+    await user.type(screen.getByLabelText('Phone Number*'), '01212345678');
+    await user.click(screen.getByRole('button', { name: 'Checkout' }));
+
+    expect(await screen.findByText('Cart not found')).toBeInTheDocument();
   });
 });

@@ -7,6 +7,9 @@ import MainLayout from './MainLayout';
 vi.mock('../../components/Navbar/Navbar', () => ({
   default: () => <nav>Navbar Stub</nav>,
 }));
+vi.mock('../../components/CartDrawer/CartDrawer', () => ({
+  default: () => <div>CartDrawer Stub</div>,
+}));
 vi.mock('../../components/Footer/Footer', () => ({
   default: () => <footer>Footer Stub</footer>,
 }));

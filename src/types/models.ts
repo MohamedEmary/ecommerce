@@ -4,15 +4,26 @@ export interface Product {
   title: string;
   description?: string;
   price: number;
+  priceAfterDiscount?: number | null;
   ratingsAverage: number;
+  ratingsQuantity?: number | null;
+  sold?: number | null;
+  quantity?: number | null;
   imageCover: string;
   images?: string[];
+  brand?: {
+    _id: string;
+    name: string;
+  };
+  category?: {
+    _id: string;
+    name: string;
+  };
 }
 
 export interface Category {
   _id: string;
   name: string;
-  title?: string;
   image: string;
 }
 
@@ -41,9 +52,13 @@ export interface CartData {
 
 export interface ApiErrorBody {
   message?: string;
-  errors?: {
-    msg?: string;
-  };
+  errors?:
+    | {
+        msg?: string;
+      }
+    | Array<{
+        msg?: string;
+      }>;
 }
 
 export interface ApiDataResponse<T> {

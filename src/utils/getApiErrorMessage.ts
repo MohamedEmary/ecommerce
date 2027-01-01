@@ -1,10 +1,14 @@
-import type { AxiosError } from 'axios';
+import axios from 'axios';
 import type { ApiErrorBody } from '../types/models';
 
 const DEFAULT_ERROR_MESSAGE = 'Unable to reach the server. Please try again.';
 
-export function getApiErrorMessage(error: AxiosError<ApiErrorBody>): string {
-  const fieldMessage = error.response?.data?.errors?.msg;
+export function getApiErrorMessage(error: unknown): string {
+  if (!axios.isAxiosError<ApiErrorBody>(error)) {
+    return DEFAULT_ERROR_MESSAGE;
+  }
+  const errors = error.response?.data?.errors;
+  const fieldMessage = Array.isArray(errors) ? errors[0]?.msg : errors?.msg;
   if (fieldMessage) {
     return fieldMessage;
   }

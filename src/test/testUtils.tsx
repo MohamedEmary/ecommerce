@@ -36,6 +36,12 @@ const defaultAuthValue: AuthContextValue = {
 const defaultCartValue: CartContextValue = {
   cart: null,
   isLoading: false,
+  isError: false,
+  isMutating: false,
+  itemCount: 0,
+  isDrawerOpen: false,
+  openDrawer: vi.fn(),
+  closeDrawer: vi.fn(),
   addProduct: vi.fn(),
   deleteProduct: vi.fn(),
   updateProductQuantity: vi.fn(),

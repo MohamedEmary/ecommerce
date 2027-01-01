@@ -14,12 +14,12 @@ describe('Categories', () => {
     vi.clearAllMocks();
   });
 
-  it('shows spinner while categories load', () => {
+  it('shows skeleton placeholders while categories load', () => {
     mockedClient.get.mockImplementation(() => new Promise(() => {}));
 
     const { container } = renderWithProviders(<Categories />);
     expect(screen.getByText('Our Categories')).toBeInTheDocument();
-    expect(container.querySelector('span')).toBeInTheDocument();
+    expect(container.querySelectorAll('.animate-pulse')).toHaveLength(8);
   });
 
   it('renders category cards using category.name as alt text', async () => {

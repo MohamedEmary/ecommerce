@@ -1,33 +1,59 @@
 import { useQuery } from '@tanstack/react-query';
-import { apiClient } from '../../api/client';
-import Spinner from '../../components/Spinner/Spinner';
-import type { ApiDataResponse, Brand } from '../../types/models';
+import { apiClient } from '@/api/client';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
+import { BRAND } from '@/config/brand';
+import type { ApiDataResponse, Brand } from '@/types/models';
 
 export default function Brands() {
-  const { data } = useQuery({
+  const { data, isError, refetch } = useQuery({
     queryKey: ['brands'],
     queryFn: () =>
       apiClient.get<ApiDataResponse<Brand[]>>('/brands').then((response) => response.data.data),
   });
 
   return (
-    <div className="container flex flex-wrap items-center">
-      <h3 className="text-3xl font-medium mb-5 w-full">Our Brands</h3>
-      {data ? (
-        data.map((brand) => (
-          <div className="w-full lg:md:w-1/4 md:w-1/3 sm:w-1/2 mx-auto p-3" key={brand._id}>
-            <div className="relative bg-white mx-auto transition-shadow hover:shadow-green-300 shadow-md rounded-lg max-w-sm dark:bg-gray-800 dark:border-gray-700">
-              <div>
-                <img className="rounded-lg mx-auto" src={brand.image} alt={brand.name} />
-              </div>
-            </div>
+    <>
+      <title>{`Brands | ${BRAND.name}`}</title>
+      <div className="container py-10">
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-primary">
+          Verified Partners
+        </p>
+        <h1 className="mb-8 mt-1.5 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          Our Brands
+        </h1>
+
+        {isError ? (
+          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card py-16 text-center">
+            <p className="text-sm text-secondary-foreground">Could not load brands.</p>
+            <Button variant="outline" size="sm" onClick={() => void refetch()}>
+              Try Again
+            </Button>
           </div>
-        ))
-      ) : (
-        <div className="w-full">
-          <Spinner />
-        </div>
-      )}
-    </div>
+        ) : data ? (
+          <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
+            {data.map((brand) => (
+              <div
+                key={brand._id}
+                className="flex aspect-[4/3] items-center justify-center rounded-xl border border-border bg-card p-6 shadow-xs transition-shadow hover:shadow-md"
+              >
+                <img
+                  className="max-h-full max-w-full object-contain"
+                  src={brand.image}
+                  alt={brand.name}
+                  loading="lazy"
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((idx) => (
+              <Skeleton key={idx} className="aspect-[4/3] rounded-xl" />
+            ))}
+          </div>
+        )}
+      </div>
+    </>
   );
 }

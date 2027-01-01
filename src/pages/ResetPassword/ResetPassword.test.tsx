@@ -79,6 +79,7 @@ describe('ResetPassword', () => {
   it('shows error banner and toast when reset fails', async () => {
     const user = userEvent.setup();
     mockedAxios.put.mockRejectedValueOnce({
+      isAxiosError: true,
       response: { data: { message: 'Reset failed' } },
     });
 

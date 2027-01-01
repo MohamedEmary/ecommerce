@@ -1,104 +1,112 @@
 import { useFormik } from 'formik';
-import { AxiosError } from 'axios';
-import * as Yup from 'yup';
-import { useState, type ButtonHTMLAttributes } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { apiClient } from '../../api/client';
-import FormAlert from '../../components/FormAlert/FormAlert';
-import { useAuth } from '../../context/Auth/authContext';
+import { Loader2 } from 'lucide-react';
+import { useState } from 'react';
 import toast from 'react-hot-toast';
-import type { ApiErrorBody } from '../../types/models';
-import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
+import { useNavigate } from 'react-router-dom';
+import { z } from 'zod';
+import { apiClient } from '@/api/client';
+import AuthShell from '@/components/AuthShell/AuthShell';
+import FormAlert from '@/components/FormAlert/FormAlert';
+import FormField from '@/components/FormField/FormField';
+import { Button } from '@/components/ui/button';
+import { useAuth } from '@/context/Auth/authContext';
+import { emailSchema, strongPasswordSchema } from '@/utils/formSchemas';
+import { getApiErrorMessage } from '@/utils/getApiErrorMessage';
+import { validateWithZod } from '@/utils/validateWithZod';
+
+const RESET_PASSWORD_SCHEMA = z.object({
+  email: emailSchema,
+  newPassword: strongPasswordSchema,
+});
 
 export default function ResetPassword() {
   const [err, setErr] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [storedEmail] = useState(() => localStorage.getItem('email') ?? '');
   const { setUserToken } = useAuth();
-
-  const buttonProps: ButtonHTMLAttributes<HTMLButtonElement> = {
-    type: 'submit',
-    className:
-      'text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800 select-none',
-  };
-
   const navigate = useNavigate();
 
-  function handleRegister(data: { email: string; newPassword: string }) {
+  function handleReset(data: { email: string; newPassword: string }) {
     setIsLoading(true);
+    setErr(null);
     apiClient
-      .put<{ token: string }>('/auth/resetPassword', data)
-      .then((res) => {
-        setErr(null);
-        toast.success('Password has been reset successfully');
-        localStorage.removeItem('email');
-        setUserToken(res.data.token);
-        localStorage.setItem('authToken', res.data.token);
-        setIsLoading(false);
-        if (res.status === 200) {
-          void navigate('/');
-        }
+      .put<{ token?: string }>('/auth/resetPassword', {
+        email: data.email.trim(),
+        newPassword: data.newPassword,
       })
-      .catch((error: AxiosError<ApiErrorBody>) => {
+      .then((res) => {
+        setIsLoading(false);
+        const token = res.data.token;
+        if (res.status === 200 && typeof token === 'string' && token.length > 0) {
+          setErr(null);
+          toast.success('Password has been reset successfully');
+          localStorage.removeItem('email');
+          setUserToken(token);
+          localStorage.setItem('authToken', token);
+          void navigate('/');
+          return;
+        }
+        setErr('Unable to reset password. Please try again.');
+      })
+      .catch((error: unknown) => {
         toast.error('Something went wrong, please try again');
         setIsLoading(false);
         setErr(getApiErrorMessage(error));
       });
   }
 
-  const validate = Yup.object({
-    newPassword: Yup.string()
-      .min(8, 'Password must be at least 8 characters long')
-      .matches(/[A-Za-z]/, 'Password must contain at least one letter')
-      .matches(/\d/, 'Password must contain at least one number')
-      .matches(/[!@#$%^&*(),.?":{}|<>+\-_]/, 'Password must contain at least one special character')
-      .required('Password is required'),
-  });
-
   const formik = useFormik({
     initialValues: {
-      email: localStorage.getItem('email') ?? '',
+      email: storedEmail,
       newPassword: '',
     },
-    onSubmit: handleRegister,
-    validationSchema: validate,
+    onSubmit: handleReset,
+    validate: validateWithZod(RESET_PASSWORD_SCHEMA),
   });
 
   return (
-    <>
-      <title>Reset Password</title>
-
-      <form method="post" className="max-w-md mx-auto" onSubmit={formik.handleSubmit}>
-        <h1 className="text-2xl text-gray-500 mb-5 font-bold">Reset Password</h1>
-        {err && <FormAlert message={err} />}
-        <div className="relative z-0 w-full mb-5 group">
-          <input
-            type="password"
-            name="newPassword"
-            id="newPassword"
+    <AuthShell
+      pageTitle="Reset Password"
+      title="Reset password"
+      description="Choose a strong password with at least 8 characters, a number, and a symbol."
+    >
+      {err && <FormAlert message={err} />}
+      <form method="post" noValidate className="space-y-4" onSubmit={formik.handleSubmit}>
+        {!storedEmail && (
+          <FormField
+            id="email"
+            name="email"
+            type="email"
+            label="Email address"
+            autoComplete="email"
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
-            value={formik.values.newPassword}
-            className="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-green-500 focus:outline-none focus:ring-0 focus:border-green-600 peer"
-            placeholder=" "
+            value={formik.values.email}
+            error={formik.touched.email && formik.errors.email}
           />
-          <label
-            htmlFor="newPassword"
-            className="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-green-600 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-          >
-            New Password
-          </label>
-          {formik.errors.newPassword && formik.touched.newPassword && (
-            <span className="text-red-600 font-light text-sm">{formik.errors.newPassword}</span>
-          )}
-        </div>
-        {isLoading ? (
-          <button {...buttonProps} disabled>
-            <i className="fa-solid fa-spinner animate-spin"></i>
-          </button>
-        ) : (
-          <button {...buttonProps}>Submit</button>
         )}
+        <FormField
+          id="newPassword"
+          name="newPassword"
+          type="password"
+          label="New Password"
+          autoComplete="new-password"
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          value={formik.values.newPassword}
+          error={formik.touched.newPassword && formik.errors.newPassword}
+        />
+        <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
+          {isLoading ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <span className="sr-only">Submitting...</span>
+            </>
+          ) : (
+            'Submit'
+          )}
+        </Button>
       </form>
-    </>
+    </AuthShell>
   );
 }

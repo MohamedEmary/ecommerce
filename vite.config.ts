@@ -1,3 +1,4 @@
+import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
@@ -7,10 +8,10 @@ const routeProxy = {
     target: 'https://ecommerce.routemisr.com',
     changeOrigin: true,
   },
-  '/media': {
+  '/media/Route-Academy-': {
     target: 'https://ecommerce.routemisr.com',
     changeOrigin: true,
-    rewrite: (path: string) => path.replace(/^\/media/, ''),
+    rewrite: (p: string) => p.replace(/^\/media/, ''),
   },
 };
 
@@ -21,6 +22,11 @@ export default defineConfig({
       compiler: true,
     }),
   ],
+  resolve: {
+    alias: {
+      '@': path.resolve(import.meta.dirname, './src'),
+    },
+  },
   server: {
     proxy: routeProxy,
   },

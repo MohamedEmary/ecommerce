@@ -62,6 +62,7 @@ describe('ForgotPassword', () => {
   it('shows server error message when request fails', async () => {
     const user = userEvent.setup();
     mockedAxios.post.mockRejectedValueOnce({
+      isAxiosError: true,
       response: { data: { message: 'User not found' } },
     });
 

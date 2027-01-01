@@ -14,12 +14,12 @@ describe('Brands', () => {
     vi.clearAllMocks();
   });
 
-  it('shows spinner while brands load', () => {
+  it('shows skeleton placeholders while brands load', () => {
     mockedClient.get.mockImplementation(() => new Promise(() => {}));
 
     const { container } = renderWithProviders(<Brands />);
     expect(screen.getByText('Our Brands')).toBeInTheDocument();
-    expect(container.querySelector('span')).toBeInTheDocument();
+    expect(container.querySelectorAll('.animate-pulse')).toHaveLength(8);
   });
 
   it('renders brand images after loading', async () => {
