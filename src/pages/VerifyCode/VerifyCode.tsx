@@ -1,10 +1,12 @@
 import { useFormik } from 'formik';
 import { AxiosError } from 'axios';
 import { apiClient } from '../../api/client';
+import FormAlert from '../../components/FormAlert/FormAlert';
 import * as Yup from 'yup';
 import { useState, type ButtonHTMLAttributes } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { ApiErrorBody } from '../../types/models';
+import { getApiErrorMessage } from '../../utils/getApiErrorMessage';
 
 export default function VerifyCode() {
   const [err, setErr] = useState<string | null>(null);
@@ -32,7 +34,7 @@ export default function VerifyCode() {
       })
       .catch((error: AxiosError<ApiErrorBody>) => {
         setIsLoading(false);
-        setErr(error.response?.data?.message ?? null);
+        setErr(getApiErrorMessage(error));
       });
   }
 
@@ -56,7 +58,7 @@ export default function VerifyCode() {
 
       <form method="post" className="max-w-md mx-auto" onSubmit={formik.handleSubmit}>
         <h1 className="text-2xl text-gray-500 mb-5 font-bold">Enter Verification Code:</h1>
-        {err && <div className="bg-red-300 py-1 mb-4 font-light">{err}</div>}
+        {err && <FormAlert message={err} />}
 
         <div className="relative z-0 w-full mb-5 group">
           <input
