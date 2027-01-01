@@ -15,7 +15,7 @@ export function SheetOverlay({
   return (
     <DialogPrimitive.Overlay
       className={cn(
-        'fixed inset-0 z-50 bg-foreground/40 overscroll-contain transition-opacity',
+        'sheet-overlay fixed inset-0 z-50 bg-foreground/40 overscroll-contain',
         className,
       )}
       {...props}
@@ -30,8 +30,8 @@ interface SheetContentProps extends ComponentProps<typeof DialogPrimitive.Conten
 export function SheetContent({ side = 'right', className, children, ...props }: SheetContentProps) {
   const sideClasses =
     side === 'right'
-      ? 'inset-y-0 right-0 border-l border-border'
-      : 'inset-y-0 left-0 border-r border-border';
+      ? 'sheet-content-right inset-y-0 right-0 border-l border-border'
+      : 'sheet-content-left inset-y-0 left-0 border-r border-border';
 
   return (
     <SheetPortal>
