@@ -589,7 +589,7 @@ def build_project(theme: dict[str, object], captures_dir: Path, out_dir: Path) -
     )
     add_text(
         "s5_theme",
-        "1-file theming via src/config/theme.json  →  Code  ·  Bleed  ·  Video",
+        "1-file theming via src/config/theme.json  →  Code  ·  Favicon  ·  Video",
         3,
         686,
         109,
