@@ -6,7 +6,7 @@ Live demo: https://ecommerce-nine-ivory-88.vercel.app
 
 ## Features
 
-- User authentication with register, login, demo login, forgot password, verify reset code, and reset password
+- User authentication with register, login, login as guest, forgot password, verify reset code, and reset password
 - Storefront hero with distinct featured products, category cards, and brand discovery
 - Filterable and sortable product grid with header search
 - Product details page with Embla image gallery, sticky buy box, and product accordions
@@ -41,8 +41,7 @@ Live demo: https://ecommerce-nine-ivory-88.vercel.app
 - `src/styles`: generated theme stylesheet (`theme-tokens.css`)
 - `src/types`: shared TypeScript interfaces for API models
 - `src/utils`: form validation schemas, Zod adapter, and API error parsing
-- `docs`: preview image for the README demo video link
-- `scripts`: theme and favicon sync script (`sync-theme.mjs`), promo video project builder (`build-promo-video.py`), instrumental music generator (`generate-promo-music.py`), and CoreGraphics frame renderer (`render-promo-video.swift`)
+- `scripts`: theme and favicon sync, promo video generation, and music scripts (see [scripts/README.md](scripts/README.md))
 - `vercel.json`: reverse proxy rewrites for `/api/v1` and `/media/*` plus SPA fallback
 - `.github`: pull request template and CI workflow for formatting, linting, typechecking, tests, and builds
 
@@ -87,15 +86,4 @@ Requires Node.js 26 and pnpm 12.
 
 ## Video demo
 
-[![Watch the 30-second KAIRO storefront demo](docs/promo-preview.png)](https://github.com/MohamedEmary/ecommerce/releases/download/demo-v1/kairo-store-promo.mp4)
-
-[Download or watch the 30-second demo (1080p MP4 with background music)](https://github.com/MohamedEmary/ecommerce/releases/download/demo-v1/kairo-store-promo.mp4)
-
-Previous walkthrough: https://github.com/user-attachments/assets/8c5d7dd3-3130-482c-a7d7-0d9b690827aa
-
-To generate and check the 30-second promo video on macOS (requires Python 3, Swift, `ffmpeg`, and Bloodshot):
-
-1. Save live screenshots (`desktop-storefront.png`, `desktop-pdp-clean.png`, `desktop-pdp-cart.png`, `tablet-storefront.png`, `mobile-storefront.png`, `mobile-pdp.png`) in a captures folder.
-2. Run `python3 scripts/build-promo-video.py --captures <dir> --out <project.json> --render <out.mp4> --keep-frames <frames-dir>` (this also runs `scripts/generate-promo-music.py` to generate the 30-second background track).
-3. Validate the timeline with `bloodshot project validate <project.json>`.
-4. Run flash and picture-health QA with `bloodshot qa --frames <frames-dir> --fps 30 --strict-health --json`.
+https://github.com/user-attachments/assets/76d3a361-a0fd-42bb-bd0f-474159f0f258

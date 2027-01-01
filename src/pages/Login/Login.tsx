@@ -124,7 +124,7 @@ export default function Login() {
                 <span className="sr-only">Submitting...</span>
               </>
             ) : (
-              'Demo Login'
+              'Login as guest'
             )}
           </Button>
         </div>
