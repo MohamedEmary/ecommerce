@@ -60,7 +60,7 @@ describe('Login', () => {
     expect(localStorage.getItem('authToken')).toBe('jwt-123');
   });
 
-  it('supports Demo Login button', async () => {
+  it('supports Login as guest button', async () => {
     const user = userEvent.setup();
     const setUserToken = vi.fn();
     mockedAxios.post.mockResolvedValueOnce({
@@ -78,7 +78,7 @@ describe('Login', () => {
       },
     );
 
-    await user.click(screen.getByRole('button', { name: 'Demo Login' }));
+    await user.click(screen.getByRole('button', { name: 'Login as guest' }));
 
     await waitFor(() => {
       expect(mockedAxios.post).toHaveBeenCalledWith('/auth/signin', {
