@@ -1,5 +1,6 @@
-import { Minus, Plus, Trash2 } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import QuantityStepper from '@/components/QuantityStepper/QuantityStepper';
 import { formatEgp } from '@/config/brand';
 import type { CartProductItem } from '@/types/models';
 
@@ -56,29 +57,14 @@ export default function CartItemRow({
         </div>
 
         <div className="mt-3 flex items-center justify-between gap-2">
-          <div className="inline-flex items-center rounded-md border border-border bg-card">
-            <button
-              type="button"
-              disabled={disabled}
-              aria-label={`Decrease quantity of ${item.product.title}`}
-              onClick={() => onUpdateQty(productId, item.count - 1)}
-              className="flex h-8 w-8 items-center justify-center text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
-            >
-              <Minus className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-            <span className="min-w-8 text-center text-xs font-semibold tabular-nums">
-              {item.count}
-            </span>
-            <button
-              type="button"
-              disabled={disabled}
-              aria-label={`Increase quantity of ${item.product.title}`}
-              onClick={() => onUpdateQty(productId, item.count + 1)}
-              className="flex h-8 w-8 items-center justify-center text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
-            >
-              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-          </div>
+          <QuantityStepper
+            value={item.count}
+            disabled={disabled}
+            decreaseLabel={`Decrease quantity of ${item.product.title}`}
+            increaseLabel={`Increase quantity of ${item.product.title}`}
+            onDecrease={() => onUpdateQty(productId, item.count - 1)}
+            onIncrease={() => onUpdateQty(productId, item.count + 1)}
+          />
           <span className="text-sm font-bold text-foreground tabular-nums">
             {formatEgp(item.price * item.count)}
           </span>
