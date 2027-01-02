@@ -41,7 +41,8 @@ Live demo: https://ecommerce-nine-ivory-88.vercel.app
 - `src/styles`: generated theme stylesheet (`theme-tokens.css`)
 - `src/types`: shared TypeScript interfaces for API models
 - `src/utils`: form validation schemas, Zod adapter, and API error parsing
-- `scripts`: theme and favicon sync, promo video generation, and music scripts (see [scripts/README.md](scripts/README.md))
+- `docs/promo-video`: promo video generation, music, and rendering scripts (see [docs/promo-video/README.md](docs/promo-video/README.md))
+- `scripts`: theme and favicon sync script (see [scripts/README.md](scripts/README.md))
 - `vercel.json`: reverse proxy rewrites for `/api/v1` and `/media/Route-Academy-*` plus SPA fallback
 - `.github`: pull request template and CI workflow for formatting, linting, typechecking, tests, and builds
 
@@ -51,7 +52,7 @@ Brand name, tagline, free-shipping threshold, fonts, and colors live in `src/con
 
 1. Edit `src/config/theme.json`.
 2. Run `pnpm theme:sync` to regenerate `src/styles/theme-tokens.css` and `src/assets/favicon.svg`.
-3. Re-run `scripts/build-promo-video.py` so the promo video uses the updated theme values.
+3. Re-run `docs/promo-video/build-promo-video.py` so the promo video uses the updated theme values.
 
 ## Local development
 
@@ -78,6 +79,10 @@ Requires Node.js 26 and pnpm 12.
 | `pnpm typecheck`     | Run TypeScript type checks with `tsrs`          |
 | `pnpm test`          | Run Vitest tests                                |
 | `pnpm test:coverage` | Run Vitest tests with coverage output           |
+
+## Design
+
+View the storefront redesign, mobile and tablet screens, product detail flow, and design tokens in [Figma](https://www.figma.com/design/9KPwpJgUxj9hCdxa74U6PE/ECommerce-Website?node-id=0-1&t=xJ3tEBzhRZM8b9c8-1).
 
 ## Video demo
 

@@ -50,7 +50,7 @@ export default function CategoryGrid() {
             <Link
               key={category._id}
               to="/categories"
-              className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-muted"
+              className="group relative aspect-4/5 overflow-hidden rounded-xl border border-border bg-muted"
             >
               <img
                 src={category.image}
@@ -58,7 +58,7 @@ export default function CategoryGrid() {
                 loading="lazy"
                 className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-foreground/85 via-foreground/45 to-transparent p-4 pt-16 sm:p-5">
+              <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-foreground/85 via-foreground/45 to-transparent p-4 pt-16 sm:p-5">
                 <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-background/80">
                   Collection
                 </p>
@@ -72,7 +72,7 @@ export default function CategoryGrid() {
       ) : (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
           {[0, 1, 2, 3].map((idx) => (
-            <Skeleton key={idx} className="aspect-[4/5] rounded-xl" />
+            <Skeleton key={idx} className="aspect-4/5 rounded-xl" />
           ))}
         </div>
       )}

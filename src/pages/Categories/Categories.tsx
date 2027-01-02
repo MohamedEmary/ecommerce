@@ -39,7 +39,7 @@ export default function Categories() {
                 key={category._id}
                 className="overflow-hidden rounded-xl border border-border bg-card shadow-xs transition-shadow hover:shadow-md"
               >
-                <div className="aspect-[4/5] w-full overflow-hidden bg-muted">
+                <div className="aspect-4/5 w-full overflow-hidden bg-muted">
                   <img
                     className="h-full w-full object-cover object-top"
                     src={category.image}
@@ -58,7 +58,7 @@ export default function Categories() {
         ) : (
           <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
             {[0, 1, 2, 3, 4, 5, 6, 7].map((idx) => (
-              <Skeleton key={idx} className="aspect-[4/5] rounded-xl" />
+              <Skeleton key={idx} className="aspect-4/5 rounded-xl" />
             ))}
           </div>
         )}

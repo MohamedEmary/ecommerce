@@ -30,7 +30,7 @@ export default function ProductItem({
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-xs transition-shadow hover:shadow-md">
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-muted">
+      <div className="relative aspect-3/4 w-full overflow-hidden bg-muted">
         <div className="pointer-events-none absolute left-2.5 top-2.5 z-10">
           {discount !== null && <Badge variant="sale">-{discount}%</Badge>}
           {isBestseller && <Badge variant="secondary">Bestseller</Badge>}

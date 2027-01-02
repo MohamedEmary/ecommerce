@@ -42,7 +42,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur">
-      <div className="container flex h-16 items-center justify-between gap-4 lg:h-[74px]">
+      <div className="container flex h-16 items-center justify-between gap-4 lg:h-18.5">
         <div className="flex items-center gap-2 lg:gap-8">
           <MobileNavSheet isAuthenticated={Boolean(userToken)} links={navLinks} onLogout={logout} />
           <Link to="/" className="shrink-0">
