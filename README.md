@@ -31,7 +31,7 @@ Live demo: https://ecommerce-nine-ivory-88.vercel.app
 
 - `src/api`: shared Axios client, reverse proxy URL helpers, and API tests
 - `src/assets`: SVG favicon (`favicon.svg`, generated from `theme.json`)
-- `src/components`: reusable UI sections (`AnnouncementBar`, `AuthShell`, `BrandStrip`, `BrandWordmark`, `CartDrawer`, `CategoryGrid`, `Footer`, `FormAlert`, `FormField`, `Navbar`, `ProductBuyBox`, `ProductFilters`, `ProductGallery`, `ProductItem`, `Products`, `PromoBanner`, `RedirectIfAuthenticated`, `Spinner`, `StoreHero`, `TrustStrip`)
+- `src/components`: reusable UI sections (`AnnouncementBar`, `AuthShell`, `BrandStrip`, `BrandWordmark`, `CartDrawer`, `CategoryGrid`, `Footer`, `FormAlert`, `FormField`, `Navbar`, `ProductBuyBox`, `ProductFilters`, `ProductGallery`, `ProductItem`, `Products`, `PromoBanner`, `QuantityStepper`, `RedirectIfAuthenticated`, `Spinner`, `StoreHero`, `TrustStrip`)
 - `src/components/ui`: shadcn/ui primitives built on Radix UI
 - `src/config`: shared brand and color config (`theme.json`, `brand.ts`)
 - `src/context`: React context hooks and providers for `Auth`, `Cart`, `Products`, and `Wishlist`
@@ -86,4 +86,4 @@ View the storefront redesign, mobile and tablet screens, product detail flow, an
 
 ## Video demo
 
-https://github.com/user-attachments/assets/76d3a361-a0fd-42bb-bd0f-474159f0f258
+https://github.com/user-attachments/assets/ae43af5d-0311-4725-a756-aa7336eaa2da
