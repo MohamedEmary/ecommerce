@@ -1,51 +1,51 @@
-import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import toast from 'react-hot-toast';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import BrandWordmark from '@/components/BrandWordmark/BrandWordmark';
 import { BRAND } from '@/config/brand';
 import { useAuth } from '@/context/Auth/authContext';
+import NewsletterForm from './NewsletterForm';
+
+const AUTH_SHOP_LINKS = [
+  { to: '/', label: 'Home' },
+  { to: '/categories', label: 'Categories' },
+  { to: '/brands', label: 'Brands' },
+  { to: '/wishlist', label: 'Wishlist' },
+  { to: '/cart', label: 'Cart' },
+];
+
+const GUEST_SHOP_LINKS = [
+  { to: '/login', label: 'Login' },
+  { to: '/register', label: 'Register' },
+];
+
+const SUPPORT_ITEMS = [
+  'Shipping Info',
+  '30-Day Returns',
+  'Cash on Delivery',
+  'Authenticity Promise',
+];
+
+const CONNECT_LINKS = [
+  { href: 'https://github.com/mohamedemary', label: 'GitHub', external: true },
+  { href: 'https://linkedin.com/in/mohamedemary', label: 'LinkedIn', external: true },
+  { href: 'mailto:mohamed.ahmed.emary@gmail.com', label: 'Contact', external: false },
+];
 
 export default function Footer() {
   const { userToken } = useAuth();
-  const [email, setEmail] = useState('');
-
-  function handleSubscribe(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!email.trim()) {
-      return;
-    }
-    toast.success('Thanks for joining! Watch your inbox for 10% off.');
-    setEmail('');
-  }
+  const shopLinks = userToken ? AUTH_SHOP_LINKS : GUEST_SHOP_LINKS;
 
   return (
     <footer className="mt-16 bg-foreground text-background">
       <div className="container py-14">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Link
-              to="/"
-              className="font-display text-3xl font-extrabold leading-none tracking-[-0.04em] text-background"
-            >
-              {BRAND.name}.
+            <Link to="/">
+              <BrandWordmark className="text-3xl text-background" />
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-background/70">
               Get 10% off your first order plus early access to new drops.
             </p>
-            <form onSubmit={handleSubscribe} className="mt-5 flex max-w-sm gap-2">
-              <Input
-                type="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                aria-label="Newsletter email address"
-                placeholder="Enter your email"
-                className="h-10 border-background/20 bg-background/10 text-background placeholder:text-background/50"
-              />
-              <Button type="submit" className="h-10 px-5">
-                Join
-              </Button>
-            </form>
+            <NewsletterForm />
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
@@ -54,48 +54,13 @@ export default function Footer() {
                 Shop
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm text-background/90">
-                {userToken ? (
-                  <>
-                    <li>
-                      <Link to="/" className="hover:underline">
-                        Home
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="/categories" className="hover:underline">
-                        Categories
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="/brands" className="hover:underline">
-                        Brands
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="/wishlist" className="hover:underline">
-                        Wishlist
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="/cart" className="hover:underline">
-                        Cart
-                      </Link>
-                    </li>
-                  </>
-                ) : (
-                  <>
-                    <li>
-                      <Link to="/login" className="hover:underline">
-                        Login
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="/register" className="hover:underline">
-                        Register
-                      </Link>
-                    </li>
-                  </>
-                )}
+                {shopLinks.map(({ to, label }) => (
+                  <li key={to}>
+                    <Link to={to} className="hover:underline">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -104,10 +69,9 @@ export default function Footer() {
                 Support
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm text-background/90">
-                <li>Shipping Info</li>
-                <li>30-Day Returns</li>
-                <li>Cash on Delivery</li>
-                <li>Authenticity Promise</li>
+                {SUPPORT_ITEMS.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
               </ul>
             </div>
 
@@ -116,31 +80,18 @@ export default function Footer() {
                 Connect
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm text-background/90">
-                <li>
-                  <a
-                    href="https://github.com/mohamedemary"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:underline"
-                  >
-                    GitHub
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://linkedin.com/in/mohamedemary"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:underline"
-                  >
-                    LinkedIn
-                  </a>
-                </li>
-                <li>
-                  <a href="mailto:mohamed.ahmed.emary@gmail.com" className="hover:underline">
-                    Contact
-                  </a>
-                </li>
+                {CONNECT_LINKS.map(({ href, label, external }) => (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      target={external ? '_blank' : undefined}
+                      rel={external ? 'noopener noreferrer' : undefined}
+                      className="hover:underline"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
