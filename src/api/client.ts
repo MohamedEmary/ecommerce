@@ -1,9 +1,6 @@
 import axios from 'axios';
 
-const API_MEDIA_ORIGINS = [
-  'https://ecommerce.routemisr.com/',
-  'http://ecommerce.routemisr.com/',
-];
+const API_MEDIA_ORIGINS = ['https://ecommerce.routemisr.com/', 'http://ecommerce.routemisr.com/'];
 
 export const AUTH_UNAUTHORIZED_EVENT = 'auth:unauthorized';
 export const API_BASE_URL = import.meta.env.VITE_API_URL ?? '/api/v1';
@@ -53,9 +50,9 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
 
 function rewriteMediaUrls(value: unknown): unknown {
   if (typeof value === 'string') {
-    for (const prefix of API_MEDIA_ORIGINS) {
-      if (value.startsWith(prefix)) {
-        return `/media/${value.slice(prefix.length)}`;
+    for (const origin of API_MEDIA_ORIGINS) {
+      if (value.startsWith(origin)) {
+        return `/media/${value.slice(origin.length)}`;
       }
     }
     return value;

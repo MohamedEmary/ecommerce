@@ -8,7 +8,7 @@ const apiProxy = {
     target: 'https://ecommerce.routemisr.com',
     changeOrigin: true,
   },
-  '/media/': {
+  '/media': {
     target: 'https://ecommerce.routemisr.com',
     changeOrigin: true,
     rewrite: (p: string) => p.replace(/^\/media/, ''),
