@@ -4,6 +4,14 @@ A React 19 and Vite storefront that connects to the backend API through a same-o
 
 Live demo: https://ecommerce-nine-ivory-88.vercel.app
 
+## Video demo
+
+https://github.com/user-attachments/assets/ae43af5d-0311-4725-a756-aa7336eaa2da
+
+## Design
+
+View the storefront redesign, mobile and tablet screens, product detail flow, and design tokens in [Figma](https://www.figma.com/design/9KPwpJgUxj9hCdxa74U6PE/ECommerce-Website?node-id=0-1&t=xJ3tEBzhRZM8b9c8-1).
+
 ## Features
 
 - User authentication with register, login, login as guest, forgot password, verify reset code, and reset password
@@ -79,11 +87,3 @@ Requires Node.js 26 and pnpm 12.
 | `pnpm typecheck`     | Run TypeScript type checks with `tsrs`          |
 | `pnpm test`          | Run Vitest tests                                |
 | `pnpm test:coverage` | Run Vitest tests with coverage output           |
-
-## Design
-
-View the storefront redesign, mobile and tablet screens, product detail flow, and design tokens in [Figma](https://www.figma.com/design/9KPwpJgUxj9hCdxa74U6PE/ECommerce-Website?node-id=0-1&t=xJ3tEBzhRZM8b9c8-1).
-
-## Video demo
-
-https://github.com/user-attachments/assets/ae43af5d-0311-4725-a756-aa7336eaa2da
