@@ -63,10 +63,10 @@ export default function StoreHero({ onShopBestsellers, onShopSale }: StoreHeroPr
         <div className="grid gap-4 sm:grid-cols-12 lg:col-span-6">
           {!data ? (
             <>
-              <Skeleton className="aspect-[3/4] rounded-2xl sm:col-span-8" />
+              <Skeleton className="aspect-3/4 rounded-2xl sm:col-span-8" />
               <div className="hidden flex-col gap-4 sm:col-span-4 sm:flex">
                 <Skeleton className="h-24 rounded-2xl" />
-                <Skeleton className="aspect-[3/4] flex-1 rounded-2xl" />
+                <Skeleton className="aspect-3/4 flex-1 rounded-2xl" />
               </div>
             </>
           ) : (
@@ -76,7 +76,7 @@ export default function StoreHero({ onShopBestsellers, onShopSale }: StoreHeroPr
                   to={`/product/${featured._id}`}
                   className="group relative overflow-hidden rounded-2xl border border-border bg-card sm:col-span-8"
                 >
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-card">
+                  <div className="relative aspect-3/4 w-full overflow-hidden bg-card">
                     {featuredDiscount !== null && (
                       <Badge variant="sale" className="absolute left-3 top-3 z-10">
                         -{featuredDiscount}% Season Pick
@@ -122,7 +122,7 @@ export default function StoreHero({ onShopBestsellers, onShopSale }: StoreHeroPr
                     to={`/product/${secondary._id}`}
                     className="group flex flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-card"
                   >
-                    <div className="relative aspect-[3/4] flex-1 overflow-hidden bg-card">
+                    <div className="relative aspect-3/4 flex-1 overflow-hidden bg-card">
                       <Badge variant="secondary" className="absolute left-2.5 top-2.5 z-10">
                         New In
                       </Badge>

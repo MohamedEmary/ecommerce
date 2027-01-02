@@ -49,7 +49,7 @@ export default function CartDrawer() {
           {isLoading && !cart ? (
             <Spinner />
           ) : items.length === 0 ? (
-            <div className="flex h-full min-h-[240px] flex-col items-center justify-center gap-3 text-center">
+            <div className="flex h-full min-h-60 flex-col items-center justify-center gap-3 text-center">
               <ShoppingBag className="h-10 w-10 text-muted-foreground" aria-hidden="true" />
               <p className="text-sm font-medium text-secondary-foreground">Your bag is empty.</p>
               <Button variant="outline" size="sm" onClick={closeDrawer}>

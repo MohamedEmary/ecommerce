@@ -35,7 +35,7 @@ export default function Brands() {
             {data.map((brand) => (
               <div
                 key={brand._id}
-                className="flex aspect-[4/3] items-center justify-center rounded-xl border border-border bg-card p-6 shadow-xs transition-shadow hover:shadow-md"
+                className="flex aspect-4/3 items-center justify-center rounded-xl border border-border bg-card p-6 shadow-xs transition-shadow hover:shadow-md"
               >
                 <img
                   className="max-h-full max-w-full object-contain"
@@ -49,7 +49,7 @@ export default function Brands() {
         ) : (
           <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
             {[0, 1, 2, 3, 4, 5, 6, 7].map((idx) => (
-              <Skeleton key={idx} className="aspect-[4/3] rounded-xl" />
+              <Skeleton key={idx} className="aspect-4/3 rounded-xl" />
             ))}
           </div>
         )}

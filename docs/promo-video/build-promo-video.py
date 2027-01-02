@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 THEME_PATH = ROOT / "src" / "config" / "theme.json"
 SWIFT_RENDERER = Path(__file__).resolve().parent / "render-promo-video.swift"
 MUSIC_GENERATOR = Path(__file__).resolve().parent / "generate-promo-music.py"

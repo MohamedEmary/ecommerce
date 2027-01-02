@@ -42,7 +42,7 @@ export default function ProductGallery({ images, title, discountPercent }: Produ
         <div ref={emblaRef} className="overflow-hidden">
           <div className="flex">
             {images.map((src, index) => (
-              <div key={`${src}-${index}`} className="aspect-[3/4] min-w-0 flex-[0_0_100%] bg-card">
+              <div key={`${src}-${index}`} className="aspect-3/4 min-w-0 flex-[0_0_100%] bg-card">
                 <img
                   src={src}
                   alt={`${title} ${index + 1}`}
@@ -87,7 +87,7 @@ export default function ProductGallery({ images, title, discountPercent }: Produ
                 aria-label={`View image ${index + 1}`}
                 aria-current={isActive ? 'true' : undefined}
                 onClick={() => scrollTo(index)}
-                className={`aspect-[3/4] overflow-hidden rounded-lg border bg-card transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                className={`aspect-3/4 overflow-hidden rounded-lg border bg-card transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   isActive ? 'border-2 border-primary' : 'border-border hover:border-foreground/40'
                 }`}
               >
