@@ -555,7 +555,7 @@ def build_project(theme: dict[str, object], captures_dir: Path, out_dir: Path) -
     stack_cards = [
         ("s5_c1", 160, 668, 127, "React 19 Compiler", "Tailwind v4  ·  shadcn/ui\nEmbla Carousel  ·  Lucide"),
         ("s5_c2", 710, 674, 121, "Pure Rust Tooling", "Vite 8 + oxc-transform-react\noxlint  ·  oxfmt  ·  tsrs"),
-        ("s5_c3", 1260, 680, 115, "Hardened & Tested", "Zod v4  ·  Reverse Proxy\n45 Vitest Suites  ·  0 Vulns"),
+        ("s5_c3", 1260, 680, 115, "Hardened & Tested", "Zod v4  ·  Reverse Proxy\n48 Vitest Suites  ·  0 Vulns"),
     ]
     for cid, cx, cat, cdur, ctitle, csub in stack_cards:
         drift = {"ty": drift_keys(cdur, offset=18, settle=18, drift_end=-5)}
